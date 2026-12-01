@@ -1793,8 +1793,12 @@
         // ================= SHAREABLE LINK & WEB SHARE / CLIPBOARD =================
         function buildBookShareUrl(bookId) {
             const cleanId = isValidBookId(bookId) ? bookId.trim() : '';
-            const base = `${window.location.origin}${window.location.pathname}`;
-            return cleanId ? `${base}?book=${encodeURIComponent(cleanId)}` : base;
+            const dirPath = window.location.pathname.replace(/[^/]*$/, '');
+            const targetUrl = new URL(`${dirPath}studentcorner.html`, window.location.origin);
+            if (cleanId) {
+                targetUrl.searchParams.set('book', cleanId);
+            }
+            return targetUrl.toString();
         }
 
         async function copyTextToClipboard(text) {
