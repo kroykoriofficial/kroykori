@@ -1085,6 +1085,28 @@
             margin-bottom: 12px;
         }
 
+        .seller-biz-loc-box {
+            margin-top: 4px;
+            padding: 9px 11px;
+            background: #f4faf7;
+            border: 1px solid rgba(10, 77, 46, 0.2);
+            border-radius: 10px;
+            font-size: 12.5px;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+
+        .seller-biz-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 6px;
+            color: var(--primary-green);
+            font-weight: 700;
+            font-size: 12px;
+            text-decoration: underline;
+        }
+
         .contact-btn-group {
             display: flex;
             flex-wrap: wrap;
@@ -1502,14 +1524,20 @@
 
         // ================= DEMO BOOK LISTINGS (FUTURE FIRESTORE STRUCTURE READY) =================
         // Future Firestore collection: `books/{bookId}`
+        // Note: Only seller-permitted contact channels and seller-permitted public business location
+        // are exposed on public listing records; personal email and exact home address are never published.
         let studentBooks = [
             {
                 id: 'demo-book-1',
                 title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (গাইডসহ)',
                 author: 'ড. মো. আনোয়ার হোসেন',
                 publisher: 'লেকচার পাবলিকেশন্স',
+                edition: 'সর্বশেষ সংস্করণ',
+                isbn: '',
                 category: 'HSC',
-                classOrExam: 'HSC মানবিক বিভাগ (শিক্ষাবর্ষ: ২০২৫-২৬)',
+                subject: 'সমাজকর্ম',
+                classOrExam: 'HSC মানবিক বিভাগ',
+                academicYear: '২০২৬',
                 bookType: 'Used',
                 bookTypeLabel: 'ব্যবহৃত বই (Used)',
                 condition: 'ভালো অবস্থা — ভেতরে কোনো পৃষ্ঠা ছেঁড়া নেই, সামান্য পেন্সিল দাগ আছে',
@@ -1517,6 +1545,7 @@
                 description: 'HSC পরীক্ষার প্রস্তুতির জন্য ব্যবহৃত সমাজকর্ম ১ম ও ২য় পত্র মূল বই এবং সাথে বোর্ড প্রশ্ন সমাধান গাইড। পরীক্ষা শেষ হওয়ায় কম দামে বিক্রি করতে চাই।',
                 sellerName: 'রাফি আহমেদ (Demo Seller)',
                 sellerLocation: 'বোরহানউদ্দিন, ভোলা',
+                publicBusinessLocation: null,
                 sellerNote: 'কুরিয়ারে পাঠানো যাবে অথবা স্থানীয়ভাবে হাতে হাতে নেওয়া যাবে।',
                 contact: {
                     whatsapp: 'https://wa.me/8801700000001',
@@ -1534,8 +1563,12 @@
                 title: 'HSC তথ্য ও যোগাযোগ প্রযুক্তি (ICT) + টেস্ট পেপার',
                 author: 'প্রকৌশলী মুজিবুর রহমান',
                 publisher: 'অক্ষরপত্র প্রকাশনী',
+                edition: '২০২৬ সংস্করণ',
+                isbn: '',
                 category: 'HSC',
-                classOrExam: 'HSC (সকল বিভাগ) • ২০২৬',
+                subject: 'তথ্য ও যোগাযোগ প্রযুক্তি',
+                classOrExam: 'HSC (সকল বিভাগ)',
+                academicYear: '২০২৬',
                 bookType: 'Used',
                 bookTypeLabel: 'ব্যবহৃত বই (Used)',
                 condition: 'প্রায় নতুনের মতো — মলাট লাগানো ও পরিষ্কার',
@@ -1543,6 +1576,7 @@
                 description: 'বোর্ড বই ও সাথে ২০২৬ সালের টেস্ট পেপার একসাথে দেওয়া হবে। প্রোগ্রামিং ও এইচটিএমএল অধ্যায়ের নোটগুলো পরিষ্কারভাবে সংরক্ষিত আছে।',
                 sellerName: 'তানভীর হাসান (Demo Seller)',
                 sellerLocation: 'সদর, বরিশাল',
+                publicBusinessLocation: null,
                 sellerNote: 'বিকেল ৪টা থেকে রাত ৯টার মধ্যে কল বা মেসেজ দেওয়ার অনুরোধ।',
                 contact: {
                     whatsapp: 'https://wa.me/8801700000002',
@@ -1558,8 +1592,12 @@
                 title: 'SSC গণিত ও উচ্চতর গণিত পূর্ণাঙ্গ টেস্ট পেপার',
                 author: 'বোর্ড ও শীর্ষ স্কুল প্রশ্ন সংকলন',
                 publisher: 'পাঞ্জেরী পাবলিকেশন্স',
+                edition: '২০২৬ সংস্করণ',
+                isbn: '',
                 category: 'SSC',
-                classOrExam: 'SSC পরীক্ষার্থী • ২০২৬',
+                subject: 'গণিত ও উচ্চতর গণিত',
+                classOrExam: 'SSC পরীক্ষার্থী',
+                academicYear: '২০২৬',
                 bookType: 'New',
                 bookTypeLabel: 'নতুন বই (New)',
                 condition: 'সম্পূর্ণ নতুন ও অব্যবহৃত কপি',
@@ -1567,6 +1605,7 @@
                 description: 'ভুলবশত দুটি কপি কেনা হয়েছিল, তাই একটি সম্পূর্ণ নতুন কপি ক্রয়মূল্যের চেয়ে কম দামে দিয়ে দেব।',
                 sellerName: 'সাদিয়া ইসলাম (Demo Seller)',
                 sellerLocation: 'মিরপুর, ঢাকা',
+                publicBusinessLocation: null,
                 sellerNote: 'আগে হোয়াটসঅ্যাপে মেসেজ দিয়ে বইয়ের ছবি দেখে নেবেন।',
                 contact: {
                     whatsapp: 'https://wa.me/8801700000003',
@@ -1582,8 +1621,12 @@
                 title: 'বিশ্ববিদ্যালয় ভর্তি প্রস্তুতি: বাংলা ও সাধারণ জ্ঞান প্রশ্নব্যাংক',
                 author: 'ভর্তি সহায়িকা সম্পাদনা পর্ষদ',
                 publisher: 'জয়কলি পাবলিকেশন্স',
+                edition: 'সর্বশেষ সংস্করণ',
+                isbn: '',
                 category: 'Admission',
+                subject: 'বাংলা ও সাধারণ জ্ঞান',
                 classOrExam: 'University Admission (খ ও ঘ ইউনিট)',
+                academicYear: 'প্রযোজ্য নয়',
                 bookType: 'Used',
                 bookTypeLabel: 'ব্যবহৃত বই (Used)',
                 condition: 'মোটামুটি ভালো — গুরুত্বপূর্ণ প্রশ্ন হাইলাইট করা',
@@ -1591,6 +1634,7 @@
                 description: 'ঢাকা বিশ্ববিদ্যালয় ও গুচ্ছ ভর্তি পরীক্ষার বিগত বছরের প্রশ্নব্যাংক ও ব্যাখ্যাসহ সমাধান। ভর্তি পরীক্ষা শেষ হওয়ায় বিক্রি করছি।',
                 sellerName: 'মাহমুদুল করিম (Demo Seller)',
                 sellerLocation: 'রাজশাহী শহর',
+                publicBusinessLocation: null,
                 sellerNote: 'কুরিয়ার চার্জ ক্রেতাকে বহন করতে হবে।',
                 contact: {
                     facebook: 'https://www.facebook.com/',
@@ -1607,8 +1651,12 @@
                 title: 'অষ্টম শ্রেণির ইংরেজি গ্রামার ও কম্পোজিশন সহায়িকা',
                 author: 'মো. শফিকুল ইসলাম',
                 publisher: 'নবপুঁথিঘর প্রকাশনী',
+                edition: 'সর্বশেষ সংস্করণ',
+                isbn: '',
                 category: 'Class 6–10',
+                subject: 'ইংরেজি',
                 classOrExam: 'Class 8 (ষষ্ঠ–দশম শ্রেণি)',
+                academicYear: 'প্রযোজ্য নয়',
                 bookType: 'Used',
                 bookTypeLabel: 'ব্যবহৃত বই (Used)',
                 condition: 'ভালো অবস্থা — পরিচ্ছন্ন কপি',
@@ -1616,6 +1664,7 @@
                 description: 'অষ্টম শ্রেণির শিক্ষার্থীদের জন্য সহজ নিয়মে গ্রামার ও রাইটিং অংশের পূর্ণাঙ্গ সহায়িকা বই।',
                 sellerName: 'নুসরাত জাহান (Demo Seller)',
                 sellerLocation: 'কুমিল্লা সদর',
+                publicBusinessLocation: null,
                 sellerNote: 'সরাসরি এসে দেখে নিতে পারবেন।',
                 contact: {
                     phone: '+8801700000005'
@@ -1630,8 +1679,12 @@
                 title: 'Principles of Economics (BBA / Honours 1st Year)',
                 author: 'N. Gregory Mankiw',
                 publisher: 'Cengage / Local Academic Print',
+                edition: '1st Year Edition',
+                isbn: '',
                 category: 'University',
+                subject: 'Economics',
                 classOrExam: 'University Honours / BBA 1st Year',
+                academicYear: 'প্রযোজ্য নয়',
                 bookType: 'New',
                 bookTypeLabel: 'নতুন বই (New)',
                 condition: 'নতুন — কোনো দাগ বা ভাঁজ নেই',
@@ -1639,6 +1692,7 @@
                 description: 'অনার্স ১ম বর্ষের অর্থনীতি ও বিবিএ শিক্ষার্থীদের জন্য অত্যন্ত প্রয়োজনীয় রেফারেন্স বই।',
                 sellerName: 'ইমরান হোসেন (Demo Seller)',
                 sellerLocation: 'চট্টগ্রাম শহর',
+                publicBusinessLocation: null,
                 sellerNote: 'WhatsApp বা ফোনে যোগাযোগ করে সময় ঠিক করে নেবেন।',
                 contact: {
                     whatsapp: 'https://wa.me/8801700000006',
@@ -1659,6 +1713,45 @@
 
         function isValidBookId(id) {
             return typeof id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(id.trim());
+        }
+
+        function isSafePublicMapUrl(rawUrl) {
+            if (!rawUrl || typeof rawUrl !== 'string') return '';
+            try {
+                const parsed = new URL(rawUrl.trim());
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return '';
+                const host = parsed.hostname.toLowerCase();
+                if (
+                    host === 'maps.google.com' ||
+                    host === 'www.google.com' ||
+                    host === 'google.com' ||
+                    host === 'goo.gl' ||
+                    host === 'maps.app.goo.gl' ||
+                    host.endsWith('.google.com')
+                ) {
+                    return parsed.toString();
+                }
+                return '';
+            } catch (err) {
+                return '';
+            }
+        }
+
+        function sanitizePublicBusinessLocation(rawBiz) {
+            if (!rawBiz || typeof rawBiz !== 'object') return null;
+            const locName = typeof rawBiz.locationName === 'string' ? rawBiz.locationName.trim().slice(0, 120) : '';
+            const district = typeof rawBiz.district === 'string' ? rawBiz.district.trim().slice(0, 80) : '';
+            const upazila = typeof rawBiz.upazila === 'string' ? rawBiz.upazila.trim().slice(0, 80) : '';
+            const summary = typeof rawBiz.summary === 'string' ? rawBiz.summary.trim().slice(0, 200) : [locName, upazila, district].filter(Boolean).join(' • ');
+            const mapsUrl = isSafePublicMapUrl(rawBiz.mapsUrl);
+            if (!summary && !mapsUrl) return null;
+            return {
+                locationName: locName,
+                district,
+                upazila,
+                summary,
+                mapsUrl
+            };
         }
 
         function sanitizeBookForStorage(book) {
@@ -1687,8 +1780,12 @@
                 title: String(book.title || '').slice(0, 200),
                 author: String(book.author || '').slice(0, 120),
                 publisher: String(book.publisher || '').slice(0, 120),
+                edition: String(book.edition || '').slice(0, 60),
+                isbn: String(book.isbn || '').slice(0, 40),
                 category: String(book.category || 'Others').slice(0, 50),
+                subject: String(book.subject || '').slice(0, 100),
                 classOrExam: String(book.classOrExam || '').slice(0, 120),
+                academicYear: String(book.academicYear || '').slice(0, 30),
                 bookType: book.bookType === 'New' ? 'New' : 'Used',
                 bookTypeLabel: String(book.bookTypeLabel || (book.bookType === 'New' ? 'নতুন বই (New)' : 'ব্যবহৃত বই (Used)')).slice(0, 60),
                 condition: String(book.condition || '').slice(0, 180),
@@ -1696,6 +1793,7 @@
                 description: String(book.description || '').slice(0, 1000),
                 sellerName: String(book.sellerName || '').slice(0, 120),
                 sellerLocation: String(book.sellerLocation || '').slice(0, 120),
+                publicBusinessLocation: sanitizePublicBusinessLocation(book.publicBusinessLocation),
                 sellerNote: String(book.sellerNote || '').slice(0, 240),
                 contact: safeContact,
                 images: safeImages,
@@ -1856,7 +1954,7 @@
             }
         }
 
-        // Hook for future Firebase Firestore integration
+        // Hook for future Firebase Firestore integration & profile listing compatibility
         window.KroyKoriStudentStore = {
             setBooks(newBooksList) {
                 if (!Array.isArray(newBooksList)) return;
@@ -1923,7 +2021,7 @@
             const filtered = studentBooks.filter((book) => {
                 const matchCat = selectedCategory === 'All' || book.category === selectedCategory;
                 const matchType = selectedType === 'All' || book.bookType === selectedType;
-                const haystack = `${book.title} ${book.author} ${book.publisher} ${book.classOrExam} ${book.category}`.toLowerCase();
+                const haystack = `${book.title} ${book.author || ''} ${book.publisher || ''} ${book.subject || ''} ${book.classOrExam || ''} ${book.academicYear || ''} ${book.category}`.toLowerCase();
                 const matchSearch = !searchQuery || haystack.includes(searchQuery);
                 return matchCat && matchType && matchSearch;
             });
@@ -1965,7 +2063,7 @@
 
                 const catLabel = document.createElement('div');
                 catLabel.className = 'book-category-label';
-                catLabel.textContent = `${book.category} • ${book.classOrExam}`;
+                catLabel.textContent = [book.category, book.classOrExam].filter(Boolean).join(' • ');
 
                 const titleEl = document.createElement('h3');
                 titleEl.className = 'book-title';
@@ -2200,7 +2298,8 @@
             const specs = [
                 { label: 'লেখক (Author)', value: book.author || 'উল্লেখ করা হয়নি' },
                 { label: 'প্রকাশনী (Publisher)', value: book.publisher || 'উল্লেখ করা হয়নি' },
-                { label: 'শ্রেণি / পরীক্ষা / শিক্ষাবর্ষ', value: book.classOrExam || book.category },
+                { label: 'বিষয় / শ্রেণি বা পরীক্ষা', value: [book.subject, book.classOrExam].filter(Boolean).join(' • ') || book.category },
+                { label: 'শিক্ষাবর্ষ / সংস্করণ', value: [book.academicYear, book.edition].filter(Boolean).join(' • ') || 'উল্লেখ করা হয়নি' },
                 { label: 'ধরন (নতুন / ব্যবহৃত)', value: book.bookTypeLabel || book.bookType },
                 { label: 'বর্তমান অবস্থা (Condition)', value: book.condition }
             ];
@@ -2230,7 +2329,7 @@
             descBlock.appendChild(descPara);
             infoCard.appendChild(descBlock);
 
-            // 3. Seller Information & Contact Card
+            // 3. Seller Information & Contact Card (Never publishes personal email or exact home address)
             const sellerCard = document.createElement('div');
             sellerCard.className = 'seller-detail-card';
 
@@ -2251,6 +2350,29 @@
                 locLine.innerHTML = `<strong>অবস্থান (Location):</strong> `;
                 locLine.appendChild(document.createTextNode(book.sellerLocation));
                 sellerLines.appendChild(locLine);
+            }
+
+            const pubBizLoc = sanitizePublicBusinessLocation(book.publicBusinessLocation);
+            if (pubBizLoc) {
+                const bizBox = document.createElement('div');
+                bizBox.className = 'seller-biz-loc-box';
+                const bizTitle = document.createElement('div');
+                bizTitle.innerHTML = `<strong><i class="fa-solid fa-shop" aria-hidden="true"></i> নির্ধারিত হস্তান্তর/ব্যবসার লোকেশন:</strong> `;
+                if (pubBizLoc.summary) {
+                    bizTitle.appendChild(document.createTextNode(pubBizLoc.summary));
+                }
+                bizBox.appendChild(bizTitle);
+
+                if (pubBizLoc.mapsUrl) {
+                    const mapLink = document.createElement('a');
+                    mapLink.className = 'seller-biz-map-link';
+                    mapLink.href = pubBizLoc.mapsUrl;
+                    mapLink.target = '_blank';
+                    mapLink.rel = 'noopener noreferrer';
+                    mapLink.innerHTML = `<i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> <span>Google Maps-এ লোকেশন দেখুন</span>`;
+                    bizBox.appendChild(mapLink);
+                }
+                sellerLines.appendChild(bizBox);
             }
 
             if (book.sellerNote) {

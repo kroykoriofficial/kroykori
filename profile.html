@@ -1,0 +1,3421 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - KroyKori | আমার প্রোফাইল</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #4a0e17;
+            --primary-green: #0a4d2e;
+            --green-vibrant: #107c49;
+            --accent-gold: #d4af37;
+            --gold-light: #f7e7b4;
+            --fb-bg: #eef2f0;
+            --card-bg: #ffffff;
+            --text-dark: #1c1e21;
+            --text-muted: #5f6670;
+            --border-soft: rgba(10, 77, 46, 0.14);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--fb-bg);
+            color: var(--text-dark);
+            padding-top: 68px;
+            padding-bottom: 92px;
+        }
+
+        /* ================= TOP HEADER ================= */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 60%, #107c49 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            z-index: 1000;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-logo .k-gold {
+            color: var(--accent-gold);
+        }
+
+        .header-home-btn {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+
+        /* ================= THREE-DOT DROPDOWN MENU ================= */
+        .dropdown-menu {
+            position: fixed;
+            top: 66px;
+            left: 12px;
+            width: 240px;
+            max-width: calc(100vw - 24px);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 1002;
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            border-radius: 10px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #e6f4ed;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fdf4;
+            color: var(--primary-green);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 3px 6px;
+        }
+
+        /* ================= MAIN CONTAINER & CARDS ================= */
+        .page-container {
+            max-width: 680px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .surface-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            overflow: hidden;
+        }
+
+        .card-pad {
+            padding: 15px 16px;
+        }
+
+        .section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e6ece9;
+        }
+
+        .section-heading {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .mode-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #fef9e7;
+            color: #855806;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* ================= 1. PROFILE HEADER ================= */
+        .profile-banner {
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(212, 175, 55, 0.7);
+            padding: 16px;
+        }
+
+        .profile-main-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 78px;
+            height: 78px;
+            flex-shrink: 0;
+        }
+
+        .avatar-circle {
+            width: 78px;
+            height: 78px;
+            border-radius: 50%;
+            border: 2.5px solid var(--accent-gold);
+            background: #052817;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .avatar-circle img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+        }
+
+        .avatar-circle.has-photo img {
+            display: block;
+        }
+
+        .avatar-circle.has-photo .avatar-text {
+            display: none;
+        }
+
+        .avatar-text {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .camera-corner-btn {
+            position: absolute;
+            right: -2px;
+            bottom: -2px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            border: 2px solid #073821;
+            background: linear-gradient(145deg, #f7e7b4, var(--accent-gold));
+            color: #073821;
+            font-size: 12px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+        }
+
+        .profile-identity {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .profile-user-name {
+            font-size: 18.5px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.25;
+            word-break: break-word;
+        }
+
+        .profile-user-email {
+            font-size: 12.5px;
+            color: var(--gold-light);
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        .profile-member-since {
+            font-size: 11.5px;
+            color: #d1fae5;
+            margin-top: 4px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .header-cta-row {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(247, 231, 180, 0.24);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .btn-sell-primary {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: linear-gradient(145deg, #f7e7b4, var(--accent-gold));
+            color: #073821;
+            border: 1.5px solid #fff3c4;
+            border-radius: 11px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .btn-edit-outline {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border: 1.5px solid rgba(247, 231, 180, 0.65);
+            border-radius: 11px;
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .photo-controls-strip {
+            margin-top: 10px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: rgba(0, 0, 0, 0.22);
+            border: 1px solid rgba(247, 231, 180, 0.25);
+            border-radius: 10px;
+            padding: 7px 10px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+        }
+
+        .photo-controls-strip.show {
+            display: flex;
+        }
+
+        .photo-mini-actions {
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        .photo-mini-btn {
+            border: 1px solid rgba(247, 231, 180, 0.55);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+        }
+
+        .photo-mini-btn.danger {
+            border-color: #fca5a5;
+            background: rgba(153, 27, 27, 0.55);
+            color: #fecaca;
+        }
+
+        /* ================= 2. PERSONAL INFORMATION (DISPLAY ONLY) ================= */
+        .info-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafb;
+            border: 1px solid #e4ece8;
+            border-radius: 11px;
+            padding: 9px 12px;
+        }
+
+        .info-item-text {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .info-item-label {
+            font-size: 11px;
+            font-weight: 700;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .info-item-val {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-top: 2px;
+            word-break: break-word;
+        }
+
+        .info-map-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-green);
+            text-decoration: underline;
+        }
+
+        .sub-panel {
+            margin-top: 12px;
+            background: #f4faf7;
+            border: 1px solid rgba(10, 77, 46, 0.18);
+            border-radius: 12px;
+            padding: 11px 12px;
+        }
+
+        .sub-panel-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 3px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .sub-panel-note {
+            font-size: 11.5px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .perm-list {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .perm-check {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #ffffff;
+            border: 1px solid #dce8e2;
+            border-radius: 9px;
+            padding: 7px 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        .perm-check input[type="checkbox"] {
+            width: 17px;
+            height: 17px;
+            accent-color: var(--primary-green);
+            cursor: pointer;
+        }
+
+        /* ================= 3. SELLER CORNER & STATS ================= */
+        .summary-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 10px;
+        }
+
+        .summary-tab-btn {
+            background: #f8fafb;
+            border: 1px solid #dbe5e0;
+            border-radius: 11px;
+            padding: 9px 6px;
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .summary-tab-btn.active {
+            background: #ecfdf5;
+            border-color: var(--primary-green);
+        }
+
+        .summary-tab-num {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 1.2;
+        }
+
+        .summary-tab-lbl {
+            display: block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .analytics-box {
+            background: #f8fafb;
+            border: 1px solid #e1e8e4;
+            border-radius: 11px;
+            padding: 9px 10px;
+        }
+
+        .analytics-label {
+            font-size: 11.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: block;
+        }
+
+        .analytics-pending {
+            font-size: 11px;
+            font-weight: 600;
+            color: #855806;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .listings-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .listing-row-card {
+            display: flex;
+            gap: 11px;
+            background: #ffffff;
+            border: 1px solid #e1e8e4;
+            border-radius: 12px;
+            padding: 10px;
+            align-items: flex-start;
+        }
+
+        .listing-thumb {
+            width: 64px;
+            height: 64px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: #e9f5ef;
+            color: var(--primary-green);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: 700;
+            gap: 3px;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .listing-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .listing-thumb i {
+            font-size: 18px;
+            color: var(--green-vibrant);
+        }
+
+        .listing-row-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .listing-row-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .listing-row-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.32;
+            word-break: break-word;
+        }
+
+        .badge-status {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .badge-status.active {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #4ade80;
+        }
+
+        .badge-status.sold {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        .listing-row-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 3px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .listing-price-txt {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .listing-row-btns {
+            margin-top: 8px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tiny-btn {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-dark);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 4px 9px;
+            border-radius: 7px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .tiny-btn.sold-btn {
+            color: var(--primary-green);
+            border-color: rgba(10, 77, 46, 0.3);
+            background: #f0fdf4;
+        }
+
+        .tiny-btn.del-btn {
+            color: #b91c1c;
+            border-color: #fecaca;
+            background: #fef2f2;
+        }
+
+        /* ================= 4. ACCOUNT & SETTINGS ================= */
+        .settings-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .settings-link-row {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            background: #f8fafb;
+            border: 1px solid #e2e8e5;
+            border-radius: 11px;
+            padding: 10px 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .settings-link-row:hover {
+            background: #f0fdf4;
+            border-color: rgba(10, 77, 46, 0.3);
+        }
+
+        .settings-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+        }
+
+        .settings-ic {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #e6f4ed;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+        }
+
+        .settings-link-row.logout-item {
+            background: #fef2f2;
+            border-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .settings-link-row.logout-item .settings-ic {
+            background: #fee2e2;
+            color: #b91c1c;
+        }
+
+        /* ================= BUSINESS LOCATION SECTION INSIDE EDIT PROFILE ================= */
+        .biz-loc-section {
+            background: #f4faf7;
+            border: 1.5px solid rgba(10, 77, 46, 0.24);
+            border-radius: 13px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .biz-loc-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-bottom: 6px;
+            border-bottom: 1px solid rgba(10, 77, 46, 0.14);
+        }
+
+        .biz-loc-heading {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .biz-loc-action-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .biz-loc-btn {
+            border: 1px solid rgba(10, 77, 46, 0.32);
+            background: #ffffff;
+            color: var(--primary-green);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .biz-loc-btn.primary {
+            background: var(--primary-green);
+            color: var(--gold-light);
+            border-color: var(--accent-gold);
+        }
+
+        .biz-loc-btn.danger {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fca5a5;
+        }
+
+        .seller-location-notice {
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 3.5px solid #d97706;
+            border-radius: 10px;
+            padding: 10px 11px;
+            font-size: 12px;
+            color: #78350f;
+            line-height: 1.55;
+        }
+
+        .seller-location-notice strong {
+            display: block;
+            font-size: 12.5px;
+            color: #92400e;
+            margin-bottom: 4px;
+        }
+
+        .seller-location-notice p {
+            margin-bottom: 5px;
+        }
+
+        .seller-location-notice p:last-child {
+            margin-bottom: 0;
+        }
+
+        .biz-editor-panel {
+            display: none;
+            flex-direction: column;
+            gap: 9px;
+            background: #ffffff;
+            border: 1px solid #d5e4dd;
+            border-radius: 11px;
+            padding: 10px;
+        }
+
+        .biz-editor-panel.open {
+            display: flex;
+        }
+
+        .map-preview-card {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 11px;
+            padding: 10px;
+            display: none;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .map-preview-card.visible {
+            display: flex;
+        }
+
+        .map-pin-banner {
+            background: linear-gradient(135deg, #073821, var(--primary-green));
+            color: #ffffff;
+            border-radius: 9px;
+            padding: 9px 11px;
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 12px;
+        }
+
+        .map-pin-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .map-open-external {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            color: #073821;
+            background: linear-gradient(145deg, #f7e7b4, var(--accent-gold));
+            text-decoration: none;
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            white-space: nowrap;
+        }
+
+        .map-link-error {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 7px 10px;
+            border-radius: 8px;
+        }
+
+        .map-link-error.show {
+            display: block;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 28, 18, 0.72);
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 560px;
+            max-height: 90vh;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-head {
+            background: linear-gradient(135deg, #073821, var(--primary-green));
+            color: #ffffff;
+            padding: 12px 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .modal-head h2 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .modal-x-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1px solid rgba(247, 231, 180, 0.6);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-scroll-body {
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 11px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 13px;
+            color: var(--text-dark);
+            background: #ffffff;
+        }
+
+        .two-col-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 9px;
+        }
+
+        .three-col-inputs {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 520px) {
+            .two-col-inputs,
+            .three-col-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .alert-err {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            padding: 8px 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .alert-err.show {
+            display: block;
+        }
+
+        /* Book Image Uploader */
+        .book-img-uploader {
+            border: 1.5px dashed rgba(10, 77, 46, 0.35);
+            background: #f8fbf9;
+            border-radius: 12px;
+            padding: 11px;
+        }
+
+        .book-img-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .book-img-pick-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-green);
+            color: #ffffff;
+            border: 1px solid var(--accent-gold);
+            border-radius: 9px;
+            padding: 6px 11px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .book-img-hint {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            margin-bottom: 8px;
+        }
+
+        .book-img-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        .book-img-placeholder {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 14px 10px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        .book-img-tile {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .book-img-tile.is-cover {
+            border-color: var(--accent-gold);
+            background: #fffdf5;
+        }
+
+        .book-img-tile img {
+            width: 100%;
+            height: 84px;
+            object-fit: cover;
+            border-radius: 7px;
+            display: block;
+        }
+
+        .book-img-rm-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(185, 28, 28, 0.9);
+            color: #ffffff;
+            font-size: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cover-choice-btn {
+            width: 100%;
+            border: 1px solid rgba(10, 77, 46, 0.25);
+            background: #f1f5f9;
+            color: var(--text-dark);
+            border-radius: 7px;
+            padding: 4px 6px;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .book-img-tile.is-cover .cover-choice-btn {
+            background: var(--primary-green);
+            color: var(--gold-light);
+            border-color: var(--accent-gold);
+        }
+
+        .modal-foot {
+            padding: 11px 15px;
+            background: #f4fbf7;
+            border-top: 1px solid #dce8e2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-sec {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-dark);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-pri {
+            border: 1.5px solid var(--accent-gold);
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= 5-ITEM BOTTOM NAVIGATION ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            border-top: 1px solid rgba(10, 77, 46, 0.14);
+            z-index: 1000;
+        }
+
+        .nav-tab-btn {
+            flex: 1;
+            height: 100%;
+            min-height: 44px;
+            background: transparent;
+            border: none;
+            text-decoration: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            gap: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-tab-btn.active {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .nav-tab-btn.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 30px;
+            height: 2.5px;
+            background: linear-gradient(90deg, var(--green-vibrant), rgba(212, 175, 55, 0.85));
+            border-radius: 0 0 4px 4px;
+        }
+
+        .nav-tab-btn i {
+            font-size: 17px;
+        }
+
+        .nav-center-slot {
+            flex: 1.25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-center-floating-btn {
+            text-decoration: none;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            border: 3px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transform: translateY(-18px);
+            text-align: center;
+            padding: 4px;
+        }
+
+        .nav-center-floating-btn i {
+            font-size: 19px;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .nav-center-floating-btn span {
+            font-size: 8.8px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0a4d2e;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid var(--accent-gold);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 2500;
+            max-width: calc(100vw - 24px);
+            text-align: center;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-msg {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-left">
+            <button type="button" class="icon-btn" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="profileDropdown">
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+            </button>
+            <a href="index.html" class="brand-logo" aria-label="KroyKori Home">
+                <i class="fa-solid fa-book-open-reader" style="color: var(--accent-gold);" aria-hidden="true"></i>
+                <span><b class="k-gold">K</b>roy<b class="k-gold">K</b>ori</span>
+            </a>
+        </div>
+
+        <a href="index.html" class="header-home-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+    </header>
+
+    <!-- ================= THREE-DOT DROPDOWN MENU ================= -->
+    <nav class="dropdown-menu" id="profileDropdown" aria-label="More Options">
+        <a href="studentcorner.html" class="dropdown-item">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Student Corner</span>
+        </a>
+        <a href="saved.html" class="dropdown-item">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved Books</span>
+        </a>
+        <div class="dropdown-divider" role="separator"></div>
+        <a href="about.html" class="dropdown-item">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span>About KroyKori</span>
+        </a>
+        <a href="support.html" class="dropdown-item">
+            <i class="fa-solid fa-headset" aria-hidden="true"></i>
+            <span>Help &amp; Support</span>
+        </a>
+        <a href="terms.html" class="dropdown-item">
+            <i class="fa-solid fa-file-shield" aria-hidden="true"></i>
+            <span>Terms &amp; Conditions</span>
+        </a>
+        <a href="privacy.html" class="dropdown-item">
+            <i class="fa-solid fa-user-lock" aria-hidden="true"></i>
+            <span>Privacy Policy</span>
+        </a>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="page-container">
+
+        <!-- 1. PROFILE HEADER -->
+        <section class="surface-card profile-banner" aria-label="Profile Header">
+            <div class="profile-main-row">
+                <div class="avatar-wrapper">
+                    <div class="avatar-circle" id="avatarCircle">
+                        <img id="avatarPreviewImg" alt="Profile Picture">
+                        <span class="avatar-text" id="avatarInitials">KK</span>
+                    </div>
+                    <button type="button" class="camera-corner-btn" id="cameraTriggerBtn" aria-label="প্রোফাইল ছবি নির্বাচন করুন" title="ছবি পরিবর্তন করুন">
+                        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                    </button>
+                </div>
+
+                <div class="profile-identity">
+                    <h1 class="profile-user-name" id="headerUserName"></h1>
+                    <div class="profile-user-email" id="headerUserEmail"></div>
+                    <div class="profile-member-since">
+                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                        <span id="headerMemberSince"></span>
+                    </div>
+                </div>
+            </div>
+
+            <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+            <div class="header-cta-row">
+                <button type="button" class="btn-sell-primary" id="headerSellBookBtn">
+                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                    <span>+ Sell a Book</span>
+                </button>
+                <button type="button" class="btn-edit-outline" id="headerEditProfileBtn">
+                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                    <span>Edit Profile</span>
+                </button>
+            </div>
+
+            <div class="photo-controls-strip" id="photoControlsStrip">
+                <span id="photoStatusCaption">Local Preview (সর্বোচ্চ 2MB • JPG, PNG, WebP)</span>
+                <div class="photo-mini-actions">
+                    <button type="button" class="photo-mini-btn" id="changePhotoBtn">Change</button>
+                    <button type="button" class="photo-mini-btn danger" id="removePhotoBtn">Remove</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. PERSONAL INFORMATION (ONLY NON-EMPTY ROWS SHOWN; NO ROW-LEVEL EDIT BUTTONS) -->
+        <section class="surface-card" id="personalInfoSection" aria-labelledby="personalInfoTitle">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="personalInfoTitle">
+                        <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                        <span>Personal Information</span>
+                    </h2>
+                    <span class="mode-tag">Local Preview</span>
+                </div>
+
+                <div class="info-rows" id="personalInfoList"></div>
+
+                <div class="sub-panel" id="contactPrivacyPanel">
+                    <div class="sub-panel-title">
+                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                        <span>Listing যোগাযোগ তথ্য প্রকাশ নিয়ন্ত্রণ</span>
+                    </div>
+                    <p class="sub-panel-note">
+                        ব্যক্তিগত Email ও Exact Home Address কখনো Public Profile বা Listing-এ প্রকাশ করা হয় না। Public-এ সেলার অনুমোদিত Business Location (দোকান/হস্তান্তরস্থল ও জেলা/উপজেলা) দেখানো হয়। নিচে ডিফল্টভাবে কোন যোগাযোগ মাধ্যম প্রকাশ করতে চান তা নির্ধারণ করুন:
+                    </p>
+                    <div class="perm-list">
+                        <label class="perm-check" for="prefShowPhone">
+                            <span>Phone Number প্রকাশের অনুমতি</span>
+                            <input type="checkbox" id="prefShowPhone">
+                        </label>
+                        <label class="perm-check" for="prefShowWhatsapp">
+                            <span>WhatsApp Number প্রকাশের অনুমতি</span>
+                            <input type="checkbox" id="prefShowWhatsapp">
+                        </label>
+                        <label class="perm-check" for="prefShowFacebook">
+                            <span>Facebook Profile URL প্রকাশের অনুমতি</span>
+                            <input type="checkbox" id="prefShowFacebook">
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELLER CORNER & STATS -->
+        <section class="surface-card" id="sellerCornerSection" aria-labelledby="sellerCornerTitle">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="sellerCornerTitle">
+                        <i class="fa-solid fa-store" aria-hidden="true"></i>
+                        <span>Seller Corner</span>
+                    </h2>
+                    <span class="mode-tag">Firebase Integration Pending</span>
+                </div>
+
+                <div class="summary-tabs" role="group" aria-label="Seller Listings Filter">
+                    <button type="button" class="summary-tab-btn active" data-tab="all">
+                        <span class="summary-tab-num" id="countAllListings">0</span>
+                        <span class="summary-tab-lbl">মোট বইয়ের Listing</span>
+                    </button>
+                    <button type="button" class="summary-tab-btn" data-tab="active">
+                        <span class="summary-tab-num" id="countActiveListings">0</span>
+                        <span class="summary-tab-lbl">Active Listings</span>
+                    </button>
+                    <button type="button" class="summary-tab-btn" data-tab="sold">
+                        <span class="summary-tab-num" id="countSoldListings">0</span>
+                        <span class="summary-tab-lbl">Sold Books</span>
+                    </button>
+                </div>
+
+                <div class="analytics-grid" aria-label="Listing Engagement Statistics">
+                    <div class="analytics-box">
+                        <span class="analytics-label">মোট Views</span>
+                        <span class="analytics-pending">Firebase Integration Pending</span>
+                    </div>
+                    <div class="analytics-box">
+                        <span class="analytics-label">কতজন বইটি দেখেছে</span>
+                        <span class="analytics-pending">Firebase Integration Pending</span>
+                    </div>
+                    <div class="analytics-box">
+                        <span class="analytics-label">কতজন কেনার আগ্রহ প্রকাশ করেছে</span>
+                        <span class="analytics-pending">Firebase Integration Pending</span>
+                    </div>
+                    <div class="analytics-box">
+                        <span class="analytics-label">কতজন যোগাযোগ করেছে</span>
+                        <span class="analytics-pending">Firebase Integration Pending</span>
+                    </div>
+                </div>
+
+                <div class="listings-stack" id="sellerListingsList"></div>
+            </div>
+        </section>
+
+        <!-- 4. ACCOUNT & SETTINGS -->
+        <section class="surface-card" id="accountSettingsSection" aria-labelledby="accountSettingsTitle">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="accountSettingsTitle">
+                        <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                        <span>Account &amp; Settings</span>
+                    </h2>
+                </div>
+
+                <div class="sub-panel" id="notificationPrefPanel" style="margin-top: 0; margin-bottom: 10px;">
+                    <div class="sub-panel-title">
+                        <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                        <span>Notification Settings</span>
+                    </div>
+                    <div class="perm-list">
+                        <label class="perm-check" for="prefOfficialNotif">
+                            <span>KroyKori নোটিফিকেশন সতর্কতা চালু রাখুন</span>
+                            <input type="checkbox" id="prefOfficialNotif">
+                        </label>
+                    </div>
+                </div>
+
+                <div class="settings-stack">
+                    <button type="button" class="settings-link-row" id="menuEditProfileBtn">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span>
+                            <span>Edit Profile</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="settings-link-row" id="menuPrivacyBtn">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                            <span>Privacy Settings</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                    </button>
+
+                    <button type="button" class="settings-link-row" id="menuNotificationBtn">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+                            <span>Notification Settings</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                    </button>
+
+                    <a href="support.html" class="settings-link-row">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                            <span>Help &amp; Support</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                    </a>
+
+                    <a href="terms.html" class="settings-link-row">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-file-contract" aria-hidden="true"></i></span>
+                            <span>Terms &amp; Conditions</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                    </a>
+
+                    <button type="button" class="settings-link-row logout-item" id="menuLogoutBtn">
+                        <span class="settings-left">
+                            <span class="settings-ic"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
+                            <span>Log Out</span>
+                        </span>
+                        <i class="fa-solid fa-chevron-right" style="color: #b91c1c;" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= SINGLE FULL EDIT PROFILE MODAL (WITH BUSINESS LOCATION) ================= -->
+    <div class="modal-backdrop" id="editProfileModal" role="dialog" aria-modal="true" aria-labelledby="editProfileModalHeading">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="editProfileModalHeading">Edit Profile</h2>
+                <button type="button" class="modal-x-btn" id="closeEditProfileBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <form id="editProfileForm" class="modal-scroll-body" novalidate>
+                <div class="alert-err" id="editProfileErr" role="alert"></div>
+
+                <div class="input-group">
+                    <label for="editNameInput">Full Name *</label>
+                    <input type="text" id="editNameInput" maxlength="80" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="editEmailInput">Email Address (ভবিষ্যতে Firebase Auth-এর মাধ্যমে ইমেইল পরিবর্তন/ভেরিফিকেশন নিয়ন্ত্রিত হবে)</label>
+                    <input type="email" id="editEmailInput" maxlength="120">
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="editPhoneInput">Phone Number</label>
+                        <input type="tel" id="editPhoneInput" maxlength="20" placeholder="+8801XXXXXXXXX">
+                    </div>
+                    <div class="input-group">
+                        <label for="editWhatsappInput">WhatsApp Number</label>
+                        <input type="tel" id="editWhatsappInput" maxlength="20" placeholder="+8801XXXXXXXXX">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="editFacebookInput">Facebook Profile URL</label>
+                    <input type="url" id="editFacebookInput" maxlength="220" placeholder="https://www.facebook.com/...">
+                </div>
+
+                <div class="input-group">
+                    <label for="editAddressInput">Private Address (ঐচ্ছিক — কখনো Public করা হবে না)</label>
+                    <textarea id="editAddressInput" rows="2" maxlength="180" placeholder="আপনার ব্যক্তিগত ঠিকানা (ঐচ্ছিক)"></textarea>
+                </div>
+
+                <!-- BUSINESS LOCATION / ব্যবসার লোকেশন SECTION -->
+                <div class="biz-loc-section" id="businessLocationSection">
+                    <div class="biz-loc-top">
+                        <span class="biz-loc-heading">
+                            <i class="fa-solid fa-shop" aria-hidden="true"></i>
+                            <span>Business Location / ব্যবসার লোকেশন</span>
+                        </span>
+                        <div class="biz-loc-action-row">
+                            <button type="button" class="biz-loc-btn primary" id="addBizLocationBtn">
+                                <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                                <span>Add Your Location</span>
+                            </button>
+                            <button type="button" class="biz-loc-btn" id="editBizLocationBtn" style="display: none;">
+                                <i class="fa-solid fa-pen" aria-hidden="true"></i>
+                                <span>Edit Location</span>
+                            </button>
+                            <button type="button" class="biz-loc-btn danger" id="removeBizLocationBtn" style="display: none;">
+                                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                                <span>Remove Location</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="seller-location-notice">
+                        <strong>আপনার ব্যবসার লোকেশন যুক্ত করুন!</strong>
+                        <p>
+                            আপনার দোকান, ব্যবসার স্থান অথবা বই হস্তান্তরের নির্ধারিত লোকেশন ম্যাপে যুক্ত করলে ক্রেতারা আপনার অবস্থান সম্পর্কে আরও পরিষ্কার ধারণা পাবেন। এতে আপনার Seller Profile আরও পেশাদার ও বিশ্বাসযোগ্যভাবে উপস্থাপিত হবে এবং ক্রেতাদের সঙ্গে যোগাযোগ সহজ হবে।
+                        </p>
+                        <p>
+                            নিরাপত্তার জন্য ব্যক্তিগত বাসার সঠিক অবস্থান না দিয়ে আপনার ব্যবসার স্থান অথবা জনসমাগমপূর্ণ কোনো নির্ধারিত হস্তান্তরস্থল যুক্ত করার পরামর্শ দেওয়া হচ্ছে।
+                        </p>
+                    </div>
+
+                    <div class="biz-editor-panel" id="bizLocationEditorPanel">
+                        <div class="input-group">
+                            <label for="bizLocationNameInput">Location Name / দোকান বা হস্তান্তরস্থলের নাম</label>
+                            <input type="text" id="bizLocationNameInput" maxlength="120" placeholder="যেমন: বাজার রোড বই ঘর / কলেজ গেট হস্তান্তর পয়েন্ট">
+                        </div>
+
+                        <div class="three-col-inputs">
+                            <div class="input-group">
+                                <label for="editDivisionSelect">Division</label>
+                                <select id="editDivisionSelect">
+                                    <option value="">-- বিভাগ নির্বাচন করুন --</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="editDistrictSelect">District</label>
+                                <select id="editDistrictSelect" disabled>
+                                    <option value="">-- জেলা নির্বাচন করুন --</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="editUpazilaSelect">Upazila</label>
+                                <select id="editUpazilaSelect" disabled>
+                                    <option value="">-- উপজেলা নির্বাচন করুন --</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="bizMapsUrlInput">Google Maps Location Link</label>
+                            <input type="url" id="bizMapsUrlInput" maxlength="300" placeholder="https://maps.google.com/?q=... বা https://www.google.com/maps/...">
+                        </div>
+
+                        <div class="two-col-inputs">
+                            <div class="input-group">
+                                <label for="bizLatInput">Latitude</label>
+                                <input type="text" id="bizLatInput" maxlength="25" placeholder="যেমন: 22.6900">
+                            </div>
+                            <div class="input-group">
+                                <label for="bizLngInput">Longitude</label>
+                                <input type="text" id="bizLngInput" maxlength="25" placeholder="যেমন: 90.6500">
+                            </div>
+                        </div>
+
+                        <div class="biz-loc-action-row">
+                            <button type="button" class="biz-loc-btn" id="captureOneTimeGpsBtn">
+                                <i class="fa-solid fa-location-crosshairs" aria-hidden="true"></i>
+                                <span>বর্তমান অবস্থান নিন (একবার)</span>
+                            </button>
+                            <button type="button" class="biz-loc-btn primary" id="saveBizLocationBtn">
+                                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                                <span>Save Location</span>
+                            </button>
+                        </div>
+
+                        <div class="map-link-error" id="bizMapErrorBox" role="alert"></div>
+
+                        <label class="perm-check" for="bizPublicPermissionCheck">
+                            <span>এই Business Location Public Profile-এ দেখানোর অনুমতি দিন</span>
+                            <input type="checkbox" id="bizPublicPermissionCheck">
+                        </label>
+                    </div>
+
+                    <div class="map-preview-card" id="bizMapPreviewCard" aria-label="Map Preview">
+                        <div class="map-pin-banner">
+                            <span class="map-pin-badge">
+                                <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                                <span id="mapPreviewPinText">Location Pin</span>
+                            </span>
+                            <a class="map-open-external" id="mapPreviewExternalLink" href="#" target="_blank" rel="noopener noreferrer">
+                                <span>Google Maps-এ খুলুন</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                        <div style="font-size: 12px; color: var(--text-dark); line-height: 1.5;" id="mapPreviewDetailsText"></div>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-foot">
+                <button type="button" class="btn-sec" id="cancelEditProfileBtn">Cancel</button>
+                <button type="submit" form="editProfileForm" class="btn-pri">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= COMPLETE SELL A BOOK LISTING FORM MODAL ================= -->
+    <div class="modal-backdrop" id="sellBookFormModal" role="dialog" aria-modal="true" aria-labelledby="sellBookFormHeading">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="sellBookFormHeading">Sell a Book — Listing Form (Local Preview)</h2>
+                <button type="button" class="modal-x-btn" id="closeSellBookFormBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <form id="sellBookForm" class="modal-scroll-body" novalidate>
+                <div class="alert-err" id="sellBookFormErr" role="alert"></div>
+
+                <div class="input-group">
+                    <label for="bookTitleInput">বইয়ের নাম *</label>
+                    <input type="text" id="bookTitleInput" maxlength="160" placeholder="বইয়ের সম্পূর্ণ নাম লিখুন" required>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="bookAuthorInput">লেখকের নাম</label>
+                        <input type="text" id="bookAuthorInput" maxlength="120" placeholder="লেখকের নাম">
+                    </div>
+                    <div class="input-group">
+                        <label for="bookPublisherInput">প্রকাশনীর নাম</label>
+                        <input type="text" id="bookPublisherInput" maxlength="120" placeholder="প্রকাশনীর নাম">
+                    </div>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="bookEditionInput">সংস্করণ (Edition)</label>
+                        <input type="text" id="bookEditionInput" maxlength="60" placeholder="যেমন: ১ম / ৫ম সংস্করণ">
+                    </div>
+                    <div class="input-group">
+                        <label for="bookIsbnInput">ISBN (ঐচ্ছিক)</label>
+                        <input type="text" id="bookIsbnInput" maxlength="40" placeholder="ISBN (ঐচ্ছিক)">
+                    </div>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="bookCategorySelect">Category *</label>
+                        <select id="bookCategorySelect">
+                            <option value="">-- নির্বাচন করুন --</option>
+                            <option value="Class 6–10">Class 6–10</option>
+                            <option value="SSC">SSC</option>
+                            <option value="HSC">HSC</option>
+                            <option value="Admission">Admission</option>
+                            <option value="University">University</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bookSubjectInput">বিষয় (Subject)</label>
+                        <input type="text" id="bookSubjectInput" maxlength="100" placeholder="যেমন: পদার্থবিজ্ঞান / বাংলা">
+                    </div>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="bookClassExamInput">শ্রেণি বা পরীক্ষা (Class/Exam)</label>
+                        <input type="text" id="bookClassExamInput" maxlength="100" placeholder="যেমন: HSC / SSC / Honours">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bookAcademicYearSelect">শিক্ষাবর্ষ (Academic Year)</label>
+                        <select id="bookAcademicYearSelect">
+                            <option value="প্রযোজ্য নয়">প্রযোজ্য নয়</option>
+                            <option value="২০২৪">২০২৪</option>
+                            <option value="২০২৫">২০২৫</option>
+                            <option value="২০২৬">২০২৬</option>
+                            <option value="২০২৭">২০২৭</option>
+                            <option value="২০২৮">২০২৮</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="bookConditionInput">বইয়ের অবস্থা (Condition)</label>
+                        <input type="text" id="bookConditionInput" maxlength="140" placeholder="যেমন: ভালো, ছেঁড়া নেই">
+                    </div>
+
+                    <div class="input-group">
+                        <label for="bookPriceInput">মূল্য (Price ৳)</label>
+                        <input type="text" id="bookPriceInput" maxlength="30" placeholder="যেমন: ৳ ২৫০ বা ২৫০">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="bookDescInput">বিস্তারিত বিবরণ (Description)</label>
+                    <textarea id="bookDescInput" rows="3" maxlength="800" placeholder="বইয়ের অবস্থা ও অন্যান্য তথ্য লিখুন..."></textarea>
+                </div>
+
+                <!-- Book Image Uploader (Max 4 images, 4MB max each, Main/Cover choice, Remove, Placeholder) -->
+                <div class="book-img-uploader">
+                    <div class="book-img-top">
+                        <span style="font-size: 12.5px; font-weight: 700; color: var(--primary-green);">
+                            বইয়ের ছবি (<span id="bookImgCount">0</span>/4)
+                        </span>
+                        <button type="button" class="book-img-pick-btn" id="pickBookImagesBtn">
+                            <i class="fa-solid fa-images" aria-hidden="true"></i>
+                            <span>ছবি যোগ করুন</span>
+                        </button>
+                    </div>
+                    <input type="file" id="bookImagesInput" accept="image/jpeg,image/png,image/webp" multiple hidden>
+                    <p class="book-img-hint">
+                        সর্বোচ্চ ৪টি ছবি (প্রতিটি সর্বোচ্চ 4MB, JPG/PNG/WebP)। প্রথম ছবিটি Default Cover হবে; যেকোনো ছবিকে Main/Cover হিসেবে সেট বা Remove করা যাবে।
+                    </p>
+                    <div class="book-img-grid" id="bookImagesPreviewGrid"></div>
+                </div>
+
+                <!-- Seller Information (Auto-filled from Profile; editing here does NOT change Profile) -->
+                <div class="sub-panel" style="margin-top: 2px;">
+                    <div class="sub-panel-title">
+                        <i class="fa-solid fa-address-book" aria-hidden="true"></i>
+                        <span>Seller Information (Profile থেকে Auto-fill)</span>
+                    </div>
+                    <p class="sub-panel-note">
+                        এখানে কোনো তথ্য বদলালে মূল Profile-এর তথ্য অপরিবর্তিত থাকবে। Exact Home Address ও Email কখনো Public করা হয় না। কোন যোগাযোগের তথ্য এই Listing-এ প্রকাশ হবে তা নিচে নির্বাচন করুন:
+                    </p>
+
+                    <div class="input-group" style="margin-bottom: 8px;">
+                        <label for="listingSellerNameInput">Seller Name</label>
+                        <input type="text" id="listingSellerNameInput" maxlength="80">
+                    </div>
+
+                    <div class="two-col-inputs" style="margin-bottom: 8px;">
+                        <div class="input-group">
+                            <label for="listingPhoneInput">Phone Number</label>
+                            <input type="tel" id="listingPhoneInput" maxlength="20">
+                        </div>
+                        <div class="input-group">
+                            <label for="listingWhatsappInput">WhatsApp Number</label>
+                            <input type="tel" id="listingWhatsappInput" maxlength="20">
+                        </div>
+                    </div>
+
+                    <div class="input-group" style="margin-bottom: 8px;">
+                        <label for="listingFacebookInput">Facebook Profile URL</label>
+                        <input type="url" id="listingFacebookInput" maxlength="220">
+                    </div>
+
+                    <div class="two-col-inputs" style="margin-bottom: 8px;">
+                        <div class="input-group">
+                            <label for="listingDistrictInput">জেলা (District)</label>
+                            <input type="text" id="listingDistrictInput" maxlength="80" placeholder="জেলা">
+                        </div>
+                        <div class="input-group">
+                            <label for="listingUpazilaInput">উপজেলা (Upazila)</label>
+                            <input type="text" id="listingUpazilaInput" maxlength="80" placeholder="উপজেলা">
+                        </div>
+                    </div>
+
+                    <div class="perm-list">
+                        <label class="perm-check" for="allowListingPhone">
+                            <span>এই Listing-এ Phone Number প্রকাশ করুন</span>
+                            <input type="checkbox" id="allowListingPhone">
+                        </label>
+                        <label class="perm-check" for="allowListingWhatsapp">
+                            <span>এই Listing-এ WhatsApp Number প্রকাশ করুন</span>
+                            <input type="checkbox" id="allowListingWhatsapp">
+                        </label>
+                        <label class="perm-check" for="allowListingFacebook">
+                            <span>এই Listing-এ Facebook Profile URL প্রকাশ করুন</span>
+                            <input type="checkbox" id="allowListingFacebook">
+                        </label>
+                    </div>
+                </div>
+            </form>
+            <div class="modal-foot">
+                <button type="button" class="btn-sec" id="cancelSellBookFormBtn">Cancel</button>
+                <button type="submit" form="sellBookForm" class="btn-pri">Save Local Preview</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Popup -->
+    <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+    <!-- ================= 5-ITEM BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+        <a href="index.html" class="nav-tab-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="studentcorner.html" class="nav-tab-btn">
+            <i class="fa-solid fa-book-open" aria-hidden="true"></i>
+            <span>Books</span>
+        </a>
+
+        <div class="nav-center-slot">
+            <a href="studentcorner.html" class="nav-center-floating-btn" aria-label="Student Corner">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>Student Corner</span>
+            </a>
+        </div>
+
+        <a href="saved.html" class="nav-tab-btn">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved</span>
+        </a>
+
+        <a href="profile.html" class="nav-tab-btn active" aria-current="page">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        // ================= BANGLADESH DIVISIONS, DISTRICTS & UPAZILAS =================
+        const BD_GEO_DATA = {
+            'বরিশাল': {
+                'বরগুনা': ['আমতলী', 'বামনা', 'বরগুনা সদর', 'বেতাগী', 'পাথরঘাটা', 'তালতলী'],
+                'বরিশাল': ['আগৈলঝাড়া', 'বাবুগঞ্জ', 'বাকেরগঞ্জ', 'বানারীপাড়া', 'গৌরনদী', 'হিজলা', 'মেহেন্দিগঞ্জ', 'মুলাদী', 'বরিশাল সদর', 'উজিরপুর'],
+                'ভোলা': ['বোরহানউদ্দিন', 'চরফ্যাশন', 'দৌলতখান', 'ভোলা সদর', 'লালমোহন', 'মনপুরা', 'তজুমদ্দিন'],
+                'ঝালকাঠি': ['ঝালকাঠি সদর', 'কাঁঠালিয়া', 'নলছিটি', 'রাজাপুর'],
+                'পটুয়াখালী': ['বাউফল', 'দশমিনা', 'দুমকি', 'গলাচিপা', 'কলাপাড়া', 'মির্জাগঞ্জ', 'পটুয়াখালী সদর', 'রাঙ্গাবালী'],
+                'পিরোজপুর': ['ভান্ডারিয়া', 'ইন্দুরকানী', 'কাউখালী', 'মঠবাড়িয়া', 'নাজিরপুর', 'নেছারাবাদ', 'পিরোজপুর সদর']
+            },
+            'চট্টগ্রাম': {
+                'বান্দরবান': ['আলীকদম', 'বান্দরবান সদর', 'লামা', 'নাইক্ষ্যংছড়ি', 'রোয়াংছড়ি', 'রুমা', 'থানচি'],
+                'ব্রাহ্মণবাড়িয়া': ['আখাউড়া', 'আশুগঞ্জ', 'বাঞ্ছারামপুর', 'বিজয়নগর', 'ব্রাহ্মণবাড়িয়া সদর', 'কসবা', 'নবীনগর', 'নাসিরনগর', 'সরাইল'],
+                'চাঁদপুর': ['চাঁদপুর সদর', 'ফরিদগঞ্জ', 'হাইমচর', 'হাজীগঞ্জ', 'কচুয়া', 'মতলব দক্ষিণ', 'মতলব উত্তর', 'শাহরাস্তি'],
+                'চট্টগ্রাম': ['আনোয়ারা', 'বাঁশখালী', 'বোয়ালখালী', 'চন্দনাইশ', 'ফটিকছড়ি', 'হাটহাজারী', 'কর্ণফুলী', 'লোহাগাড়া', 'মীরসরাই', 'পটিয়া', 'রাঙ্গুনিয়া', 'রাউজান', 'সন্দ্বীপ', 'সাতকানিয়া', 'সীতাকুণ্ড'],
+                'কুমিল্লা': ['বরুড়া', 'ব্রাহ্মণপাড়া', 'বুড়িচং', 'চান্দিনা', 'চৌদ্দগ্রাম', 'কুমিল্লা সদর', 'কুমিল্লা সদর দক্ষিণ', 'দাউদকান্দি', 'দেবিদ্বার', 'হোমনা', 'লাকসাম', 'লালমাই', 'মেঘনা', 'মনোহরগঞ্জ', 'মুরাদনগর', 'নাঙ্গলকোট', 'তিতাস'],
+                'কক্সবাজার': ['চকরিয়া', 'কক্সবাজার সদর', 'কুতুবদিয়া', 'মহেশখালী', 'পেকুয়া', 'রামু', 'টেকনাফ', 'উখিয়া'],
+                'ফেনী': ['ছাগলনাইয়া', 'দাগনভূঞা', 'ফেনী সদর', 'ফুলগাজী', 'পরশুরাম', 'সোণাগাজী'],
+                'খাগড়াছড়ি': ['দীঘিনালা', 'খাগড়াছড়ি সদর', 'লক্ষ্মীছড়ি', 'মহালছড়ি', 'মানিকছড়ি', 'মাটিরাঙ্গা', 'পানছড়ি', 'রামগড়'],
+                'লক্ষ্মীপুর': ['কমলনগর', 'লক্ষ্মীপুর সদর', 'রায়পুর', 'রামগতি', 'রামগঞ্জ'],
+                'নোয়াখালী': ['বেগমগঞ্জ', 'চাটখিল', 'কোম্পানীগঞ্জ', 'হাতিয়া', 'কবিরহাট', 'নোয়াখালী সদর', 'সেনবাগ', 'সোনাইমুড়ী', 'সুবর্ণচর'],
+                'রাঙ্গামাটি': ['বাঘাইছড়ি', 'বরকল', 'বেলছড়ি', 'জুরাছড়ি', 'কাপ্তাই', 'কাউখালী', 'লংগদু', 'নানিয়ারচর', 'রাঙ্গামাটি সদর', 'রাজস্থলী']
+            },
+            'ঢাকা': {
+                'ঢাকা': ['ধামরাই', 'দোহার', 'কেরানীগঞ্জ', 'নবাবগঞ্জ', 'সাভার'],
+                'ফরিদপুর': ['আলফাডাঙ্গা', 'ভাঙ্গা', 'বোয়ালমারী', 'চরভদ্রাসন', 'ফরিদপুর সদর', 'মধুখালী', 'নগরকান্দা', 'সদরপুর', 'শালথা'],
+                'গাজীপুর': ['গাজীপুর সদর', 'কালিয়াকৈর', 'কাপাসিয়া', 'শ্রীপুর', 'টঙ্গী'],
+                'গোপালগঞ্জ': ['গোপালগঞ্জ সদর', 'কাশিয়ানী', 'কোটালীপাড়া', 'মুকসুদপুর', 'টুঙ্গিপাড়া'],
+                'কিশোরগঞ্জ': ['অষ্টগ্রাম', 'বাজিতপুর', 'ভৈরব', 'হোসেনপুর', 'ইটনা', 'করিমগঞ্জ', 'কটিয়াদী', 'কিশোরগঞ্জ সদর', 'কুলিয়ারচর', 'মিঠামইন', 'নিকলী', 'পাকুন্দিয়া', 'তাড়াইল'],
+                'মাদারীপুর': ['ডাসার', 'কালকিনি', 'মাদারীপুর সদর', 'রাজৈর', 'শিবচর'],
+                'মানিকগঞ্জ': ['দৌলতপুর', 'ঘিওর', 'হরিরামপুর', 'মানিকগঞ্জ সদর', 'সাতুরিয়া', 'শিবালয়', 'সিংগাইর'],
+                'মুন্সীগঞ্জ': ['গজারিয়া', 'লৌহজং', 'মুন্সীগঞ্জ সদর', 'সিরাজদীখান', 'শ্রীনগর', 'টঙ্গিবাড়ী'],
+                'নারায়ণগঞ্জ': ['আড়াইহাজার', 'বন্দর', 'নারায়ণগঞ্জ সদর', 'রূপগঞ্জ', 'সোনারগাঁও'],
+                'নরসিংদী': ['বেলাবো', 'মনোহরদী', 'নরসিংদী সদর', 'পলাশ', 'রায়পুরা', 'শিবপুর'],
+                'রাজবাড়ী': ['বালিয়াকান্দি', 'গোয়ালন্দ', 'কালুখালী', 'পাংশা', 'রাজবাড়ী সদর'],
+                'শরীয়তপুর': ['ভেদরগঞ্জ', 'ডামুড্যা', 'গোসাইরহাট', 'নড়িয়া', 'সখিপুর', 'শরীয়তপুর সদর'],
+                'টাঙ্গাইল': ['বাসাইল', 'ভুঞাপুর', 'দেলদুয়ার', 'ধনবাড়ী', 'ঘাটাইল', 'গোপালপুর', 'কালিহাতী', 'মধুপুর', 'মির্জাপুর', 'নাগরপুর', 'সখিপুর', 'টাঙ্গাইল সদর']
+            },
+            'খুলনা': {
+                'বাগেরহাট': ['বাগেরহাট সদর', 'চিতলমারী', 'ফকিরহাট', 'কচুয়া', 'মোল্লাহাট', 'মোংলা', 'মোড়েলগঞ্জ', 'রামপাল', 'শরণখোলা'],
+                'চুয়াডাঙ্গা': ['আলমডাঙ্গা', 'চুয়াডাঙ্গা সদর', 'দামুড়হুদা', 'জীবননগর'],
+                'যশোর': ['অভয়নগর', 'বাঘারপাড়া', 'চৌগাছা', 'যশোর সদর', 'ঝিকরগাছা', 'কপালিয়া', 'কেশবপুর', 'মণিরামপুর', 'শার্শা'],
+                'ঝিনাইদহ': ['হরিণাকুণ্ডু', 'ঝিনাইদহ সদর', 'কালীগঞ্জ', 'কোটচাঁদপুর', 'মহেশপুর', 'শৈলকুপা'],
+                'খুলনা': ['বটিয়াঘাটা', 'দাকোপ', 'দিঘলিয়া', 'ডুমুরিয়া', 'কয়রা', 'পাইকগাছা', 'ফুলতলা', 'রূপসা', 'তেরখাদা'],
+                'কুষ্টিয়া': ['ভেড়ামারা', 'দৌলতপুর', 'খোকসা', 'কুমারখালী', 'কুষ্টিয়া সদর', 'মিরপুর'],
+                'মাগুরা': ['মাগুরা সদর', 'মহম্মদপুর', 'শালিখা', 'শ্রীপুর'],
+                'মেহেরপুর': ['গাংনী', 'মেহেরপুর সদর', 'মুজিবনগর'],
+                'নড়াইল': ['কালিয়া', 'লোহাগড়া', 'নড়াইল সদর'],
+                'সাতক্ষীরা': ['আশাশুনি', 'দেবহাটা', 'কলারোয়া', 'কালীগঞ্জ', 'সাতক্ষীরা সদর', 'শ্যামনগর', 'তালা']
+            },
+            'ময়মনসিংহ': {
+                'জামালপুর': ['বকশীগঞ্জ', 'দেওয়ানগঞ্জ', 'ইসলামপুর', 'জামালপুর সদর', 'মাদারগঞ্জ', 'মেলান্দহ', 'সরিষাবাড়ী'],
+                'ময়মনসিংহ': ['ভালুকা', 'ধোবাউড়া', 'ফুলবাড়িয়া', 'গফরগাঁও', 'গৌরীপুর', 'হালুয়াঘাট', 'ঈশ্বরগঞ্জ', 'ময়মনসিংহ সদর', 'মুক্তাগাছা', 'নান্দাইল', 'তারাকান্দা', 'ত্রিশাল'],
+                'নেত্রকোণা': ['আটপাড়া', 'বারহাট্টা', 'দুর্গাপুর', 'কলমাকান্দা', 'কেন্দুয়া', 'খালিয়াজুরি', 'মদন', 'মোহনগঞ্জ', 'নেত্রকোণা সদর', 'পূর্বধলা'],
+                'শেরপুর': ['ঝিনাইগাতী', 'নকলা', 'নালিতাবাড়ী', 'শেরপুর সদর', 'শ্রীবরদী']
+            },
+            'রাজশাহী': {
+                'বগুড়া': ['আদমদীঘি', 'বগুড়া সদর', 'ধুনট', 'দুপচাঁচিয়া', 'গাবতলী', 'কাহালু', 'নন্দীগ্রাম', 'শাজাহানপুর', 'শেরপুর', 'শিবগঞ্জ', 'সোনাতলা'],
+                'জয়পুরহাট': ['আক্কেলপুর', 'জয়পুরহাট সদর', 'কালাই', 'ক্ষেতলাল', 'পাঁচবিবি'],
+                'নওগাঁ': ['আত্রাই', 'বদলগাছী', 'ধামইরহাট', 'মহাদেবপুর', 'মান্দা', 'নওগাঁ সদর', 'নিয়ামতপুর', 'পত্নীতলা', 'পোরশা', 'রানীনগর', 'সাপাহার'],
+                'নাটোর': ['বাগাতিপাড়া', 'বড়াইগ্রাম', 'গুরুদাসপুর', 'লালপুর', 'নাটোর সদর', 'নলডাঙ্গা', 'সিংড়া'],
+                'চাঁপাইনবাবগঞ্জ': ['ভোলাহাট', 'চাঁপাইনবাবগঞ্জ সদর', 'গোমস্তাপুর', 'নাচোল', 'শিবগঞ্জ'],
+                'পাবনা': ['আটঘরিয়া', 'বেড়া', 'ভাঙ্গুড়া', 'চাটমোহর', 'ফরিদপুর', 'ঈশ্বরদী', 'পাবনা সদর', 'সাঁথিয়া', 'সুজানগর'],
+                'রাজশাহী': ['বাঘা', 'বাগমারা', 'চারঘাট', 'দুর্গাপুর', 'গোদাগাড়ী', 'মোহনপুর', 'পবা', 'পুঠিয়া', 'তানোর'],
+                'সিরাজগঞ্জ': ['বেলকুচি', 'চৌহালী', 'কামারখন্দ', 'কাজীপুর', 'রায়গঞ্জ', 'শাহজাদপুর', 'সিরাজগঞ্জ সদর', 'তাড়াশ', 'উল্লাপাড়া']
+            },
+            'রংপুর': {
+                'দিনাজপুর': ['বিরামপুর', 'বিরল', 'বোচাগঞ্জ', 'চিরিরবন্দর', 'দিনাজপুর সদর', 'ফুলবাড়ী', 'ঘোড়াঘাট', 'হাকিমপুর', 'কাহারোল', 'খাঁনসামা', 'নবাবগঞ্জ', 'পার্বতীপুর'],
+                'গাইবান্ধা': ['ফুলছড়ি', 'গাইবান্ধা সদর', 'গোবিন্দগঞ্জ', 'পলাশবাড়ী', 'সাদুল্লাপুর', 'সাঘাটা', 'সুন্দরগঞ্জ'],
+                'কুড়িগ্রাম': ['ভুরুঙ্গামারী', 'চর রাজীবপুর', 'চিলমারী', 'ফুলবাড়ী', 'কুড়িগ্রাম সদর', 'নাগেশ্বরী', 'রাজারহাট', 'রৌমারী', 'উলিপুর'],
+                'লালমনিরহাট': ['আদিতমারী', 'হাতীবান্ধা', 'কালীগঞ্জ', 'লালমনিরহাট সদর', 'পাটগ্রাম'],
+                'নীলফামারী': ['ডিমলা', 'ডোমার', 'জলঢাকা', 'কিশোরগঞ্জ', 'নীলফামারী সদর', 'সৈয়দপুর'],
+                'পঞ্চগড়': ['আটোয়ারী', 'বোদা', 'দেবীগঞ্জ', 'পঞ্চগড় সদর', 'তেঁতুলিয়া'],
+                'রংপুর': ['বদরগঞ্জ', 'গঙ্গাচড়া', 'কাউনিয়া', 'মিঠাপুকুর', 'পীরগাছা', 'পীরগঞ্জ', 'রংপুর সদর', 'তারাগঞ্জ'],
+                'ঠাকুরগাঁও': ['বালিয়াডাঙ্গী', 'হরিপুর', 'পীরগঞ্জ', 'রাণীশংকৈল', 'ঠাকুরগাঁও সদর']
+            },
+            'সিলেট': {
+                'হবিগঞ্জ': ['আজমিরীগঞ্জ', 'বাহুবল', 'বানিয়াচং', 'চুনারুঘাট', 'হবিগঞ্জ সদর', 'লাখাই', 'মাধবপুর', 'নবীগঞ্জ', 'শায়েস্তাগঞ্জ'],
+                'মৌলভীবাজার': ['বড়লেখা', 'জুড়ী', 'কমলগঞ্জ', 'কুলাউড়া', 'মৌলভীবাজার সদর', 'রাজনগর', 'শ্রীমঙ্গল'],
+                'সুনামগঞ্জ': ['বিশ্বম্ভরপুর', 'ছাতক', 'দক্ষিণ সুনামগঞ্জ', 'দিরাই', 'ধর্মপাশা', 'দোয়ারাবাজার', 'জগন্নাথপুর', 'জামালগঞ্জ', 'শাল্লা', 'সুনামগঞ্জ সদর', 'তাহিরপুর'],
+                'সিলেট': ['বালাগঞ্জ', 'বিয়ানীবাজার', 'বিশ্বনাথ', 'কোম্পানীগঞ্জ', 'ফেঞ্চুগঞ্জ', 'গোলাপগঞ্জ', 'গোয়াইনঘাট', 'জৈন্তাপুর', 'কানাইঘাট', 'ওসমানীনগর', 'সিলেট সদর', 'জকিগঞ্জ']
+            }
+        };
+
+        // ================= LOCAL PREVIEW STATE (NO FIREBASE ACTIVE YET) =================
+        // Large Base64 images are NOT stored in localStorage.
+        // Future Firestore user doc: `users/{uid}` with `businessLocation` & `publicBusinessLocation`
+        // Future Storage avatar path: `users/{uid}/profile/avatar_{timestamp}.{ext}`
+        // Safe Avatar Replacement Rule: Upload new -> Update Firestore -> Only after both succeed, delete old Storage file.
+        const PROFILE_STORAGE_KEY = 'kroykori_profile_phase1_v1';
+
+        const DEFAULT_PROFILE = {
+            uid: 'local_guest_user',
+            fullName: 'KroyKori Student Member',
+            email: 'student.member@example.com',
+            phone: '+8801700000000',
+            whatsapp: '+8801700000000',
+            facebookUrl: 'https://www.facebook.com/',
+            division: 'বরিশাল',
+            district: 'ভোলা',
+            upazila: 'বোরহানউদ্দিন',
+            address: '',
+            publicBusinessLocation: false,
+            businessLocation: {
+                locationName: '',
+                division: 'বরিশাল',
+                district: 'ভোলা',
+                upazila: 'বোরহানউদ্দিন',
+                mapsUrl: '',
+                latitude: '',
+                longitude: '',
+                isPublic: false
+            },
+            memberSince: 'ডিসেম্বর ২০২৬',
+            photoStoragePath: '',
+            privacy: {
+                showPhone: false,
+                showWhatsapp: true,
+                showFacebook: false
+            },
+            notifications: {
+                officialUpdates: true
+            },
+            listings: [
+                {
+                    id: 'demo-book-1',
+                    ownerUid: 'local_guest_user',
+                    title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (গাইডসহ)',
+                    author: 'ড. মো. আনোয়ার হোসেন',
+                    publisher: 'লেকচার পাবলিকেশন্স',
+                    edition: 'সর্বশেষ সংস্করণ',
+                    isbn: '',
+                    category: 'HSC',
+                    subject: 'সমাজকর্ম',
+                    classOrExam: 'HSC মানবিক বিভাগ',
+                    academicYear: '২০২৬',
+                    condition: 'ভালো অবস্থা, ছেঁড়া নেই',
+                    price: '৳ ৩২০',
+                    description: 'HSC পরীক্ষার প্রস্তুতির জন্য ব্যবহৃত বই ও গাইড।',
+                    location: 'ভোলা • বোরহানউদ্দিন',
+                    status: 'active',
+                    sellerContact: {
+                        sellerName: 'KroyKori Student Member',
+                        phone: '+8801700000000',
+                        whatsapp: '+8801700000000',
+                        facebookUrl: 'https://www.facebook.com/',
+                        district: 'ভোলা',
+                        upazila: 'বোরহানউদ্দিন'
+                    },
+                    contactPermissions: {
+                        showPhone: false,
+                        showWhatsapp: true,
+                        showFacebook: false
+                    }
+                },
+                {
+                    id: 'demo-book-2',
+                    ownerUid: 'local_guest_user',
+                    title: 'SSC গণিত পূর্ণাঙ্গ টেস্ট পেপার',
+                    author: '',
+                    publisher: 'পাঞ্জেরী পাবলিকেশন্স',
+                    edition: '২০২৫ সংস্করণ',
+                    isbn: '',
+                    category: 'SSC',
+                    subject: 'গণিত',
+                    classOrExam: 'SSC',
+                    academicYear: '২০২৫',
+                    condition: 'প্রায় নতুনের মতো',
+                    price: '৳ ২৫০',
+                    description: 'পরিচ্ছন্ন কপি, কোনো পাতা ছেঁড়া নেই।',
+                    location: 'বরিশাল • বরিশাল সদর',
+                    status: 'sold',
+                    sellerContact: {
+                        sellerName: 'KroyKori Student Member',
+                        phone: '+8801700000000',
+                        whatsapp: '+8801700000000',
+                        facebookUrl: 'https://www.facebook.com/',
+                        district: 'বরিশাল',
+                        upazila: 'বরিশাল সদর'
+                    },
+                    contactPermissions: {
+                        showPhone: false,
+                        showWhatsapp: true,
+                        showFacebook: false
+                    }
+                }
+            ]
+        };
+
+        function cloneDefaultProfile() {
+            return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        }
+
+        function loadProfileData() {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return cloneDefaultProfile();
+                const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) return cloneDefaultProfile();
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return cloneDefaultProfile();
+
+                const base = cloneDefaultProfile();
+                if (typeof parsed.fullName === 'string') base.fullName = parsed.fullName.trim().slice(0, 80);
+                if (typeof parsed.email === 'string') base.email = parsed.email.trim().slice(0, 120);
+                if (typeof parsed.phone === 'string') base.phone = parsed.phone.trim().slice(0, 20);
+                if (typeof parsed.whatsapp === 'string') base.whatsapp = parsed.whatsapp.trim().slice(0, 20);
+                if (typeof parsed.facebookUrl === 'string') base.facebookUrl = parsed.facebookUrl.trim().slice(0, 220);
+                if (typeof parsed.division === 'string') base.division = parsed.division.trim();
+                if (typeof parsed.district === 'string') base.district = parsed.district.trim();
+                if (typeof parsed.upazila === 'string') base.upazila = parsed.upazila.trim();
+                if (typeof parsed.address === 'string') base.address = parsed.address.trim().slice(0, 180);
+                if (typeof parsed.publicBusinessLocation === 'boolean') base.publicBusinessLocation = parsed.publicBusinessLocation;
+                if (typeof parsed.memberSince === 'string' && parsed.memberSince.trim()) base.memberSince = parsed.memberSince.trim();
+                if (typeof parsed.photoStoragePath === 'string') base.photoStoragePath = parsed.photoStoragePath;
+
+                if (parsed.businessLocation && typeof parsed.businessLocation === 'object') {
+                    base.businessLocation = {
+                        locationName: typeof parsed.businessLocation.locationName === 'string' ? parsed.businessLocation.locationName.trim().slice(0, 120) : '',
+                        division: typeof parsed.businessLocation.division === 'string' ? parsed.businessLocation.division.trim() : '',
+                        district: typeof parsed.businessLocation.district === 'string' ? parsed.businessLocation.district.trim() : '',
+                        upazila: typeof parsed.businessLocation.upazila === 'string' ? parsed.businessLocation.upazila.trim() : '',
+                        mapsUrl: typeof parsed.businessLocation.mapsUrl === 'string' ? parsed.businessLocation.mapsUrl.trim().slice(0, 300) : '',
+                        latitude: typeof parsed.businessLocation.latitude === 'string' ? parsed.businessLocation.latitude.trim().slice(0, 25) : '',
+                        longitude: typeof parsed.businessLocation.longitude === 'string' ? parsed.businessLocation.longitude.trim().slice(0, 25) : '',
+                        isPublic: Boolean(parsed.businessLocation.isPublic)
+                    };
+                }
+                base.publicBusinessLocation = Boolean(base.businessLocation && base.businessLocation.isPublic);
+
+                if (parsed.privacy && typeof parsed.privacy === 'object') {
+                    base.privacy.showPhone = Boolean(parsed.privacy.showPhone);
+                    base.privacy.showWhatsapp = Boolean(parsed.privacy.showWhatsapp);
+                    base.privacy.showFacebook = Boolean(parsed.privacy.showFacebook);
+                }
+                if (parsed.notifications && typeof parsed.notifications === 'object') {
+                    base.notifications.officialUpdates = Boolean(parsed.notifications.officialUpdates);
+                }
+                if (Array.isArray(parsed.listings)) {
+                    base.listings = parsed.listings.map((item, i) => ({
+                        id: String((item && item.id) || `demo-book-${i + 1}`),
+                        ownerUid: base.uid,
+                        title: String((item && item.title) || '').slice(0, 160),
+                        author: String((item && item.author) || '').slice(0, 120),
+                        publisher: String((item && item.publisher) || '').slice(0, 120),
+                        edition: String((item && item.edition) || '').slice(0, 60),
+                        isbn: String((item && item.isbn) || '').slice(0, 40),
+                        category: String((item && item.category) || 'Others').slice(0, 40),
+                        subject: String((item && item.subject) || '').slice(0, 100),
+                        classOrExam: String((item && item.classOrExam) || '').slice(0, 100),
+                        academicYear: String((item && item.academicYear) || 'প্রযোজ্য নয়').slice(0, 30),
+                        condition: String((item && item.condition) || '').slice(0, 140),
+                        price: String((item && item.price) || '').slice(0, 30),
+                        description: String((item && item.description) || '').slice(0, 800),
+                        location: String((item && item.location) || '').slice(0, 120),
+                        status: item && item.status === 'sold' ? 'sold' : 'active',
+                        sellerContact: {
+                            sellerName: String((item && item.sellerContact && item.sellerContact.sellerName) || base.fullName).slice(0, 80),
+                            phone: String((item && item.sellerContact && item.sellerContact.phone) || '').slice(0, 20),
+                            whatsapp: String((item && item.sellerContact && item.sellerContact.whatsapp) || '').slice(0, 20),
+                            facebookUrl: String((item && item.sellerContact && item.sellerContact.facebookUrl) || '').slice(0, 220),
+                            district: String((item && item.sellerContact && item.sellerContact.district) || base.district).slice(0, 80),
+                            upazila: String((item && item.sellerContact && item.sellerContact.upazila) || base.upazila).slice(0, 80)
+                        },
+                        contactPermissions: {
+                            showPhone: Boolean(item && item.contactPermissions && item.contactPermissions.showPhone),
+                            showWhatsapp: Boolean(item && item.contactPermissions && item.contactPermissions.showWhatsapp),
+                            showFacebook: Boolean(item && item.contactPermissions && item.contactPermissions.showFacebook)
+                        }
+                    }));
+                }
+                return base;
+            } catch (err) {
+                return cloneDefaultProfile();
+            }
+        }
+
+        function saveProfileData() {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return false;
+                window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileState));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        let profileState = loadProfileData();
+        let sessionAvatarUrl = '';
+        let sessionCoverThumbs = {};
+        let activeListingTab = 'all';
+        let editingListingId = null;
+        let draftBookImages = []; // Max 4: { id, objectUrl, name }
+
+        function canModifyItem(ownerUid) {
+            return Boolean(profileState && profileState.uid && ownerUid === profileState.uid);
+        }
+
+        // Public profile builder: never exposes email or private home address; only shows business location when permitted
+        function buildPublicProfileSummary() {
+            const biz = profileState.businessLocation || {};
+            const hasBizData = Boolean(biz.locationName || biz.district || biz.upazila || biz.mapsUrl || (biz.latitude && biz.longitude));
+            const allowPublic = Boolean(profileState.publicBusinessLocation && biz.isPublic && hasBizData);
+            const areaParts = [biz.locationName, biz.upazila, biz.district].filter(Boolean);
+
+            return {
+                displayName: profileState.fullName,
+                publicBusinessLocation: allowPublic ? {
+                    locationName: biz.locationName || '',
+                    district: biz.district || '',
+                    upazila: biz.upazila || '',
+                    summary: areaParts.join(' • '),
+                    mapsUrl: buildValidGoogleMapsUrl(biz.mapsUrl, biz.latitude, biz.longitude)
+                } : null,
+                showPhone: Boolean(profileState.privacy.showPhone),
+                showWhatsapp: Boolean(profileState.privacy.showWhatsapp),
+                showFacebook: Boolean(profileState.privacy.showFacebook)
+            };
+        }
+
+        window.KroyKoriProfilePhase1 = {
+            getProfileData: () => JSON.parse(JSON.stringify(profileState)),
+            buildPublicProfileSummary,
+            async replaceAvatarSafely(uploadNewFn, updateFirestoreFn, deleteOldStorageFn) {
+                const oldPath = profileState.photoStoragePath;
+                const uploaded = await uploadNewFn();
+                if (!uploaded || !uploaded.photoURL || !uploaded.storagePath) {
+                    throw new Error('Avatar upload failed; old avatar kept.');
+                }
+                await updateFirestoreFn({
+                    photoURL: uploaded.photoURL,
+                    photoStoragePath: uploaded.storagePath
+                });
+                profileState.photoStoragePath = uploaded.storagePath;
+                saveProfileData();
+                if (oldPath && oldPath !== uploaded.storagePath && typeof deleteOldStorageFn === 'function') {
+                    await deleteOldStorageFn(oldPath);
+                }
+                return uploaded;
+            }
+        };
+
+        // ================= TOAST & TOP DROPDOWN =================
+        const toastEl = document.getElementById('toastMsg');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = String(msg || '');
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const profileDropdown = document.getElementById('profileDropdown');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const openNow = profileDropdown.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', openNow ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!profileDropdown.contains(e.target) && !menuToggle.contains(e.target)) {
+                profileDropdown.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ================= 1. PROFILE HEADER & CAMERA OVERLAY =================
+        function getInitials(name) {
+            const words = String(name || 'KK').trim().split(/\s+/).filter(Boolean);
+            if (!words.length) return 'KK';
+            if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+            return (words[0][0] + words[words.length - 1][0]).toUpperCase();
+        }
+
+        function renderProfileHeader() {
+            const nameEl = document.getElementById('headerUserName');
+            const emailEl = document.getElementById('headerUserEmail');
+            const sinceEl = document.getElementById('headerMemberSince');
+            const initialsEl = document.getElementById('avatarInitials');
+            const circle = document.getElementById('avatarCircle');
+            const img = document.getElementById('avatarPreviewImg');
+            const photoStrip = document.getElementById('photoControlsStrip');
+
+            nameEl.textContent = profileState.fullName || 'KroyKori Member';
+            emailEl.textContent = profileState.email || '';
+            emailEl.style.display = profileState.email ? 'block' : 'none';
+            sinceEl.textContent = `Member Since: ${profileState.memberSince}`;
+            initialsEl.textContent = getInitials(profileState.fullName);
+
+            if (sessionAvatarUrl) {
+                img.src = sessionAvatarUrl;
+                circle.classList.add('has-photo');
+                photoStrip.classList.add('show');
+            } else {
+                img.removeAttribute('src');
+                circle.classList.remove('has-photo');
+                photoStrip.classList.remove('show');
+            }
+        }
+
+        const avatarFileInput = document.getElementById('avatarFileInput');
+        const AVATAR_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+        const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
+
+        function openAvatarChooser() {
+            avatarFileInput.click();
+        }
+
+        document.getElementById('cameraTriggerBtn').addEventListener('click', openAvatarChooser);
+        document.getElementById('changePhotoBtn').addEventListener('click', openAvatarChooser);
+
+        avatarFileInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            avatarFileInput.value = '';
+            if (!file) return;
+
+            if (!AVATAR_TYPES.includes(file.type)) {
+                showToast('শুধুমাত্র JPG, PNG বা WebP ছবি নির্বাচন করুন');
+                return;
+            }
+            if (file.size > AVATAR_MAX_BYTES) {
+                showToast('প্রোফাইল ছবির সাইজ সর্বোচ্চ 2MB হতে পারবে');
+                return;
+            }
+
+            if (sessionAvatarUrl) URL.revokeObjectURL(sessionAvatarUrl);
+            sessionAvatarUrl = URL.createObjectURL(file);
+            renderProfileHeader();
+            showToast('প্রোফাইল ছবি প্রিভিউ আপডেট হয়েছে (Local Preview)');
+        });
+
+        document.getElementById('removePhotoBtn').addEventListener('click', () => {
+            if (sessionAvatarUrl) {
+                URL.revokeObjectURL(sessionAvatarUrl);
+                sessionAvatarUrl = '';
+            }
+            profileState.photoStoragePath = '';
+            saveProfileData();
+            renderProfileHeader();
+            showToast('প্রোফাইল ছবি প্রিভিউ সরানো হয়েছে');
+        });
+
+        // ================= MAP LINK & COORDINATE VALIDATION =================
+        function isValidLatLng(latStr, lngStr) {
+            if (!latStr || !lngStr) return false;
+            const latNum = Number(latStr);
+            const lngNum = Number(lngStr);
+            if (!Number.isFinite(latNum) || !Number.isFinite(lngNum)) return false;
+            return latNum >= -90 && latNum <= 90 && lngNum >= -180 && lngNum <= 180;
+        }
+
+        function isSupportedGoogleMapsUrl(rawUrl) {
+            if (!rawUrl) return false;
+            try {
+                const parsed = new URL(rawUrl);
+                if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
+                const host = parsed.hostname.toLowerCase();
+                return (
+                    host === 'maps.google.com' ||
+                    host === 'www.google.com' ||
+                    host === 'google.com' ||
+                    host === 'goo.gl' ||
+                    host === 'maps.app.goo.gl' ||
+                    host.endsWith('.google.com')
+                );
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function buildValidGoogleMapsUrl(rawUrl, latStr, lngStr) {
+            const cleanUrl = String(rawUrl || '').trim();
+            if (cleanUrl && isSupportedGoogleMapsUrl(cleanUrl)) {
+                return cleanUrl;
+            }
+            if (isValidLatLng(latStr, lngStr)) {
+                return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(Number(latStr).toFixed(6) + ',' + Number(lngStr).toFixed(6))}`;
+            }
+            return '';
+        }
+
+        // ================= 2. PERSONAL INFORMATION (HIDE EMPTY ROWS COMPLETELY) =================
+        function renderPersonalInfo() {
+            const listEl = document.getElementById('personalInfoList');
+            listEl.replaceChildren();
+
+            const biz = profileState.businessLocation || {};
+            const hasBiz = Boolean(biz.locationName || biz.district || biz.upazila || biz.mapsUrl || (biz.latitude && biz.longitude));
+            const bizSummaryParts = [biz.locationName, biz.upazila, biz.district, biz.division].filter(Boolean);
+            const bizMapUrl = hasBiz ? buildValidGoogleMapsUrl(biz.mapsUrl, biz.latitude, biz.longitude) : '';
+
+            const candidateRows = [
+                { label: 'Full Name', icon: 'fa-user', value: profileState.fullName },
+                { label: 'Email Address (Private)', icon: 'fa-envelope', value: profileState.email },
+                { label: 'Phone Number', icon: 'fa-phone', value: profileState.phone },
+                { label: 'WhatsApp Number', icon: 'fa-brands fa-whatsapp', value: profileState.whatsapp },
+                { label: 'Facebook Profile URL', icon: 'fa-brands fa-facebook', value: profileState.facebookUrl },
+                {
+                    label: 'Business Location / ব্যবসার লোকেশন',
+                    icon: 'fa-shop',
+                    value: hasBiz ? bizSummaryParts.join(' • ') : '',
+                    mapUrl: bizMapUrl,
+                    visibilityNote: (profileState.publicBusinessLocation && biz.isPublic)
+                        ? 'Public প্রকাশের অনুমতি সক্রিয়'
+                        : 'Private / অনুমোদন দিলে Public হবে'
+                },
+                { label: 'Private Address (Private)', icon: 'fa-house-user', value: profileState.address }
+            ];
+
+            candidateRows.forEach((entry) => {
+                if (!entry.value || !String(entry.value).trim()) return;
+
+                const row = document.createElement('div');
+                row.className = 'info-item';
+
+                const textBox = document.createElement('div');
+                textBox.className = 'info-item-text';
+
+                const lbl = document.createElement('div');
+                lbl.className = 'info-item-label';
+                const icon = document.createElement('i');
+                icon.className = entry.icon.startsWith('fa-brands') ? entry.icon : `fa-solid ${entry.icon}`;
+                icon.setAttribute('aria-hidden', 'true');
+                const lblSpan = document.createElement('span');
+                lblSpan.textContent = entry.label;
+                lbl.appendChild(icon);
+                lbl.appendChild(lblSpan);
+
+                const val = document.createElement('div');
+                val.className = 'info-item-val';
+                val.textContent = entry.value;
+
+                textBox.appendChild(lbl);
+                textBox.appendChild(val);
+
+                if (entry.visibilityNote) {
+                    const vNote = document.createElement('div');
+                    vNote.style.cssText = 'font-size:11px; color:var(--text-muted); margin-top:2px;';
+                    vNote.textContent = entry.visibilityNote;
+                    textBox.appendChild(vNote);
+                }
+
+                if (entry.mapUrl) {
+                    const aLink = document.createElement('a');
+                    aLink.className = 'info-map-link';
+                    aLink.href = entry.mapUrl;
+                    aLink.target = '_blank';
+                    aLink.rel = 'noopener noreferrer';
+                    aLink.innerHTML = `<i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> <span>Google Maps-এ দেখুন</span>`;
+                    textBox.appendChild(aLink);
+                }
+
+                row.appendChild(textBox);
+                listEl.appendChild(row);
+            });
+
+            document.getElementById('prefShowPhone').checked = Boolean(profileState.privacy.showPhone);
+            document.getElementById('prefShowWhatsapp').checked = Boolean(profileState.privacy.showWhatsapp);
+            document.getElementById('prefShowFacebook').checked = Boolean(profileState.privacy.showFacebook);
+            document.getElementById('prefOfficialNotif').checked = Boolean(profileState.notifications.officialUpdates);
+        }
+
+        document.getElementById('prefShowPhone').addEventListener('change', (e) => {
+            profileState.privacy.showPhone = e.target.checked;
+            saveProfileData();
+            showToast('Phone প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+        });
+        document.getElementById('prefShowWhatsapp').addEventListener('change', (e) => {
+            profileState.privacy.showWhatsapp = e.target.checked;
+            saveProfileData();
+            showToast('WhatsApp প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+        });
+        document.getElementById('prefShowFacebook').addEventListener('change', (e) => {
+            profileState.privacy.showFacebook = e.target.checked;
+            saveProfileData();
+            showToast('Facebook প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+        });
+        document.getElementById('prefOfficialNotif').addEventListener('change', (e) => {
+            profileState.notifications.officialUpdates = e.target.checked;
+            saveProfileData();
+            showToast('Notification সেটিং সংরক্ষিত হয়েছে');
+        });
+
+        // ================= 3. LOCATION DROPDOWNS, BUSINESS LOCATION & EDIT PROFILE MODAL =================
+        const divSelect = document.getElementById('editDivisionSelect');
+        const distSelect = document.getElementById('editDistrictSelect');
+        const upzSelect = document.getElementById('editUpazilaSelect');
+        const bizEditorPanel = document.getElementById('bizLocationEditorPanel');
+        const bizMapErrorBox = document.getElementById('bizMapErrorBox');
+        const bizMapPreviewCard = document.getElementById('bizMapPreviewCard');
+
+        function populateDivisions() {
+            divSelect.innerHTML = '<option value="">-- বিভাগ নির্বাচন করুন --</option>';
+            Object.keys(BD_GEO_DATA).forEach((divName) => {
+                const opt = document.createElement('option');
+                opt.value = divName;
+                opt.textContent = divName;
+                divSelect.appendChild(opt);
+            });
+        }
+
+        function populateDistricts(divName, selectedDistrict = '') {
+            distSelect.innerHTML = '<option value="">-- জেলা নির্বাচন করুন --</option>';
+            upzSelect.innerHTML = '<option value="">-- উপজেলা নির্বাচন করুন --</option>';
+            upzSelect.disabled = true;
+
+            if (!divName || !BD_GEO_DATA[divName]) {
+                distSelect.disabled = true;
+                return;
+            }
+            distSelect.disabled = false;
+            Object.keys(BD_GEO_DATA[divName]).forEach((distName) => {
+                const opt = document.createElement('option');
+                opt.value = distName;
+                opt.textContent = distName;
+                if (distName === selectedDistrict) opt.selected = true;
+                distSelect.appendChild(opt);
+            });
+        }
+
+        function populateUpazilas(divName, distName, selectedUpazila = '') {
+            upzSelect.innerHTML = '<option value="">-- উপজেলা নির্বাচন করুন --</option>';
+            if (!divName || !distName || !BD_GEO_DATA[divName] || !BD_GEO_DATA[divName][distName]) {
+                upzSelect.disabled = true;
+                return;
+            }
+            upzSelect.disabled = false;
+            BD_GEO_DATA[divName][distName].forEach((upzName) => {
+                const opt = document.createElement('option');
+                opt.value = upzName;
+                opt.textContent = upzName;
+                if (upzName === selectedUpazila) opt.selected = true;
+                upzSelect.appendChild(opt);
+            });
+        }
+
+        populateDivisions();
+
+        divSelect.addEventListener('change', () => {
+            populateDistricts(divSelect.value, '');
+            updateMapPreviewFromInputs(false);
+        });
+
+        distSelect.addEventListener('change', () => {
+            populateUpazilas(divSelect.value, distSelect.value, '');
+            updateMapPreviewFromInputs(false);
+        });
+
+        upzSelect.addEventListener('change', () => {
+            updateMapPreviewFromInputs(false);
+        });
+
+        function showBizMapError(message) {
+            bizMapErrorBox.textContent = message;
+            bizMapErrorBox.classList.add('show');
+        }
+
+        function clearBizMapError() {
+            bizMapErrorBox.textContent = '';
+            bizMapErrorBox.classList.remove('show');
+        }
+
+        function updateMapPreviewFromInputs(showValidationErr = false) {
+            clearBizMapError();
+            const locName = document.getElementById('bizLocationNameInput').value.trim();
+            const rawUrl = document.getElementById('bizMapsUrlInput').value.trim();
+            const latVal = document.getElementById('bizLatInput').value.trim();
+            const lngVal = document.getElementById('bizLngInput').value.trim();
+            const divVal = divSelect.value.trim();
+            const distVal = distSelect.value.trim();
+            const upzVal = upzSelect.value.trim();
+
+            if (rawUrl && !isSupportedGoogleMapsUrl(rawUrl)) {
+                bizMapPreviewCard.classList.remove('visible');
+                if (showValidationErr) {
+                    showBizMapError('ভুল বা অসমর্থিত Google Maps Link। অনুগ্রহ করে বৈধ google.com / maps.google.com / goo.gl / maps.app.goo.gl লিংক দিন।');
+                }
+                return null;
+            }
+
+            if ((latVal || lngVal) && !isValidLatLng(latVal, lngVal)) {
+                bizMapPreviewCard.classList.remove('visible');
+                if (showValidationErr) {
+                    showBizMapError('Latitude (-90 থেকে 90) এবং Longitude (-180 থেকে 180) সঠিক সংখ্যার মান দিন।');
+                }
+                return null;
+            }
+
+            const validMapsUrl = buildValidGoogleMapsUrl(rawUrl, latVal, lngVal);
+            const hasAnyLocation = Boolean(locName || divVal || distVal || upzVal || validMapsUrl);
+
+            if (!hasAnyLocation) {
+                bizMapPreviewCard.classList.remove('visible');
+                return '';
+            }
+
+            const pinTitle = locName || [upzVal, distVal].filter(Boolean).join(' • ') || 'নির্ধারিত লোকেশন Pin';
+            document.getElementById('mapPreviewPinText').textContent = pinTitle;
+
+            const extLink = document.getElementById('mapPreviewExternalLink');
+            if (validMapsUrl) {
+                extLink.href = validMapsUrl;
+                extLink.style.display = 'inline-flex';
+            } else {
+                extLink.removeAttribute('href');
+                extLink.style.display = 'none';
+            }
+
+            const detailParts = [];
+            const adminArea = [upzVal, distVal, divVal].filter(Boolean).join(', ');
+            if (adminArea) detailParts.push(`অঞ্চল: ${adminArea}`);
+            if (isValidLatLng(latVal, lngVal)) detailParts.push(`স্থানাঙ্ক: ${Number(latVal).toFixed(5)}, ${Number(lngVal).toFixed(5)}`);
+            if (!validMapsUrl && !isValidLatLng(latVal, lngVal)) {
+                detailParts.push('Google Maps লিংক বা Latitude/Longitude যুক্ত করলে সরাসরি Maps খোলার লিংক পাওয়া যাবে।');
+            }
+            document.getElementById('mapPreviewDetailsText').textContent = detailParts.join(' • ');
+            bizMapPreviewCard.classList.add('visible');
+            return validMapsUrl;
+        }
+
+        ['bizLocationNameInput', 'bizMapsUrlInput', 'bizLatInput', 'bizLngInput'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', () => updateMapPreviewFromInputs(false));
+        });
+
+        function refreshBizButtonsVisibility() {
+            const biz = profileState.businessLocation || {};
+            const hasSavedBiz = Boolean(biz.locationName || biz.district || biz.upazila || biz.mapsUrl || (biz.latitude && biz.longitude));
+            document.getElementById('editBizLocationBtn').style.display = hasSavedBiz ? 'inline-flex' : 'none';
+            document.getElementById('removeBizLocationBtn').style.display = hasSavedBiz ? 'inline-flex' : 'none';
+        }
+
+        document.getElementById('addBizLocationBtn').addEventListener('click', () => {
+            bizEditorPanel.classList.add('open');
+            document.getElementById('bizLocationNameInput').focus();
+            updateMapPreviewFromInputs(false);
+        });
+
+        document.getElementById('editBizLocationBtn').addEventListener('click', () => {
+            bizEditorPanel.classList.add('open');
+            document.getElementById('bizLocationNameInput').focus();
+            updateMapPreviewFromInputs(false);
+        });
+
+        document.getElementById('removeBizLocationBtn').addEventListener('click', () => {
+            profileState.businessLocation = {
+                locationName: '',
+                division: '',
+                district: '',
+                upazila: '',
+                mapsUrl: '',
+                latitude: '',
+                longitude: '',
+                isPublic: false
+            };
+            profileState.publicBusinessLocation = false;
+            document.getElementById('bizLocationNameInput').value = '';
+            divSelect.value = '';
+            populateDistricts('', '');
+            document.getElementById('bizMapsUrlInput').value = '';
+            document.getElementById('bizLatInput').value = '';
+            document.getElementById('bizLngInput').value = '';
+            document.getElementById('bizPublicPermissionCheck').checked = false;
+            clearBizMapError();
+            bizMapPreviewCard.classList.remove('visible');
+            refreshBizButtonsVisibility();
+            saveProfileData();
+            renderPersonalInfo();
+            showToast('Business Location ও Public প্রকাশ সরানো হয়েছে');
+        });
+
+        document.getElementById('captureOneTimeGpsBtn').addEventListener('click', () => {
+            clearBizMapError();
+            if (!navigator.geolocation) {
+                showBizMapError('এই ব্রাউজারে Geolocation সমর্থিত নয়।');
+                return;
+            }
+            // One-time explicit location request only; no continuous tracking
+            navigator.geolocation.getCurrentPosition(
+                (pos) => {
+                    document.getElementById('bizLatInput').value = Number(pos.coords.latitude).toFixed(6);
+                    document.getElementById('bizLngInput').value = Number(pos.coords.longitude).toFixed(6);
+                    updateMapPreviewFromInputs(false);
+                    showToast('একবারের জন্য বর্তমান স্থানাঙ্ক যুক্ত হয়েছে');
+                },
+                (err) => {
+                    if (err && err.code === 1) {
+                        showBizMapError('লোকেশন ব্যবহারের অনুমতি দেওয়া হয়নি।');
+                    } else {
+                        showBizMapError('বর্তমান স্থানাঙ্ক সংগ্রহ করা যায়নি।');
+                    }
+                },
+                { enableHighAccuracy: false, timeout: 8000, maximumAge: 0 }
+            );
+        });
+
+        document.getElementById('saveBizLocationBtn').addEventListener('click', () => {
+            const checkedUrl = updateMapPreviewFromInputs(true);
+            if (checkedUrl === null) return;
+
+            const locName = document.getElementById('bizLocationNameInput').value.trim();
+            const divVal = divSelect.value.trim();
+            const distVal = distSelect.value.trim();
+            const upzVal = upzSelect.value.trim();
+            const rawUrl = document.getElementById('bizMapsUrlInput').value.trim();
+            const latVal = document.getElementById('bizLatInput').value.trim();
+            const lngVal = document.getElementById('bizLngInput').value.trim();
+            const isPub = document.getElementById('bizPublicPermissionCheck').checked;
+
+            if (!locName && !divVal && !distVal && !upzVal && !rawUrl && !latVal && !lngVal) {
+                showBizMapError('লোকেশন সংরক্ষণ করতে অন্তত নাম, এলাকা, Map Link অথবা স্থানাঙ্ক দিন।');
+                return;
+            }
+
+            profileState.businessLocation = {
+                locationName: locName,
+                division: divVal,
+                district: distVal,
+                upazila: upzVal,
+                mapsUrl: rawUrl,
+                latitude: latVal,
+                longitude: lngVal,
+                isPublic: isPub
+            };
+            profileState.publicBusinessLocation = isPub;
+            refreshBizButtonsVisibility();
+            saveProfileData();
+            renderPersonalInfo();
+            showToast('Business Location সংরক্ষিত হয়েছে (Local Preview)');
+        });
+
+        const editProfileModal = document.getElementById('editProfileModal');
+        const editProfileForm = document.getElementById('editProfileForm');
+        const editProfileErr = document.getElementById('editProfileErr');
+        let lastFocusedEl = null;
+
+        function openEditProfileModal() {
+            lastFocusedEl = document.activeElement;
+            editProfileErr.classList.remove('show');
+            editProfileErr.textContent = '';
+            clearBizMapError();
+
+            document.getElementById('editNameInput').value = profileState.fullName;
+            document.getElementById('editEmailInput').value = profileState.email;
+            document.getElementById('editPhoneInput').value = profileState.phone;
+            document.getElementById('editWhatsappInput').value = profileState.whatsapp;
+            document.getElementById('editFacebookInput').value = profileState.facebookUrl;
+            document.getElementById('editAddressInput').value = profileState.address;
+
+            const biz = profileState.businessLocation || {};
+            document.getElementById('bizLocationNameInput').value = biz.locationName || '';
+            divSelect.value = biz.division || profileState.division || '';
+            populateDistricts(divSelect.value, biz.district || profileState.district || '');
+            populateUpazilas(divSelect.value, distSelect.value, biz.upazila || profileState.upazila || '');
+            document.getElementById('bizMapsUrlInput').value = biz.mapsUrl || '';
+            document.getElementById('bizLatInput').value = biz.latitude || '';
+            document.getElementById('bizLngInput').value = biz.longitude || '';
+            document.getElementById('bizPublicPermissionCheck').checked = Boolean(profileState.publicBusinessLocation && biz.isPublic);
+
+            const hasSavedBiz = Boolean(biz.locationName || biz.district || biz.upazila || biz.mapsUrl || (biz.latitude && biz.longitude));
+            bizEditorPanel.classList.toggle('open', hasSavedBiz);
+            refreshBizButtonsVisibility();
+            updateMapPreviewFromInputs(false);
+
+            editProfileModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('editNameInput').focus();
+        }
+
+        function closeEditProfileModal() {
+            editProfileModal.classList.remove('open');
+            document.body.style.overflow = '';
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+            }
+        }
+
+        document.getElementById('headerEditProfileBtn').addEventListener('click', openEditProfileModal);
+        document.getElementById('menuEditProfileBtn').addEventListener('click', openEditProfileModal);
+        document.getElementById('closeEditProfileBtn').addEventListener('click', closeEditProfileModal);
+        document.getElementById('cancelEditProfileBtn').addEventListener('click', closeEditProfileModal);
+        editProfileModal.addEventListener('click', (e) => {
+            if (e.target === editProfileModal) closeEditProfileModal();
+        });
+
+        editProfileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('editNameInput').value.trim();
+            const emailVal = document.getElementById('editEmailInput').value.trim();
+            const phoneVal = document.getElementById('editPhoneInput').value.trim();
+            const whatsappVal = document.getElementById('editWhatsappInput').value.trim();
+            const facebookVal = document.getElementById('editFacebookInput').value.trim();
+            const addrVal = document.getElementById('editAddressInput').value.trim();
+
+            const bizNameVal = document.getElementById('bizLocationNameInput').value.trim();
+            const divVal = divSelect.value.trim();
+            const distVal = distSelect.value.trim();
+            const upzVal = upzSelect.value.trim();
+            const bizMapsVal = document.getElementById('bizMapsUrlInput').value.trim();
+            const latVal = document.getElementById('bizLatInput').value.trim();
+            const lngVal = document.getElementById('bizLngInput').value.trim();
+            const bizPubVal = document.getElementById('bizPublicPermissionCheck').checked;
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            const phonePattern = /^[+0-9\s()-]{6,20}$/;
+
+            if (nameVal.length < 2) {
+                editProfileErr.textContent = 'অনুগ্রহ করে কমপক্ষে ২ অক্ষরের পূর্ণ নাম লিখুন।';
+                editProfileErr.classList.add('show');
+                return;
+            }
+            if (emailVal && !emailPattern.test(emailVal)) {
+                editProfileErr.textContent = 'সঠিক Email Address লিখুন।';
+                editProfileErr.classList.add('show');
+                return;
+            }
+            if (phoneVal && !phonePattern.test(phoneVal)) {
+                editProfileErr.textContent = 'Phone Number সঠিক ফরম্যাটে লিখুন।';
+                editProfileErr.classList.add('show');
+                return;
+            }
+            if (whatsappVal && !phonePattern.test(whatsappVal)) {
+                editProfileErr.textContent = 'WhatsApp Number সঠিক ফরম্যাটে লিখুন।';
+                editProfileErr.classList.add('show');
+                return;
+            }
+            if (facebookVal) {
+                try {
+                    const u = new URL(facebookVal);
+                    if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new Error('protocol');
+                } catch (err) {
+                    editProfileErr.textContent = 'Facebook Profile URL অবশ্যই http:// বা https:// দিয়ে শুরু হতে হবে।';
+                    editProfileErr.classList.add('show');
+                    return;
+                }
+            }
+            if (bizMapsVal && !isSupportedGoogleMapsUrl(bizMapsVal)) {
+                editProfileErr.textContent = 'Google Maps Link অবশ্যই বৈধ Google Maps URL হতে হবে।';
+                editProfileErr.classList.add('show');
+                showBizMapError('ভুল বা অসমর্থিত Google Maps Link।');
+                return;
+            }
+            if ((latVal || lngVal) && !isValidLatLng(latVal, lngVal)) {
+                editProfileErr.textContent = 'Latitude এবং Longitude সঠিক সংখ্যার মান দিন।';
+                editProfileErr.classList.add('show');
+                showBizMapError('Latitude (-90..90) ও Longitude (-180..180) সঠিক নয়।');
+                return;
+            }
+
+            profileState.fullName = nameVal;
+            profileState.email = emailVal;
+            profileState.phone = phoneVal;
+            profileState.whatsapp = whatsappVal;
+            profileState.facebookUrl = facebookVal;
+            profileState.address = addrVal;
+            profileState.division = divVal;
+            profileState.district = distVal;
+            profileState.upazila = upzVal;
+
+            const hasAnyBiz = Boolean(bizNameVal || divVal || distVal || upzVal || bizMapsVal || latVal || lngVal);
+            profileState.businessLocation = {
+                locationName: bizNameVal,
+                division: divVal,
+                district: distVal,
+                upazila: upzVal,
+                mapsUrl: bizMapsVal,
+                latitude: latVal,
+                longitude: lngVal,
+                isPublic: hasAnyBiz ? bizPubVal : false
+            };
+            profileState.publicBusinessLocation = hasAnyBiz ? bizPubVal : false;
+
+            saveProfileData();
+            renderProfileHeader();
+            renderPersonalInfo();
+            closeEditProfileModal();
+            showToast('প্রোফাইল তথ্য লোকাল প্রিভিউতে সংরক্ষিত হয়েছে');
+        });
+
+        // ================= 4. SELLER CORNER & LISTINGS =================
+        function renderSellerCorner() {
+            const all = profileState.listings || [];
+            const active = all.filter((l) => l.status === 'active');
+            const sold = all.filter((l) => l.status === 'sold');
+
+            document.getElementById('countAllListings').textContent = String(all.length);
+            document.getElementById('countActiveListings').textContent = String(active.length);
+            document.getElementById('countSoldListings').textContent = String(sold.length);
+
+            document.querySelectorAll('.summary-tab-btn').forEach((btn) => {
+                btn.classList.toggle('active', btn.getAttribute('data-tab') === activeListingTab);
+            });
+
+            const container = document.getElementById('sellerListingsList');
+            container.replaceChildren();
+
+            const list = activeListingTab === 'active'
+                ? active
+                : activeListingTab === 'sold'
+                    ? sold
+                    : all;
+
+            if (list.length === 0) {
+                const empty = document.createElement('div');
+                empty.style.cssText = 'text-align:center; padding:16px 12px; background:#f8fafb; border:1px dashed #cbd5e1; border-radius:11px; font-size:13px; color:var(--text-muted);';
+                empty.textContent = 'এই বিভাগে কোনো Listing নেই।';
+                container.appendChild(empty);
+                return;
+            }
+
+            list.forEach((item) => {
+                const card = document.createElement('article');
+                card.className = 'listing-row-card';
+
+                const thumb = document.createElement('div');
+                thumb.className = 'listing-thumb';
+                const coverUrl = sessionCoverThumbs[item.id];
+                if (coverUrl) {
+                    const img = document.createElement('img');
+                    img.src = coverUrl;
+                    img.alt = item.title;
+                    thumb.appendChild(img);
+                } else {
+                    thumb.innerHTML = `<i class="fa-solid fa-book" aria-hidden="true"></i><span>No Photo</span>`;
+                }
+
+                const body = document.createElement('div');
+                body.className = 'listing-row-content';
+
+                const head = document.createElement('div');
+                head.className = 'listing-row-head';
+
+                const title = document.createElement('h3');
+                title.className = 'listing-row-title';
+                title.textContent = item.title;
+
+                const statusBadge = document.createElement('span');
+                statusBadge.className = `badge-status ${item.status === 'sold' ? 'sold' : 'active'}`;
+                statusBadge.textContent = item.status === 'sold' ? 'Sold' : 'Active';
+
+                head.appendChild(title);
+                head.appendChild(statusBadge);
+
+                const sub = document.createElement('div');
+                sub.className = 'listing-row-sub';
+
+                if (item.price) {
+                    const pSpan = document.createElement('span');
+                    pSpan.className = 'listing-price-txt';
+                    pSpan.textContent = item.price;
+                    sub.appendChild(pSpan);
+                }
+
+                const metaBits = [item.category, item.subject, item.academicYear && item.academicYear !== 'প্রযোজ্য নয়' ? item.academicYear : '', item.location].filter(Boolean);
+                if (metaBits.length > 0) {
+                    const mSpan = document.createElement('span');
+                    mSpan.textContent = metaBits.join(' • ');
+                    sub.appendChild(mSpan);
+                }
+
+                body.appendChild(head);
+                body.appendChild(sub);
+
+                if (canModifyItem(item.ownerUid)) {
+                    const btns = document.createElement('div');
+                    btns.className = 'listing-row-btns';
+
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'tiny-btn';
+                    editBtn.innerHTML = `<i class="fa-solid fa-pen" aria-hidden="true"></i> <span>Edit</span>`;
+                    editBtn.addEventListener('click', () => openSellBookModal(item));
+
+                    const soldBtn = document.createElement('button');
+                    soldBtn.type = 'button';
+                    soldBtn.className = 'tiny-btn sold-btn';
+                    soldBtn.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>${item.status === 'sold' ? 'Mark Active' : 'Sold Mark'}</span>`;
+                    soldBtn.addEventListener('click', () => {
+                        item.status = item.status === 'sold' ? 'active' : 'sold';
+                        saveProfileData();
+                        renderSellerCorner();
+                        showToast(item.status === 'sold' ? 'Sold হিসেবে চিহ্নিত হয়েছে (Local Preview)' : 'Active হিসেবে চিহ্নিত হয়েছে');
+                    });
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'tiny-btn del-btn';
+                    delBtn.innerHTML = `<i class="fa-solid fa-trash" aria-hidden="true"></i> <span>Delete</span>`;
+                    delBtn.addEventListener('click', () => {
+                        if (sessionCoverThumbs[item.id]) {
+                            URL.revokeObjectURL(sessionCoverThumbs[item.id]);
+                            delete sessionCoverThumbs[item.id];
+                        }
+                        profileState.listings = profileState.listings.filter((x) => x.id !== item.id);
+                        saveProfileData();
+                        renderSellerCorner();
+                        showToast('Listing সরানো হয়েছে (Local Preview)');
+                    });
+
+                    btns.appendChild(editBtn);
+                    btns.appendChild(soldBtn);
+                    btns.appendChild(delBtn);
+                    body.appendChild(btns);
+                }
+
+                card.appendChild(thumb);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.summary-tab-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                activeListingTab = btn.getAttribute('data-tab') || 'all';
+                renderSellerCorner();
+            });
+        });
+
+        // ================= 5. COMPLETE SELL A BOOK MODAL & IMAGE MANAGER =================
+        const sellBookFormModal = document.getElementById('sellBookFormModal');
+        const sellBookForm = document.getElementById('sellBookForm');
+        const sellBookFormErr = document.getElementById('sellBookFormErr');
+        const bookImagesInput = document.getElementById('bookImagesInput');
+        const BOOK_IMG_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+        const BOOK_IMG_MAX_BYTES = 4 * 1024 * 1024;
+        const BOOK_IMG_LIMIT = 4;
+
+        function clearDraftBookImages() {
+            draftBookImages.forEach((img) => {
+                if (img && img.objectUrl) URL.revokeObjectURL(img.objectUrl);
+            });
+            draftBookImages = [];
+        }
+
+        function renderBookImagePreviews() {
+            const grid = document.getElementById('bookImagesPreviewGrid');
+            document.getElementById('bookImgCount').textContent = String(draftBookImages.length);
+            grid.replaceChildren();
+
+            if (draftBookImages.length === 0) {
+                const ph = document.createElement('div');
+                ph.className = 'book-img-placeholder';
+                ph.innerHTML = `<i class="fa-regular fa-image" style="font-size:20px; color:var(--primary-green); display:block; margin-bottom:4px;" aria-hidden="true"></i> কোনো ছবি যুক্ত করা হয়নি — Placeholder দেখানো হবে`;
+                grid.appendChild(ph);
+                return;
+            }
+
+            draftBookImages.forEach((imgItem, idx) => {
+                const isMain = idx === 0;
+                const tile = document.createElement('div');
+                tile.className = `book-img-tile ${isMain ? 'is-cover' : ''}`;
+
+                const img = document.createElement('img');
+                img.src = imgItem.objectUrl;
+                img.alt = isMain ? 'Main / Cover Image' : `বইয়ের ছবি ${idx + 1}`;
+
+                const rm = document.createElement('button');
+                rm.type = 'button';
+                rm.className = 'book-img-rm-btn';
+                rm.setAttribute('aria-label', 'ছবি সরান');
+                rm.innerHTML = `<i class="fa-solid fa-xmark" aria-hidden="true"></i>`;
+                rm.addEventListener('click', () => {
+                    URL.revokeObjectURL(imgItem.objectUrl);
+                    draftBookImages.splice(idx, 1);
+                    renderBookImagePreviews();
+                });
+
+                const coverBtn = document.createElement('button');
+                coverBtn.type = 'button';
+                coverBtn.className = 'cover-choice-btn';
+                coverBtn.textContent = isMain ? '★ Main / Cover Image' : 'Set as Main Image';
+                coverBtn.addEventListener('click', () => {
+                    if (idx === 0) return;
+                    const [selected] = draftBookImages.splice(idx, 1);
+                    draftBookImages.unshift(selected);
+                    renderBookImagePreviews();
+                });
+
+                tile.appendChild(img);
+                tile.appendChild(rm);
+                tile.appendChild(coverBtn);
+                grid.appendChild(tile);
+            });
+        }
+
+        document.getElementById('pickBookImagesBtn').addEventListener('click', () => {
+            if (draftBookImages.length >= BOOK_IMG_LIMIT) {
+                showToast('সর্বোচ্চ ৪টি ছবি নির্বাচন করা যাবে');
+                return;
+            }
+            bookImagesInput.click();
+        });
+
+        bookImagesInput.addEventListener('change', (e) => {
+            const chosen = Array.from((e.target && e.target.files) || []);
+            bookImagesInput.value = '';
+            if (!chosen.length) return;
+
+            const freeSlots = BOOK_IMG_LIMIT - draftBookImages.length;
+            if (chosen.length > freeSlots) {
+                showToast(`সর্বোচ্চ ৪টি ছবি নেওয়া যাবে (আর ${freeSlots}টি যোগ করা সম্ভব)`);
+            }
+
+            const batch = chosen.slice(0, freeSlots);
+            for (let i = 0; i < batch.length; i++) {
+                const f = batch[i];
+                if (!BOOK_IMG_TYPES.includes(f.type)) {
+                    showToast(`${f.name}: শুধু JPG, PNG বা WebP অনুমোদিত`);
+                    continue;
+                }
+                if (f.size > BOOK_IMG_MAX_BYTES) {
+                    showToast(`${f.name}: প্রতিটি ছবির সর্বোচ্চ সাইজ 4MB`);
+                    continue;
+                }
+                draftBookImages.push({
+                    id: `bimg-${Date.now()}-${i}`,
+                    objectUrl: URL.createObjectURL(f),
+                    name: f.name
+                });
+            }
+            renderBookImagePreviews();
+        });
+
+        function openSellBookModal(existing = null) {
+            lastFocusedEl = document.activeElement;
+            sellBookFormErr.classList.remove('show');
+            sellBookFormErr.textContent = '';
+            clearDraftBookImages();
+
+            const biz = profileState.businessLocation || {};
+            const defaultDistrict = biz.district || profileState.district || '';
+            const defaultUpazila = biz.upazila || profileState.upazila || '';
+
+            if (existing && canModifyItem(existing.ownerUid)) {
+                editingListingId = existing.id;
+                document.getElementById('sellBookFormHeading').textContent = 'Edit Book Listing (Local Preview)';
+                document.getElementById('bookTitleInput').value = existing.title || '';
+                document.getElementById('bookAuthorInput').value = existing.author || '';
+                document.getElementById('bookPublisherInput').value = existing.publisher || '';
+                document.getElementById('bookEditionInput').value = existing.edition || '';
+                document.getElementById('bookIsbnInput').value = existing.isbn || '';
+                document.getElementById('bookCategorySelect').value = existing.category || '';
+                document.getElementById('bookSubjectInput').value = existing.subject || '';
+                document.getElementById('bookClassExamInput').value = existing.classOrExam || '';
+                document.getElementById('bookAcademicYearSelect').value = existing.academicYear || 'প্রযোজ্য নয়';
+                document.getElementById('bookConditionInput').value = existing.condition || '';
+                document.getElementById('bookPriceInput').value = existing.price || '';
+                document.getElementById('bookDescInput').value = existing.description || '';
+
+                const sc = existing.sellerContact || {};
+                const cp = existing.contactPermissions || {};
+                document.getElementById('listingSellerNameInput').value = sc.sellerName || profileState.fullName;
+                document.getElementById('listingPhoneInput').value = sc.phone || '';
+                document.getElementById('listingWhatsappInput').value = sc.whatsapp || '';
+                document.getElementById('listingFacebookInput').value = sc.facebookUrl || '';
+                document.getElementById('listingDistrictInput').value = sc.district || defaultDistrict;
+                document.getElementById('listingUpazilaInput').value = sc.upazila || defaultUpazila;
+                document.getElementById('allowListingPhone').checked = Boolean(cp.showPhone);
+                document.getElementById('allowListingWhatsapp').checked = Boolean(cp.showWhatsapp);
+                document.getElementById('allowListingFacebook').checked = Boolean(cp.showFacebook);
+            } else {
+                editingListingId = null;
+                document.getElementById('sellBookFormHeading').textContent = 'Sell a Book — Listing Form (Local Preview)';
+                sellBookForm.reset();
+                document.getElementById('bookAcademicYearSelect').value = 'প্রযোজ্য নয়';
+
+                // Auto-fill from Profile without altering Profile when edited inside this form
+                document.getElementById('listingSellerNameInput').value = profileState.fullName;
+                document.getElementById('listingPhoneInput').value = profileState.phone;
+                document.getElementById('listingWhatsappInput').value = profileState.whatsapp;
+                document.getElementById('listingFacebookInput').value = profileState.facebookUrl;
+                document.getElementById('listingDistrictInput').value = defaultDistrict;
+                document.getElementById('listingUpazilaInput').value = defaultUpazila;
+
+                document.getElementById('allowListingPhone').checked = Boolean(profileState.privacy.showPhone);
+                document.getElementById('allowListingWhatsapp').checked = Boolean(profileState.privacy.showWhatsapp);
+                document.getElementById('allowListingFacebook').checked = Boolean(profileState.privacy.showFacebook);
+            }
+
+            renderBookImagePreviews();
+            sellBookFormModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('bookTitleInput').focus();
+        }
+
+        function closeSellBookModal() {
+            sellBookFormModal.classList.remove('open');
+            document.body.style.overflow = '';
+            clearDraftBookImages();
+            editingListingId = null;
+            if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
+                lastFocusedEl.focus();
+            }
+        }
+
+        document.getElementById('headerSellBookBtn').addEventListener('click', () => openSellBookModal(null));
+        document.getElementById('closeSellBookFormBtn').addEventListener('click', closeSellBookModal);
+        document.getElementById('cancelSellBookFormBtn').addEventListener('click', closeSellBookModal);
+        sellBookFormModal.addEventListener('click', (e) => {
+            if (e.target === sellBookFormModal) closeSellBookModal();
+        });
+
+        sellBookForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleVal = document.getElementById('bookTitleInput').value.trim();
+            const authorVal = document.getElementById('bookAuthorInput').value.trim();
+            const publisherVal = document.getElementById('bookPublisherInput').value.trim();
+            const editionVal = document.getElementById('bookEditionInput').value.trim();
+            const isbnVal = document.getElementById('bookIsbnInput').value.trim();
+            const catVal = document.getElementById('bookCategorySelect').value.trim();
+            const subjectVal = document.getElementById('bookSubjectInput').value.trim();
+            const classVal = document.getElementById('bookClassExamInput').value.trim();
+            const yearVal = document.getElementById('bookAcademicYearSelect').value || 'প্রযোজ্য নয়';
+            const condVal = document.getElementById('bookConditionInput').value.trim();
+            const rawPriceVal = document.getElementById('bookPriceInput').value.trim();
+            const descVal = document.getElementById('bookDescInput').value.trim();
+
+            const sellerNameVal = document.getElementById('listingSellerNameInput').value.trim() || profileState.fullName;
+            const phoneVal = document.getElementById('listingPhoneInput').value.trim();
+            const whatsappVal = document.getElementById('listingWhatsappInput').value.trim();
+            const facebookVal = document.getElementById('listingFacebookInput').value.trim();
+            const distVal = document.getElementById('listingDistrictInput').value.trim();
+            const upzVal = document.getElementById('listingUpazilaInput').value.trim();
+
+            const allowPhone = document.getElementById('allowListingPhone').checked;
+            const allowWhatsapp = document.getElementById('allowListingWhatsapp').checked;
+            const allowFacebook = document.getElementById('allowListingFacebook').checked;
+
+            if (!titleVal) {
+                sellBookFormErr.textContent = 'অনুগ্রহ করে বইয়ের নাম লিখুন।';
+                sellBookFormErr.classList.add('show');
+                return;
+            }
+            if (!catVal) {
+                sellBookFormErr.textContent = 'অনুগ্রহ করে Category নির্বাচন করুন।';
+                sellBookFormErr.classList.add('show');
+                return;
+            }
+
+            const formattedPrice = rawPriceVal
+                ? (rawPriceVal.startsWith('৳') ? rawPriceVal : `৳ ${rawPriceVal}`)
+                : '';
+            const areaLabel = [distVal, upzVal].filter(Boolean).join(' • ');
+            const targetId = editingListingId || `local-book-${Date.now()}`;
+
+            if (draftBookImages.length > 0) {
+                if (sessionCoverThumbs[targetId]) URL.revokeObjectURL(sessionCoverThumbs[targetId]);
+                sessionCoverThumbs[targetId] = draftBookImages[0].objectUrl;
+                draftBookImages[0].objectUrl = '';
+            }
+
+            const record = {
+                id: targetId,
+                ownerUid: profileState.uid,
+                title: titleVal,
+                author: authorVal,
+                publisher: publisherVal,
+                edition: editionVal,
+                isbn: isbnVal,
+                category: catVal,
+                subject: subjectVal,
+                classOrExam: classVal,
+                academicYear: yearVal,
+                condition: condVal,
+                price: formattedPrice,
+                description: descVal,
+                location: areaLabel,
+                status: 'active',
+                sellerContact: {
+                    sellerName: sellerNameVal,
+                    phone: phoneVal,
+                    whatsapp: whatsappVal,
+                    facebookUrl: facebookVal,
+                    district: distVal,
+                    upazila: upzVal
+                },
+                contactPermissions: {
+                    showPhone: allowPhone,
+                    showWhatsapp: allowWhatsapp,
+                    showFacebook: allowFacebook
+                }
+            };
+
+            if (editingListingId) {
+                const idx = profileState.listings.findIndex((x) => x.id === editingListingId);
+                if (idx >= 0 && canModifyItem(profileState.listings[idx].ownerUid)) {
+                    record.status = profileState.listings[idx].status;
+                    profileState.listings[idx] = record;
+                }
+            } else {
+                profileState.listings.unshift(record);
+            }
+
+            saveProfileData();
+            renderSellerCorner();
+            closeSellBookModal();
+            showToast('লোকাল প্রিভিউতে সংরক্ষিত হয়েছে (Firebase যুক্ত হলে লাইভ Publish হবে)');
+        });
+
+        // ================= 6. SETTINGS SCROLL & LOCAL LOGOUT =================
+        document.getElementById('menuPrivacyBtn').addEventListener('click', () => {
+            document.getElementById('contactPrivacyPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('menuNotificationBtn').addEventListener('click', () => {
+            document.getElementById('notificationPrefPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+
+        document.getElementById('menuLogoutBtn').addEventListener('click', () => {
+            try {
+                if (window.localStorage) window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+            } catch (err) {
+                // Ignore storage errors
+            }
+            if (sessionAvatarUrl) {
+                URL.revokeObjectURL(sessionAvatarUrl);
+                sessionAvatarUrl = '';
+            }
+            Object.keys(sessionCoverThumbs).forEach((k) => {
+                URL.revokeObjectURL(sessionCoverThumbs[k]);
+                delete sessionCoverThumbs[k];
+            });
+            profileState = cloneDefaultProfile();
+            renderProfileHeader();
+            renderPersonalInfo();
+            renderSellerCorner();
+            showToast('লোকাল প্রিভিউ সেশন রিসেট করা হয়েছে (Firebase Auth সংযুক্ত নয়)');
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (editProfileModal.classList.contains('open')) {
+                    closeEditProfileModal();
+                } else if (sellBookFormModal.classList.contains('open')) {
+                    closeSellBookModal();
+                } else if (profileDropdown.classList.contains('active')) {
+                    profileDropdown.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // Initial Render
+        renderProfileHeader();
+        renderPersonalInfo();
+        renderSellerCorner();
+    </script>
+</body>
+</html>
