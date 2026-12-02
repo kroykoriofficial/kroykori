@@ -238,17 +238,11 @@
             border-color: #4ade80;
         }
 
-        .mode-tag.demo {
-            background: #fef3c7;
-            color: #92400e;
-            border-color: #f59e0b;
-        }
-
-        /* ================= AUTHENTICATION GATE CARD (GUEST VIEW) ================= */
+        /* ================= CLEAN LOGIN / REGISTRATION PANEL ================= */
         .auth-hero-strip {
             background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
             color: #ffffff;
-            padding: 16px;
+            padding: 18px 16px;
             border-bottom: 2px solid var(--accent-gold);
         }
 
@@ -278,45 +272,27 @@
             padding: 9px 11px;
             font-size: 12px;
             font-weight: 600;
-            margin-bottom: 11px;
+            margin-bottom: 12px;
         }
 
         .auth-redirect-banner.show {
             display: block;
         }
 
-        .auth-tabs {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-            margin-bottom: 12px;
-        }
-
-        .auth-tab-btn {
-            border: 1.5px solid #cbd5e1;
-            background: #f8fafb;
-            color: var(--text-dark);
-            border-radius: 11px;
-            padding: 9px 10px;
-            font-size: 13px;
+        .auth-form-title {
+            font-size: 16px;
             font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
-        }
-
-        .auth-tab-btn.active {
-            background: #ecfdf5;
-            border-color: var(--primary-green);
             color: var(--primary-green);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
 
         .auth-form-stack {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 11px;
         }
 
         .auth-status-box {
@@ -326,6 +302,7 @@
             font-size: 12.5px;
             font-weight: 600;
             line-height: 1.45;
+            margin-bottom: 10px;
         }
 
         .auth-status-box.err {
@@ -349,7 +326,7 @@
             color: #ffffff;
             padding: 10px 14px;
             border-radius: 11px;
-            font-size: 13.5px;
+            font-size: 14px;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
@@ -363,13 +340,46 @@
             cursor: not-allowed;
         }
 
+        .auth-secondary-btn {
+            width: 100%;
+            border: 1.5px solid rgba(10, 77, 46, 0.35);
+            background: #f4faf7;
+            color: var(--primary-green);
+            padding: 9px 14px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .auth-secondary-btn:hover {
+            background: #e6f4ed;
+        }
+
         .auth-inline-actions {
             display: flex;
             align-items: center;
-            justify-content: space-between;
+            justify-content: flex-end;
+            margin-top: -4px;
+        }
+
+        .auth-switch-footer {
+            margin-top: 4px;
+            padding-top: 12px;
+            border-top: 1px solid #e6ece9;
+            display: flex;
+            flex-direction: column;
             gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 2px;
+            text-align: center;
+        }
+
+        .auth-switch-text {
+            font-size: 12.5px;
+            color: var(--text-muted);
         }
 
         .text-link-btn {
@@ -381,48 +391,6 @@
             text-decoration: underline;
             cursor: pointer;
             padding: 2px 0;
-        }
-
-        .demo-preview-box {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px dashed #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .demo-preview-note {
-            font-size: 12px;
-            color: var(--text-muted);
-            line-height: 1.45;
-            flex: 1;
-            min-width: 200px;
-        }
-
-        .demo-banner-bar {
-            background: #fffbeb;
-            border: 1.5px solid #f59e0b;
-            border-radius: 14px;
-            padding: 11px 14px;
-            display: none;
-            align-items: center;
-            justify-content: space-between;
-            gap: 10px;
-            flex-wrap: wrap;
-        }
-
-        .demo-banner-bar.show {
-            display: flex;
-        }
-
-        .demo-banner-text {
-            font-size: 12.5px;
-            font-weight: 600;
-            color: #78350f;
-            line-height: 1.45;
         }
 
         /* ================= 1. PROFILE HEADER ================= */
@@ -877,17 +845,6 @@
             background: #fee2e2;
             color: #991b1b;
             border: 1px solid #f87171;
-        }
-
-        .badge-demo-tag {
-            font-size: 10px;
-            font-weight: 700;
-            padding: 1px 7px;
-            border-radius: 999px;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #f59e0b;
-            white-space: nowrap;
         }
 
         .listing-row-sub {
@@ -1612,117 +1569,126 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="page-container">
 
-        <!-- ================= GUEST AUTHENTICATION CARD (LOGIN / REGISTER / PASSWORD RESET) ================= -->
+        <!-- ================= CLEAN LOGIN / REGISTRATION / RESET PANEL (GUEST VIEW) ================= -->
         <section class="surface-card" id="authGateCard" aria-label="Account Login and Registration">
             <div class="auth-hero-strip">
                 <h1 class="auth-hero-title">
                     <i class="fa-solid fa-user-shield" style="color: var(--accent-gold);" aria-hidden="true"></i>
-                    <span>KroyKori অ্যাকাউন্ট — Login ও Registration</span>
+                    <span>KroyKori অ্যাকাউন্ট</span>
                 </h1>
                 <p class="auth-hero-sub">
-                    একটি মাত্র অ্যাকাউন্ট দিয়েই আপনি Buyer (বই খোঁজা, Save ও Activity) এবং Seller (বই Upload ও Seller Activity) — উভয় সুবিধা ব্যবহার করতে পারবেন। আলাদা কোনো Account Type নির্বাচন করার প্রয়োজন নেই।
+                    একটি মাত্র অ্যাকাউন্ট দিয়েই আপনি Buyer (বই খোঁজা, Save ও Activity) এবং Seller (বই Upload ও Seller Activity) — উভয় সুবিধা ব্যবহার করতে পারবেন।
                 </p>
             </div>
 
             <div class="card-pad">
                 <div class="auth-redirect-banner" id="authRedirectBanner" role="status"></div>
-
-                <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
-                    <button type="button" class="auth-tab-btn active" id="authTabLogin" role="tab" aria-selected="true">
-                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                        <span>Login</span>
-                    </button>
-                    <button type="button" class="auth-tab-btn" id="authTabRegister" role="tab" aria-selected="false">
-                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                        <span>Registration</span>
-                    </button>
-                </div>
-
                 <div class="auth-status-box" id="authStatusBox" role="alert"></div>
 
                 <!-- LOGIN FORM -->
                 <form id="loginAuthForm" class="auth-form-stack" novalidate>
+                    <h2 class="auth-form-title">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        <span>Login</span>
+                    </h2>
+
                     <div class="input-group">
                         <label for="loginEmailInput">Email Address *</label>
                         <input type="email" id="loginEmailInput" autocomplete="email" placeholder="আপনার ইমেইল লিখুন" required>
                     </div>
+
                     <div class="input-group">
                         <label for="loginPasswordInput">Password *</label>
                         <input type="password" id="loginPasswordInput" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড লিখুন" required>
                     </div>
+
+                    <div class="auth-inline-actions">
+                        <button type="button" class="text-link-btn" id="openResetModeBtn">Forgot Password?</button>
+                    </div>
+
                     <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
                         <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
-                        <span>Login করুন</span>
+                        <span>Login</span>
                     </button>
-                    <div class="auth-inline-actions">
-                        <button type="button" class="text-link-btn" id="openResetModeBtn">পাসওয়ার্ড ভুলে গেছেন? Reset করুন</button>
+
+                    <div class="auth-switch-footer">
+                        <span class="auth-switch-text">নতুন ব্যবহারকারী? একটি অ্যাকাউন্ট তৈরি করুন</span>
+                        <button type="button" class="auth-secondary-btn" id="goToRegisterBtn">
+                            <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                            <span>Create Account / Register</span>
+                        </button>
                     </div>
                 </form>
 
-                <!-- REGISTRATION FORM -->
+                <!-- REGISTRATION FORM (SEPARATE) -->
                 <form id="registerAuthForm" class="auth-form-stack" style="display: none;" novalidate>
+                    <h2 class="auth-form-title">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <span>Create Account / Register</span>
+                    </h2>
+
                     <div class="input-group">
                         <label for="registerNameInput">Full Name *</label>
                         <input type="text" id="registerNameInput" maxlength="80" autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
                     </div>
+
                     <div class="input-group">
                         <label for="registerEmailInput">Email Address *</label>
                         <input type="email" id="registerEmailInput" maxlength="120" autocomplete="email" placeholder="example@email.com" required>
                     </div>
+
                     <div class="input-group">
                         <label for="registerPasswordInput">Password (কমপক্ষে ৬ অক্ষর) *</label>
                         <input type="password" id="registerPasswordInput" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন" required>
                     </div>
+
                     <div class="input-group">
                         <label for="registerConfirmPasswordInput">Confirm Password *</label>
                         <input type="password" id="registerConfirmPasswordInput" autocomplete="new-password" placeholder="পাসওয়ার্ডটি আবার লিখুন" required>
                     </div>
+
                     <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
                         <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
-                        <span>নতুন Account তৈরি করুন</span>
+                        <span>Register</span>
                     </button>
+
+                    <div class="auth-switch-footer">
+                        <span class="auth-switch-text">
+                            Already have an account?
+                            <button type="button" class="text-link-btn" id="goToLoginBtn">Login</button>
+                        </span>
+                    </div>
                 </form>
 
                 <!-- PASSWORD RESET FORM -->
                 <form id="resetPasswordForm" class="auth-form-stack" style="display: none;" novalidate>
+                    <h2 class="auth-form-title">
+                        <i class="fa-solid fa-key" aria-hidden="true"></i>
+                        <span>Reset Password</span>
+                    </h2>
+
                     <p class="sub-panel-note" style="margin-bottom: 2px;">
                         আপনার নিবন্ধিত Email Address দিন। আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠাব।
                     </p>
+
                     <div class="input-group">
                         <label for="resetEmailInput">Registered Email Address *</label>
                         <input type="email" id="resetEmailInput" maxlength="120" autocomplete="email" placeholder="আপনার নিবন্ধিত ইমেইল লিখুন" required>
                     </div>
+
                     <button type="submit" class="auth-submit-btn" id="resetSubmitBtn">
                         <i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i>
-                        <span>Password Reset Link পাঠান</span>
+                        <span>Send Reset Link</span>
                     </button>
-                    <div class="auth-inline-actions">
+
+                    <div class="auth-switch-footer">
                         <button type="button" class="text-link-btn" id="backToLoginFromResetBtn">← Login ফর্মে ফিরে যান</button>
                     </div>
                 </form>
-
-                <!-- DEMO PREVIEW ACCESS (CLEARLY SEPARATED FROM REAL FIREBASE AUTH) -->
-                <div class="demo-preview-box">
-                    <div class="demo-preview-note">
-                        <strong>Demo Preview Mode:</strong> বাস্তব Firebase Account ছাড়াই ডেমো ডেটা ও UI প্রিভিউ দেখতে চাইলে নিচের বাটনে চাপুন। এটি বাস্তব Firebase Auth অ্যাকাউন্ট নয় এবং Real User ডেটার সাথে মেশানো হয় না।
-                    </div>
-                    <button type="button" class="btn-sec" id="enterDemoPreviewBtn">
-                        <i class="fa-solid fa-flask" aria-hidden="true"></i>
-                        <span>Demo Preview দেখুন</span>
-                    </button>
-                </div>
             </div>
         </section>
 
-        <!-- DEMO MODE BANNER (SHOWN ONLY WHEN VIEWING LOCAL DEMO PREVIEW AS GUEST) -->
-        <div class="demo-banner-bar" id="demoPreviewBanner" role="status">
-            <div class="demo-banner-text">
-                <strong>Demo Preview Mode সক্রিয়:</strong> এটি একটি অ-Firebase ডেমো প্রিভিউ। Real Account-এর তথ্য সংরক্ষণ বা সিঙ্ক করতে উপরে Login বা Registration করুন।
-            </div>
-            <button type="button" class="btn-pri" id="exitDemoToAuthBtn">Login / Register</button>
-        </div>
-
-        <!-- ================= AUTHENTICATED / DEMO PROFILE VIEW ================= -->
+        <!-- ================= AUTHENTICATED PROFILE DASHBOARD ================= -->
         <div id="profileWorkspace" style="display: none; flex-direction: column; gap: 14px;">
 
             <!-- 1. PROFILE HEADER -->
@@ -1784,7 +1750,7 @@
                             <i class="fa-solid fa-id-card" aria-hidden="true"></i>
                             <span>Personal Information</span>
                         </h2>
-                        <span class="mode-tag" id="personalInfoModeTag">Local Preview</span>
+                        <span class="mode-tag live" id="personalInfoModeTag">Firebase Synced</span>
                     </div>
 
                     <div class="info-rows" id="personalInfoList"></div>
@@ -1823,7 +1789,7 @@
                             <i class="fa-solid fa-store" aria-hidden="true"></i>
                             <span>Seller Corner</span>
                         </h2>
-                        <span class="mode-tag" id="sellerCornerModeTag">Firebase Sync Ready</span>
+                        <span class="mode-tag live" id="sellerCornerModeTag">Firestore Live</span>
                     </div>
 
                     <div class="summary-tabs" role="group" aria-label="Seller Listings Filter">
@@ -2415,9 +2381,8 @@
             }
         };
 
-        // ================= STORAGE KEYS & DEMO/REAL SEPARATION =================
-        // Existing localStorage key is preserved intact; demo data is NEVER written into real users' Firestore docs.
-        const PROFILE_STORAGE_KEY = 'kroykori_profile_phase1_v1';
+        // ================= STORAGE KEYS & SAFE REDIRECT CONFIG =================
+        // Existing localStorage data (e.g., demo books/listings) is NEVER deleted.
         const PENDING_ACTION_KEY = 'kroykori_pending_auth_action_v1';
         const ALLOWED_REDIRECT_PAGES = [
             'index.html',
@@ -2428,123 +2393,15 @@
             'profile.html'
         ];
 
-        const DEFAULT_DEMO_PROFILE = {
-            uid: 'demo_local_profile',
-            isDemo: true,
-            source: 'demo_local',
-            fullName: 'KroyKori Student Member (Demo)',
-            email: 'student.member@example.com',
-            phone: '+8801700000000',
-            whatsapp: '+8801700000000',
-            facebookUrl: 'https://www.facebook.com/',
-            division: 'বরিশাল',
-            district: 'ভোলা',
-            upazila: 'বোরহানউদ্দিন',
-            address: '',
-            publicBusinessLocation: false,
-            businessLocation: {
-                locationName: '',
-                division: 'বরিশাল',
-                district: 'ভোলা',
-                upazila: 'বোরহানউদ্দিন',
-                mapsUrl: '',
-                latitude: '',
-                longitude: '',
-                isPublic: false
-            },
-            memberSince: 'ডিসেম্বর ২০২৬',
-            photoStoragePath: '',
-            privacy: {
-                showPhone: false,
-                showWhatsapp: true,
-                showFacebook: false
-            },
-            notifications: {
-                officialUpdates: true
-            },
-            listings: [
-                {
-                    id: 'demo-book-1',
-                    ownerUid: 'demo_local_profile',
-                    isDemo: true,
-                    source: 'demo_local',
-                    title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (গাইডসহ)',
-                    author: 'ড. মো. আনোয়ার হোসেন',
-                    publisher: 'লেকচার পাবলিকেশন্স',
-                    edition: 'সর্বশেষ সংস্করণ',
-                    isbn: '',
-                    category: 'HSC',
-                    subject: 'সমাজকর্ম',
-                    classOrExam: 'HSC মানবিক বিভাগ',
-                    academicYear: '২০২৬',
-                    condition: 'ভালো অবস্থা, ছেঁড়া নেই',
-                    price: '৳ ৩২০',
-                    description: 'HSC পরীক্ষার প্রস্তুতির জন্য ব্যবহৃত বই ও গাইড।',
-                    location: 'ভোলা • বোরহানউদ্দিন',
-                    status: 'active',
-                    sellerContact: {
-                        sellerName: 'KroyKori Student Member (Demo)',
-                        phone: '+8801700000000',
-                        whatsapp: '+8801700000000',
-                        facebookUrl: 'https://www.facebook.com/',
-                        district: 'ভোলা',
-                        upazila: 'বোরহানউদ্দিন'
-                    },
-                    contactPermissions: {
-                        showPhone: false,
-                        showWhatsapp: true,
-                        showFacebook: false
-                    }
-                },
-                {
-                    id: 'demo-book-2',
-                    ownerUid: 'demo_local_profile',
-                    isDemo: true,
-                    source: 'demo_local',
-                    title: 'SSC গণিত পূর্ণাঙ্গ টেস্ট পেপার',
-                    author: '',
-                    publisher: 'পাঞ্জেরী পাবলিকেশন্স',
-                    edition: '২০২৫ সংস্করণ',
-                    isbn: '',
-                    category: 'SSC',
-                    subject: 'গণিত',
-                    classOrExam: 'SSC',
-                    academicYear: '২০২৫',
-                    condition: 'প্রায় নতুনের মতো',
-                    price: '৳ ২৫০',
-                    description: 'পরিচ্ছন্ন কপি, কোনো পাতা ছেঁড়া নেই।',
-                    location: 'বরিশাল • বরিশাল সদর',
-                    status: 'sold',
-                    sellerContact: {
-                        sellerName: 'KroyKori Student Member (Demo)',
-                        phone: '+8801700000000',
-                        whatsapp: '+8801700000000',
-                        facebookUrl: 'https://www.facebook.com/',
-                        district: 'বরিশাল',
-                        upazila: 'বরিশাল সদর'
-                    },
-                    contactPermissions: {
-                        showPhone: false,
-                        showWhatsapp: true,
-                        showFacebook: false
-                    }
-                }
-            ]
-        };
-
-        function cloneDefaultDemoProfile() {
-            return JSON.parse(JSON.stringify(DEFAULT_DEMO_PROFILE));
-        }
-
         function createEmptyRealProfile(user, fallbackName = '') {
             const nowDate = new Date();
             const memberMonth = nowDate.toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
             return {
-                uid: user.uid,
+                uid: user ? user.uid : '',
                 isDemo: false,
                 source: 'firebase',
-                fullName: String(user.displayName || fallbackName || 'KroyKori Member').trim().slice(0, 80),
-                email: String(user.email || '').trim().slice(0, 120),
+                fullName: String((user && user.displayName) || fallbackName || 'KroyKori Member').trim().slice(0, 80),
+                email: String((user && user.email) || '').trim().slice(0, 120),
                 phone: '',
                 whatsapp: '',
                 facebookUrl: '',
@@ -2577,108 +2434,9 @@
             };
         }
 
-        function loadDemoProfileData() {
-            try {
-                if (typeof window === 'undefined' || !window.localStorage) return cloneDefaultDemoProfile();
-                const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
-                if (!raw) return cloneDefaultDemoProfile();
-                const parsed = JSON.parse(raw);
-                if (!parsed || typeof parsed !== 'object') return cloneDefaultDemoProfile();
-
-                const base = cloneDefaultDemoProfile();
-                if (typeof parsed.fullName === 'string') base.fullName = parsed.fullName.trim().slice(0, 80);
-                if (typeof parsed.email === 'string') base.email = parsed.email.trim().slice(0, 120);
-                if (typeof parsed.phone === 'string') base.phone = parsed.phone.trim().slice(0, 20);
-                if (typeof parsed.whatsapp === 'string') base.whatsapp = parsed.whatsapp.trim().slice(0, 20);
-                if (typeof parsed.facebookUrl === 'string') base.facebookUrl = parsed.facebookUrl.trim().slice(0, 220);
-                if (typeof parsed.division === 'string') base.division = parsed.division.trim();
-                if (typeof parsed.district === 'string') base.district = parsed.district.trim();
-                if (typeof parsed.upazila === 'string') base.upazila = parsed.upazila.trim();
-                if (typeof parsed.address === 'string') base.address = parsed.address.trim().slice(0, 180);
-                if (typeof parsed.publicBusinessLocation === 'boolean') base.publicBusinessLocation = parsed.publicBusinessLocation;
-                if (typeof parsed.memberSince === 'string' && parsed.memberSince.trim()) base.memberSince = parsed.memberSince.trim();
-                if (typeof parsed.photoStoragePath === 'string') base.photoStoragePath = parsed.photoStoragePath;
-
-                if (parsed.businessLocation && typeof parsed.businessLocation === 'object') {
-                    base.businessLocation = {
-                        locationName: typeof parsed.businessLocation.locationName === 'string' ? parsed.businessLocation.locationName.trim().slice(0, 120) : '',
-                        division: typeof parsed.businessLocation.division === 'string' ? parsed.businessLocation.division.trim() : '',
-                        district: typeof parsed.businessLocation.district === 'string' ? parsed.businessLocation.district.trim() : '',
-                        upazila: typeof parsed.businessLocation.upazila === 'string' ? parsed.businessLocation.upazila.trim() : '',
-                        mapsUrl: typeof parsed.businessLocation.mapsUrl === 'string' ? parsed.businessLocation.mapsUrl.trim().slice(0, 300) : '',
-                        latitude: typeof parsed.businessLocation.latitude === 'string' ? parsed.businessLocation.latitude.trim().slice(0, 25) : '',
-                        longitude: typeof parsed.businessLocation.longitude === 'string' ? parsed.businessLocation.longitude.trim().slice(0, 25) : '',
-                        isPublic: Boolean(parsed.businessLocation.isPublic)
-                    };
-                }
-                base.publicBusinessLocation = Boolean(base.businessLocation && base.businessLocation.isPublic);
-
-                if (parsed.privacy && typeof parsed.privacy === 'object') {
-                    base.privacy.showPhone = Boolean(parsed.privacy.showPhone);
-                    base.privacy.showWhatsapp = Boolean(parsed.privacy.showWhatsapp);
-                    base.privacy.showFacebook = Boolean(parsed.privacy.showFacebook);
-                }
-                if (parsed.notifications && typeof parsed.notifications === 'object') {
-                    base.notifications.officialUpdates = Boolean(parsed.notifications.officialUpdates);
-                }
-                if (Array.isArray(parsed.listings)) {
-                    base.listings = parsed.listings.map((item, i) => ({
-                        id: String((item && item.id) || `demo-book-${i + 1}`),
-                        ownerUid: 'demo_local_profile',
-                        isDemo: true,
-                        source: 'demo_local',
-                        title: String((item && item.title) || '').slice(0, 160),
-                        author: String((item && item.author) || '').slice(0, 120),
-                        publisher: String((item && item.publisher) || '').slice(0, 120),
-                        edition: String((item && item.edition) || '').slice(0, 60),
-                        isbn: String((item && item.isbn) || '').slice(0, 40),
-                        category: String((item && item.category) || 'Others').slice(0, 40),
-                        subject: String((item && item.subject) || '').slice(0, 100),
-                        classOrExam: String((item && item.classOrExam) || '').slice(0, 100),
-                        academicYear: String((item && item.academicYear) || 'প্রযোজ্য নয়').slice(0, 30),
-                        condition: String((item && item.condition) || '').slice(0, 140),
-                        price: String((item && item.price) || '').slice(0, 30),
-                        description: String((item && item.description) || '').slice(0, 800),
-                        location: String((item && item.location) || '').slice(0, 120),
-                        status: item && item.status === 'sold' ? 'sold' : 'active',
-                        sellerContact: {
-                            sellerName: String((item && item.sellerContact && item.sellerContact.sellerName) || base.fullName).slice(0, 80),
-                            phone: String((item && item.sellerContact && item.sellerContact.phone) || '').slice(0, 20),
-                            whatsapp: String((item && item.sellerContact && item.sellerContact.whatsapp) || '').slice(0, 20),
-                            facebookUrl: String((item && item.sellerContact && item.sellerContact.facebookUrl) || '').slice(0, 220),
-                            district: String((item && item.sellerContact && item.sellerContact.district) || base.district).slice(0, 80),
-                            upazila: String((item && item.sellerContact && item.sellerContact.upazila) || base.upazila).slice(0, 80)
-                        },
-                        contactPermissions: {
-                            showPhone: Boolean(item && item.contactPermissions && item.contactPermissions.showPhone),
-                            showWhatsapp: Boolean(item && item.contactPermissions && item.contactPermissions.showWhatsapp),
-                            showFacebook: Boolean(item && item.contactPermissions && item.contactPermissions.showFacebook)
-                        }
-                    }));
-                }
-                base.isDemo = true;
-                base.source = 'demo_local';
-                base.uid = 'demo_local_profile';
-                return base;
-            } catch (err) {
-                return cloneDefaultDemoProfile();
-            }
-        }
-
-        function saveDemoProfileData(demoData) {
-            try {
-                if (typeof window === 'undefined' || !window.localStorage) return false;
-                window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(demoData));
-                return true;
-            } catch (err) {
-                return false;
-            }
-        }
-
         // ================= APP RUNTIME STATE =================
         let currentAuthUser = null;
-        let isDemoPreviewMode = false;
-        let profileState = loadDemoProfileData();
+        let profileState = createEmptyRealProfile(null);
         let sessionAvatarUrl = '';
         let sessionCoverThumbs = {};
         let activeListingTab = 'all';
@@ -2686,14 +2444,11 @@
         let draftBookImages = []; // Max 4: { id, objectUrl, name }
 
         function isRealAuthenticated() {
-            return Boolean(currentAuthUser && currentAuthUser.uid && !isDemoPreviewMode);
+            return Boolean(currentAuthUser && currentAuthUser.uid);
         }
 
         function canModifyItem(ownerUid) {
-            if (isRealAuthenticated()) {
-                return Boolean(ownerUid && ownerUid === currentAuthUser.uid);
-            }
-            return false; // Guest / Demo preview cannot modify real or protected listings
+            return Boolean(isRealAuthenticated() && ownerUid && ownerUid === currentAuthUser.uid);
         }
 
         // ================= SAFE REDIRECT & PENDING ACTION HELPERS =================
@@ -2775,10 +2530,10 @@
             return 'অপারেশনটি সম্পন্ন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
         }
 
-        // ================= FIRESTORE SYNC FUNCTIONS (REAL USERS ONLY) =================
-        async function loadRealUserFromFirestore(user) {
+        // ================= FIRESTORE SYNC FUNCTIONS (OWN UID ONLY) =================
+        async function loadRealUserFromFirestore(user, fallbackName = '') {
             const userRef = doc(db, 'users', user.uid);
-            const fallback = createEmptyRealProfile(user);
+            const fallback = createEmptyRealProfile(user, fallbackName);
 
             try {
                 const snap = await getDoc(userRef);
@@ -2823,10 +2578,14 @@
                         };
                     }
                 } else {
-                    await saveRealProfileToFirestore(fallback, true);
+                    try {
+                        await saveRealProfileToFirestore(fallback, true);
+                    } catch (createErr) {
+                        // Dashboard still works even if initial Firestore write fails
+                    }
                 }
             } catch (err) {
-                showToast('Firestore থেকে প্রোফাইল লোড করতে সমস্যা হয়েছে');
+                showToast('Firestore থেকে প্রোফাইল লোড করতে সমস্যা হয়েছে (বেসিক প্রোফাইল দেখানো হচ্ছে)');
             }
 
             // Load ONLY this user's own listings from Firestore (`books` collection where ownerUid == user.uid)
@@ -2836,7 +2595,7 @@
                 const userListings = [];
                 querySnap.forEach((docSnap) => {
                     const item = docSnap.data() || {};
-                    if (item.isDemo === true) return; // Never mix demo items into real user's personal listings
+                    if (item.isDemo === true) return;
                     userListings.push({
                         id: docSnap.id,
                         ownerUid: user.uid,
@@ -2882,7 +2641,6 @@
         async function saveRealProfileToFirestore(stateObj, isNewAccount = false) {
             if (!isRealAuthenticated() || !currentAuthUser) return false;
             const userRef = doc(db, 'users', currentAuthUser.uid);
-            // Password is NEVER stored in Firestore; no adminRole is created from frontend
             const payload = {
                 uid: currentAuthUser.uid,
                 isDemo: false,
@@ -2939,11 +2697,8 @@
         // ================= AUTH GATE UI LOGIC =================
         const authGateCard = document.getElementById('authGateCard');
         const authRedirectBanner = document.getElementById('authRedirectBanner');
-        const demoPreviewBanner = document.getElementById('demoPreviewBanner');
         const profileWorkspace = document.getElementById('profileWorkspace');
         const authStatusBox = document.getElementById('authStatusBox');
-        const authTabLogin = document.getElementById('authTabLogin');
-        const authTabRegister = document.getElementById('authTabRegister');
         const loginAuthForm = document.getElementById('loginAuthForm');
         const registerAuthForm = document.getElementById('registerAuthForm');
         const resetPasswordForm = document.getElementById('resetPasswordForm');
@@ -2958,22 +2713,13 @@
 
         function switchAuthMode(mode) {
             setAuthStatus('');
-            const isLogin = mode === 'login';
-            const isRegister = mode === 'register';
-            const isReset = mode === 'reset';
-
-            authTabLogin.classList.toggle('active', isLogin);
-            authTabLogin.setAttribute('aria-selected', isLogin ? 'true' : 'false');
-            authTabRegister.classList.toggle('active', isRegister);
-            authTabRegister.setAttribute('aria-selected', isRegister ? 'true' : 'false');
-
-            loginAuthForm.style.display = isLogin ? 'flex' : 'none';
-            registerAuthForm.style.display = isRegister ? 'flex' : 'none';
-            resetPasswordForm.style.display = isReset ? 'flex' : 'none';
+            loginAuthForm.style.display = mode === 'login' ? 'flex' : 'none';
+            registerAuthForm.style.display = mode === 'register' ? 'flex' : 'none';
+            resetPasswordForm.style.display = mode === 'reset' ? 'flex' : 'none';
         }
 
-        authTabLogin.addEventListener('click', () => switchAuthMode('login'));
-        authTabRegister.addEventListener('click', () => switchAuthMode('register'));
+        document.getElementById('goToRegisterBtn').addEventListener('click', () => switchAuthMode('register'));
+        document.getElementById('goToLoginBtn').addEventListener('click', () => switchAuthMode('login'));
         document.getElementById('openResetModeBtn').addEventListener('click', () => switchAuthMode('reset'));
         document.getElementById('backToLoginFromResetBtn').addEventListener('click', () => switchAuthMode('login'));
 
@@ -2988,47 +2734,23 @@
 
             if (isRealAuthenticated()) {
                 authGateCard.style.display = 'none';
-                demoPreviewBanner.classList.remove('show');
                 profileWorkspace.style.display = 'flex';
-                document.getElementById('headerAccountBadge').innerHTML = `<i class="fa-solid fa-user-check" aria-hidden="true"></i><span>Buyer &amp; Seller Account (Firebase)</span>`;
-                document.getElementById('personalInfoModeTag').textContent = 'Firebase Synced';
-                document.getElementById('personalInfoModeTag').className = 'mode-tag live';
-                document.getElementById('sellerCornerModeTag').textContent = 'Firestore Live';
-                document.getElementById('sellerCornerModeTag').className = 'mode-tag live';
-                document.getElementById('menuLogoutText').textContent = 'Log Out';
-            } else if (isDemoPreviewMode) {
-                authGateCard.style.display = 'none';
-                demoPreviewBanner.classList.add('show');
-                profileWorkspace.style.display = 'flex';
-                document.getElementById('headerAccountBadge').innerHTML = `<i class="fa-solid fa-flask" aria-hidden="true"></i><span>Demo Preview (Read-Only Guest)</span>`;
-                document.getElementById('personalInfoModeTag').textContent = 'Demo Data';
-                document.getElementById('personalInfoModeTag').className = 'mode-tag demo';
-                document.getElementById('sellerCornerModeTag').textContent = 'Demo Data';
-                document.getElementById('sellerCornerModeTag').className = 'mode-tag demo';
-                document.getElementById('menuLogoutText').textContent = 'Exit Demo Preview';
             } else {
                 authGateCard.style.display = 'block';
-                demoPreviewBanner.classList.remove('show');
                 profileWorkspace.style.display = 'none';
             }
         }
 
-        document.getElementById('enterDemoPreviewBtn').addEventListener('click', () => {
-            if (currentAuthUser) return;
-            isDemoPreviewMode = true;
-            profileState = loadDemoProfileData();
+        function showAuthenticatedDashboardImmediately(user, fallbackName = '') {
+            currentAuthUser = user;
+            if (!profileState || profileState.uid !== user.uid) {
+                profileState = createEmptyRealProfile(user, fallbackName);
+            }
             refreshWorkspaceVisibility();
             renderProfileHeader();
             renderPersonalInfo();
             renderSellerCorner();
-            showToast('Demo Preview Mode চালু হয়েছে (এটি বাস্তব Firebase Account নয়)');
-        });
-
-        document.getElementById('exitDemoToAuthBtn').addEventListener('click', () => {
-            isDemoPreviewMode = false;
-            refreshWorkspaceVisibility();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+        }
 
         loginAuthForm.addEventListener('submit', async (e) => {
             e.preventDefault();
@@ -3044,10 +2766,17 @@
 
             btn.disabled = true;
             try {
-                await signInWithEmailAndPassword(auth, email, password);
+                const cred = await signInWithEmailAndPassword(auth, email, password);
                 loginAuthForm.reset();
                 showToast('সফলভাবে Login হয়েছে!');
-                consumePendingRedirectIfAny();
+                if (consumePendingRedirectIfAny()) return;
+
+                // Show dashboard immediately, then hydrate from Firestore
+                showAuthenticatedDashboardImmediately(cred.user);
+                profileState = await loadRealUserFromFirestore(cred.user);
+                renderProfileHeader();
+                renderPersonalInfo();
+                renderSellerCorner();
             } catch (err) {
                 setAuthStatus(getBanglaAuthError(err), 'err');
             } finally {
@@ -3084,11 +2813,22 @@
             btn.disabled = true;
             try {
                 const cred = await createUserWithEmailAndPassword(auth, email, password);
-                await updateProfile(cred.user, { displayName: fullName });
-                currentAuthUser = cred.user;
-                isDemoPreviewMode = false;
+                try {
+                    await updateProfile(cred.user, { displayName: fullName });
+                } catch (profileErr) {
+                    // Continue even if displayName update fails
+                }
+
                 const newProfile = createEmptyRealProfile(cred.user, fullName);
-                await saveRealProfileToFirestore(newProfile, true);
+                profileState = newProfile;
+                showAuthenticatedDashboardImmediately(cred.user, fullName);
+
+                try {
+                    await saveRealProfileToFirestore(newProfile, true);
+                } catch (fsErr) {
+                    // Dashboard remains open; Firestore sync can retry on edit
+                }
+
                 registerAuthForm.reset();
                 showToast('অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!');
                 consumePendingRedirectIfAny();
@@ -3123,17 +2863,23 @@
         });
 
         onAuthStateChanged(auth, async (user) => {
-            currentAuthUser = user || null;
             if (user) {
-                isDemoPreviewMode = false;
-                profileState = await loadRealUserFromFirestore(user);
-            } else if (!isDemoPreviewMode) {
-                profileState = loadDemoProfileData();
+                // Immediately hide Login Panel and show Profile Dashboard
+                showAuthenticatedDashboardImmediately(user);
+                // Then load full Firestore profile & user's own listings
+                const loaded = await loadRealUserFromFirestore(user);
+                if (currentAuthUser && currentAuthUser.uid === user.uid) {
+                    profileState = loaded;
+                    renderProfileHeader();
+                    renderPersonalInfo();
+                    renderSellerCorner();
+                }
+            } else {
+                currentAuthUser = null;
+                profileState = createEmptyRealProfile(null);
+                refreshWorkspaceVisibility();
+                switchAuthMode('login');
             }
-            refreshWorkspaceVisibility();
-            renderProfileHeader();
-            renderPersonalInfo();
-            renderSellerCorner();
         });
 // ================= PUBLIC PROFILE BUILDER & COMPATIBILITY HOOK =================
         function buildPublicProfileSummary() {
@@ -3144,8 +2890,8 @@
 
             return {
                 displayName: profileState.fullName,
-                isDemo: Boolean(profileState.isDemo),
-                source: profileState.source || (profileState.isDemo ? 'demo_local' : 'firebase'),
+                isDemo: false,
+                source: 'firebase',
                 publicBusinessLocation: allowPublic ? {
                     locationName: biz.locationName || '',
                     district: biz.district || '',
@@ -3161,7 +2907,6 @@
 
         window.KroyKoriProfilePhase1 = {
             getProfileData: () => JSON.parse(JSON.stringify(profileState)),
-            getDemoProfileData: () => loadDemoProfileData(),
             isAuthenticated: () => isRealAuthenticated(),
             buildPublicProfileSummary,
             async replaceAvatarSafely(uploadNewFn, updateFirestoreFn, deleteOldStorageFn) {
@@ -3884,9 +3629,7 @@
             if (list.length === 0) {
                 const empty = document.createElement('div');
                 empty.style.cssText = 'text-align:center; padding:16px 12px; background:#f8fafb; border:1px dashed #cbd5e1; border-radius:11px; font-size:13px; color:var(--text-muted);';
-                empty.textContent = isRealAuthenticated()
-                    ? 'আপনার এখনো কোনো বইয়ের Listing নেই। "+ Sell a Book" বাটনে চাপ দিয়ে প্রথম বই যুক্ত করুন।'
-                    : 'এই বিভাগে কোনো Listing নেই।';
+                empty.textContent = 'আপনার এখনো কোনো বইয়ের Listing নেই। "+ Sell a Book" বাটনে চাপ দিয়ে প্রথম বই যুক্ত করুন।';
                 container.appendChild(empty);
                 return;
             }
@@ -3917,23 +3660,12 @@
                 title.className = 'listing-row-title';
                 title.textContent = item.title;
 
-                const badgeWrap = document.createElement('div');
-                badgeWrap.style.cssText = 'display:inline-flex; align-items:center; gap:5px; flex-shrink:0;';
-
-                if (item.isDemo) {
-                    const demoPill = document.createElement('span');
-                    demoPill.className = 'badge-demo-tag';
-                    demoPill.textContent = 'Demo';
-                    badgeWrap.appendChild(demoPill);
-                }
-
                 const statusBadge = document.createElement('span');
                 statusBadge.className = `badge-status ${item.status === 'sold' ? 'sold' : 'active'}`;
                 statusBadge.textContent = item.status === 'sold' ? 'Sold' : 'Active';
-                badgeWrap.appendChild(statusBadge);
 
                 head.appendChild(title);
-                head.appendChild(badgeWrap);
+                head.appendChild(statusBadge);
 
                 const sub = document.createElement('div');
                 sub.className = 'listing-row-sub';
@@ -3955,7 +3687,7 @@
                 body.appendChild(head);
                 body.appendChild(sub);
 
-                if (canModifyItem(item.ownerUid) && !item.isDemo) {
+                if (canModifyItem(item.ownerUid)) {
                     const btns = document.createElement('div');
                     btns.className = 'listing-row-btns';
 
@@ -4327,13 +4059,6 @@
         });
 
         document.getElementById('menuLogoutBtn').addEventListener('click', async () => {
-            if (isDemoPreviewMode && !currentAuthUser) {
-                isDemoPreviewMode = false;
-                refreshWorkspaceVisibility();
-                showToast('Demo Preview বন্ধ করা হয়েছে');
-                return;
-            }
-
             if (!currentAuthUser) return;
 
             try {
@@ -4346,7 +4071,7 @@
                     URL.revokeObjectURL(sessionCoverThumbs[k]);
                     delete sessionCoverThumbs[k];
                 });
-                // Note: Existing localStorage demo data is intentionally NOT deleted
+                // Note: Existing localStorage demo books/listings are intentionally NOT deleted
                 showToast('সফলভাবে Log Out হয়েছে');
             } catch (err) {
                 showToast('Log Out করতে সমস্যা হয়েছে');
@@ -4368,9 +4093,6 @@
 
         // Initial Guest Render before onAuthStateChanged resolves
         refreshWorkspaceVisibility();
-        renderProfileHeader();
-        renderPersonalInfo();
-        renderSellerCorner();
     </script>
 </body>
 </html>
