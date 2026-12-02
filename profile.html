@@ -232,6 +232,199 @@
             border-radius: 999px;
         }
 
+        .mode-tag.live {
+            background: #dcfce7;
+            color: #166534;
+            border-color: #4ade80;
+        }
+
+        .mode-tag.demo {
+            background: #fef3c7;
+            color: #92400e;
+            border-color: #f59e0b;
+        }
+
+        /* ================= AUTHENTICATION GATE CARD (GUEST VIEW) ================= */
+        .auth-hero-strip {
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
+            color: #ffffff;
+            padding: 16px;
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .auth-hero-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .auth-hero-sub {
+            font-size: 12.5px;
+            color: #e2f5ec;
+            margin-top: 5px;
+            line-height: 1.55;
+        }
+
+        .auth-redirect-banner {
+            display: none;
+            background: #fffbeb;
+            border: 1px solid #f59e0b;
+            border-left: 3.5px solid #d97706;
+            color: #78350f;
+            border-radius: 10px;
+            padding: 9px 11px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 11px;
+        }
+
+        .auth-redirect-banner.show {
+            display: block;
+        }
+
+        .auth-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .auth-tab-btn {
+            border: 1.5px solid #cbd5e1;
+            background: #f8fafb;
+            color: var(--text-dark);
+            border-radius: 11px;
+            padding: 9px 10px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .auth-tab-btn.active {
+            background: #ecfdf5;
+            border-color: var(--primary-green);
+            color: var(--primary-green);
+        }
+
+        .auth-form-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .auth-status-box {
+            display: none;
+            padding: 9px 11px;
+            border-radius: 9px;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+
+        .auth-status-box.err {
+            display: block;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .auth-status-box.ok {
+            display: block;
+            background: #f0fdf4;
+            border: 1px solid #86efac;
+            color: #166534;
+        }
+
+        .auth-submit-btn {
+            width: 100%;
+            border: 1.5px solid var(--accent-gold);
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            padding: 10px 14px;
+            border-radius: 11px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+        }
+
+        .auth-submit-btn:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+        }
+
+        .auth-inline-actions {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 2px;
+        }
+
+        .text-link-btn {
+            border: none;
+            background: transparent;
+            color: var(--primary-green);
+            font-size: 12.5px;
+            font-weight: 700;
+            text-decoration: underline;
+            cursor: pointer;
+            padding: 2px 0;
+        }
+
+        .demo-preview-box {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px dashed #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo-preview-note {
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.45;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .demo-banner-bar {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 14px;
+            padding: 11px 14px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .demo-banner-bar.show {
+            display: flex;
+        }
+
+        .demo-banner-text {
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #78350f;
+            line-height: 1.45;
+        }
+
         /* ================= 1. PROFILE HEADER ================= */
         .profile-banner {
             background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
@@ -330,6 +523,20 @@
             display: inline-flex;
             align-items: center;
             gap: 5px;
+        }
+
+        .account-role-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 700;
+            background: rgba(247, 231, 180, 0.16);
+            color: var(--gold-light);
+            border: 1px solid rgba(247, 231, 180, 0.45);
+            padding: 2px 9px;
+            border-radius: 999px;
         }
 
         .header-cta-row {
@@ -670,6 +877,17 @@
             background: #fee2e2;
             color: #991b1b;
             border: 1px solid #f87171;
+        }
+
+        .badge-demo-tag {
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 7px;
+            border-radius: 999px;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            white-space: nowrap;
         }
 
         .listing-row-sub {
@@ -1394,213 +1612,334 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="page-container">
 
-        <!-- 1. PROFILE HEADER -->
-        <section class="surface-card profile-banner" aria-label="Profile Header">
-            <div class="profile-main-row">
-                <div class="avatar-wrapper">
-                    <div class="avatar-circle" id="avatarCircle">
-                        <img id="avatarPreviewImg" alt="Profile Picture">
-                        <span class="avatar-text" id="avatarInitials">KK</span>
-                    </div>
-                    <button type="button" class="camera-corner-btn" id="cameraTriggerBtn" aria-label="প্রোফাইল ছবি নির্বাচন করুন" title="ছবি পরিবর্তন করুন">
-                        <i class="fa-solid fa-camera" aria-hidden="true"></i>
+        <!-- ================= GUEST AUTHENTICATION CARD (LOGIN / REGISTER / PASSWORD RESET) ================= -->
+        <section class="surface-card" id="authGateCard" aria-label="Account Login and Registration">
+            <div class="auth-hero-strip">
+                <h1 class="auth-hero-title">
+                    <i class="fa-solid fa-user-shield" style="color: var(--accent-gold);" aria-hidden="true"></i>
+                    <span>KroyKori অ্যাকাউন্ট — Login ও Registration</span>
+                </h1>
+                <p class="auth-hero-sub">
+                    একটি মাত্র অ্যাকাউন্ট দিয়েই আপনি Buyer (বই খোঁজা, Save ও Activity) এবং Seller (বই Upload ও Seller Activity) — উভয় সুবিধা ব্যবহার করতে পারবেন। আলাদা কোনো Account Type নির্বাচন করার প্রয়োজন নেই।
+                </p>
+            </div>
+
+            <div class="card-pad">
+                <div class="auth-redirect-banner" id="authRedirectBanner" role="status"></div>
+
+                <div class="auth-tabs" role="tablist" aria-label="Authentication Mode">
+                    <button type="button" class="auth-tab-btn active" id="authTabLogin" role="tab" aria-selected="true">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        <span>Login</span>
+                    </button>
+                    <button type="button" class="auth-tab-btn" id="authTabRegister" role="tab" aria-selected="false">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <span>Registration</span>
                     </button>
                 </div>
 
-                <div class="profile-identity">
-                    <h1 class="profile-user-name" id="headerUserName"></h1>
-                    <div class="profile-user-email" id="headerUserEmail"></div>
-                    <div class="profile-member-since">
-                        <i class="fa-regular fa-calendar" aria-hidden="true"></i>
-                        <span id="headerMemberSince"></span>
+                <div class="auth-status-box" id="authStatusBox" role="alert"></div>
+
+                <!-- LOGIN FORM -->
+                <form id="loginAuthForm" class="auth-form-stack" novalidate>
+                    <div class="input-group">
+                        <label for="loginEmailInput">Email Address *</label>
+                        <input type="email" id="loginEmailInput" autocomplete="email" placeholder="আপনার ইমেইল লিখুন" required>
                     </div>
-                </div>
-            </div>
-
-            <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" hidden>
-
-            <div class="header-cta-row">
-                <button type="button" class="btn-sell-primary" id="headerSellBookBtn">
-                    <i class="fa-solid fa-plus" aria-hidden="true"></i>
-                    <span>+ Sell a Book</span>
-                </button>
-                <button type="button" class="btn-edit-outline" id="headerEditProfileBtn">
-                    <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
-                    <span>Edit Profile</span>
-                </button>
-            </div>
-
-            <div class="photo-controls-strip" id="photoControlsStrip">
-                <span id="photoStatusCaption">Local Preview (সর্বোচ্চ 2MB • JPG, PNG, WebP)</span>
-                <div class="photo-mini-actions">
-                    <button type="button" class="photo-mini-btn" id="changePhotoBtn">Change</button>
-                    <button type="button" class="photo-mini-btn danger" id="removePhotoBtn">Remove</button>
-                </div>
-            </div>
-        </section>
-
-        <!-- 2. PERSONAL INFORMATION (ONLY NON-EMPTY ROWS SHOWN; NO ROW-LEVEL EDIT BUTTONS) -->
-        <section class="surface-card" id="personalInfoSection" aria-labelledby="personalInfoTitle">
-            <div class="card-pad">
-                <div class="section-top">
-                    <h2 class="section-heading" id="personalInfoTitle">
-                        <i class="fa-solid fa-id-card" aria-hidden="true"></i>
-                        <span>Personal Information</span>
-                    </h2>
-                    <span class="mode-tag">Local Preview</span>
-                </div>
-
-                <div class="info-rows" id="personalInfoList"></div>
-
-                <div class="sub-panel" id="contactPrivacyPanel">
-                    <div class="sub-panel-title">
-                        <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
-                        <span>Listing যোগাযোগ তথ্য প্রকাশ নিয়ন্ত্রণ</span>
+                    <div class="input-group">
+                        <label for="loginPasswordInput">Password *</label>
+                        <input type="password" id="loginPasswordInput" autocomplete="current-password" placeholder="আপনার পাসওয়ার্ড লিখুন" required>
                     </div>
-                    <p class="sub-panel-note">
-                        ব্যক্তিগত Email ও Exact Home Address কখনো Public Profile বা Listing-এ প্রকাশ করা হয় না। Public-এ সেলার অনুমোদিত Business Location (দোকান/হস্তান্তরস্থল ও জেলা/উপজেলা) দেখানো হয়। নিচে ডিফল্টভাবে কোন যোগাযোগ মাধ্যম প্রকাশ করতে চান তা নির্ধারণ করুন:
+                    <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+                        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+                        <span>Login করুন</span>
+                    </button>
+                    <div class="auth-inline-actions">
+                        <button type="button" class="text-link-btn" id="openResetModeBtn">পাসওয়ার্ড ভুলে গেছেন? Reset করুন</button>
+                    </div>
+                </form>
+
+                <!-- REGISTRATION FORM -->
+                <form id="registerAuthForm" class="auth-form-stack" style="display: none;" novalidate>
+                    <div class="input-group">
+                        <label for="registerNameInput">Full Name *</label>
+                        <input type="text" id="registerNameInput" maxlength="80" autocomplete="name" placeholder="আপনার পূর্ণ নাম লিখুন" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerEmailInput">Email Address *</label>
+                        <input type="email" id="registerEmailInput" maxlength="120" autocomplete="email" placeholder="example@email.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerPasswordInput">Password (কমপক্ষে ৬ অক্ষর) *</label>
+                        <input type="password" id="registerPasswordInput" autocomplete="new-password" placeholder="কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="registerConfirmPasswordInput">Confirm Password *</label>
+                        <input type="password" id="registerConfirmPasswordInput" autocomplete="new-password" placeholder="পাসওয়ার্ডটি আবার লিখুন" required>
+                    </div>
+                    <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
+                        <i class="fa-solid fa-user-plus" aria-hidden="true"></i>
+                        <span>নতুন Account তৈরি করুন</span>
+                    </button>
+                </form>
+
+                <!-- PASSWORD RESET FORM -->
+                <form id="resetPasswordForm" class="auth-form-stack" style="display: none;" novalidate>
+                    <p class="sub-panel-note" style="margin-bottom: 2px;">
+                        আপনার নিবন্ধিত Email Address দিন। আমরা পাসওয়ার্ড রিসেট করার লিংক পাঠাব।
                     </p>
-                    <div class="perm-list">
-                        <label class="perm-check" for="prefShowPhone">
-                            <span>Phone Number প্রকাশের অনুমতি</span>
-                            <input type="checkbox" id="prefShowPhone">
-                        </label>
-                        <label class="perm-check" for="prefShowWhatsapp">
-                            <span>WhatsApp Number প্রকাশের অনুমতি</span>
-                            <input type="checkbox" id="prefShowWhatsapp">
-                        </label>
-                        <label class="perm-check" for="prefShowFacebook">
-                            <span>Facebook Profile URL প্রকাশের অনুমতি</span>
-                            <input type="checkbox" id="prefShowFacebook">
-                        </label>
+                    <div class="input-group">
+                        <label for="resetEmailInput">Registered Email Address *</label>
+                        <input type="email" id="resetEmailInput" maxlength="120" autocomplete="email" placeholder="আপনার নিবন্ধিত ইমেইল লিখুন" required>
                     </div>
+                    <button type="submit" class="auth-submit-btn" id="resetSubmitBtn">
+                        <i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i>
+                        <span>Password Reset Link পাঠান</span>
+                    </button>
+                    <div class="auth-inline-actions">
+                        <button type="button" class="text-link-btn" id="backToLoginFromResetBtn">← Login ফর্মে ফিরে যান</button>
+                    </div>
+                </form>
+
+                <!-- DEMO PREVIEW ACCESS (CLEARLY SEPARATED FROM REAL FIREBASE AUTH) -->
+                <div class="demo-preview-box">
+                    <div class="demo-preview-note">
+                        <strong>Demo Preview Mode:</strong> বাস্তব Firebase Account ছাড়াই ডেমো ডেটা ও UI প্রিভিউ দেখতে চাইলে নিচের বাটনে চাপুন। এটি বাস্তব Firebase Auth অ্যাকাউন্ট নয় এবং Real User ডেটার সাথে মেশানো হয় না।
+                    </div>
+                    <button type="button" class="btn-sec" id="enterDemoPreviewBtn">
+                        <i class="fa-solid fa-flask" aria-hidden="true"></i>
+                        <span>Demo Preview দেখুন</span>
+                    </button>
                 </div>
             </div>
         </section>
 
-        <!-- 3. SELLER CORNER & STATS -->
-        <section class="surface-card" id="sellerCornerSection" aria-labelledby="sellerCornerTitle">
-            <div class="card-pad">
-                <div class="section-top">
-                    <h2 class="section-heading" id="sellerCornerTitle">
-                        <i class="fa-solid fa-store" aria-hidden="true"></i>
-                        <span>Seller Corner</span>
-                    </h2>
-                    <span class="mode-tag">Firebase Integration Pending</span>
-                </div>
-
-                <div class="summary-tabs" role="group" aria-label="Seller Listings Filter">
-                    <button type="button" class="summary-tab-btn active" data-tab="all">
-                        <span class="summary-tab-num" id="countAllListings">0</span>
-                        <span class="summary-tab-lbl">মোট বইয়ের Listing</span>
-                    </button>
-                    <button type="button" class="summary-tab-btn" data-tab="active">
-                        <span class="summary-tab-num" id="countActiveListings">0</span>
-                        <span class="summary-tab-lbl">Active Listings</span>
-                    </button>
-                    <button type="button" class="summary-tab-btn" data-tab="sold">
-                        <span class="summary-tab-num" id="countSoldListings">0</span>
-                        <span class="summary-tab-lbl">Sold Books</span>
-                    </button>
-                </div>
-
-                <div class="analytics-grid" aria-label="Listing Engagement Statistics">
-                    <div class="analytics-box">
-                        <span class="analytics-label">মোট Views</span>
-                        <span class="analytics-pending">Firebase Integration Pending</span>
-                    </div>
-                    <div class="analytics-box">
-                        <span class="analytics-label">কতজন বইটি দেখেছে</span>
-                        <span class="analytics-pending">Firebase Integration Pending</span>
-                    </div>
-                    <div class="analytics-box">
-                        <span class="analytics-label">কতজন কেনার আগ্রহ প্রকাশ করেছে</span>
-                        <span class="analytics-pending">Firebase Integration Pending</span>
-                    </div>
-                    <div class="analytics-box">
-                        <span class="analytics-label">কতজন যোগাযোগ করেছে</span>
-                        <span class="analytics-pending">Firebase Integration Pending</span>
-                    </div>
-                </div>
-
-                <div class="listings-stack" id="sellerListingsList"></div>
+        <!-- DEMO MODE BANNER (SHOWN ONLY WHEN VIEWING LOCAL DEMO PREVIEW AS GUEST) -->
+        <div class="demo-banner-bar" id="demoPreviewBanner" role="status">
+            <div class="demo-banner-text">
+                <strong>Demo Preview Mode সক্রিয়:</strong> এটি একটি অ-Firebase ডেমো প্রিভিউ। Real Account-এর তথ্য সংরক্ষণ বা সিঙ্ক করতে উপরে Login বা Registration করুন।
             </div>
-        </section>
+            <button type="button" class="btn-pri" id="exitDemoToAuthBtn">Login / Register</button>
+        </div>
 
-        <!-- 4. ACCOUNT & SETTINGS -->
-        <section class="surface-card" id="accountSettingsSection" aria-labelledby="accountSettingsTitle">
-            <div class="card-pad">
-                <div class="section-top">
-                    <h2 class="section-heading" id="accountSettingsTitle">
-                        <i class="fa-solid fa-gear" aria-hidden="true"></i>
-                        <span>Account &amp; Settings</span>
-                    </h2>
+        <!-- ================= AUTHENTICATED / DEMO PROFILE VIEW ================= -->
+        <div id="profileWorkspace" style="display: none; flex-direction: column; gap: 14px;">
+
+            <!-- 1. PROFILE HEADER -->
+            <section class="surface-card profile-banner" aria-label="Profile Header">
+                <div class="profile-main-row">
+                    <div class="avatar-wrapper">
+                        <div class="avatar-circle" id="avatarCircle">
+                            <img id="avatarPreviewImg" alt="Profile Picture">
+                            <span class="avatar-text" id="avatarInitials">KK</span>
+                        </div>
+                        <button type="button" class="camera-corner-btn" id="cameraTriggerBtn" aria-label="প্রোফাইল ছবি নির্বাচন করুন" title="ছবি পরিবর্তন করুন">
+                            <i class="fa-solid fa-camera" aria-hidden="true"></i>
+                        </button>
+                    </div>
+
+                    <div class="profile-identity">
+                        <h1 class="profile-user-name" id="headerUserName"></h1>
+                        <div class="profile-user-email" id="headerUserEmail"></div>
+                        <div class="profile-member-since">
+                            <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                            <span id="headerMemberSince"></span>
+                        </div>
+                        <div>
+                            <span class="account-role-pill" id="headerAccountBadge">
+                                <i class="fa-solid fa-user-check" aria-hidden="true"></i>
+                                <span>Buyer &amp; Seller Account</span>
+                            </span>
+                        </div>
+                    </div>
                 </div>
 
-                <div class="sub-panel" id="notificationPrefPanel" style="margin-top: 0; margin-bottom: 10px;">
-                    <div class="sub-panel-title">
-                        <i class="fa-regular fa-bell" aria-hidden="true"></i>
-                        <span>Notification Settings</span>
-                    </div>
-                    <div class="perm-list">
-                        <label class="perm-check" for="prefOfficialNotif">
-                            <span>KroyKori নোটিফিকেশন সতর্কতা চালু রাখুন</span>
-                            <input type="checkbox" id="prefOfficialNotif">
-                        </label>
-                    </div>
+                <input type="file" id="avatarFileInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+                <div class="header-cta-row">
+                    <button type="button" class="btn-sell-primary" id="headerSellBookBtn">
+                        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+                        <span>+ Sell a Book</span>
+                    </button>
+                    <button type="button" class="btn-edit-outline" id="headerEditProfileBtn">
+                        <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                        <span>Edit Profile</span>
+                    </button>
                 </div>
 
-                <div class="settings-stack">
-                    <button type="button" class="settings-link-row" id="menuEditProfileBtn">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span>
-                            <span>Edit Profile</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
-                    </button>
+                <div class="photo-controls-strip" id="photoControlsStrip">
+                    <span id="photoStatusCaption">Local Preview (সর্বোচ্চ 2MB • JPG, PNG, WebP)</span>
+                    <div class="photo-mini-actions">
+                        <button type="button" class="photo-mini-btn" id="changePhotoBtn">Change</button>
+                        <button type="button" class="photo-mini-btn danger" id="removePhotoBtn">Remove</button>
+                    </div>
+                </div>
+            </section>
 
-                    <button type="button" class="settings-link-row" id="menuPrivacyBtn">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
-                            <span>Privacy Settings</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
-                    </button>
+            <!-- 2. PERSONAL INFORMATION (ONLY NON-EMPTY ROWS SHOWN; NO ROW-LEVEL EDIT BUTTONS) -->
+            <section class="surface-card" id="personalInfoSection" aria-labelledby="personalInfoTitle">
+                <div class="card-pad">
+                    <div class="section-top">
+                        <h2 class="section-heading" id="personalInfoTitle">
+                            <i class="fa-solid fa-id-card" aria-hidden="true"></i>
+                            <span>Personal Information</span>
+                        </h2>
+                        <span class="mode-tag" id="personalInfoModeTag">Local Preview</span>
+                    </div>
 
-                    <button type="button" class="settings-link-row" id="menuNotificationBtn">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+                    <div class="info-rows" id="personalInfoList"></div>
+
+                    <div class="sub-panel" id="contactPrivacyPanel">
+                        <div class="sub-panel-title">
+                            <i class="fa-solid fa-eye-slash" aria-hidden="true"></i>
+                            <span>Listing যোগাযোগ তথ্য প্রকাশ নিয়ন্ত্রণ</span>
+                        </div>
+                        <p class="sub-panel-note">
+                            ব্যক্তিগত Email ও Exact Home Address কখনো Public Profile বা Listing-এ প্রকাশ করা হয় না। Public-এ সেলার অনুমোদিত Business Location (দোকান/হস্তান্তরস্থল ও জেলা/উপজেলা) দেখানো হয়। নিচে ডিফল্টভাবে কোন যোগাযোগ মাধ্যম প্রকাশ করতে চান তা নির্ধারণ করুন:
+                        </p>
+                        <div class="perm-list">
+                            <label class="perm-check" for="prefShowPhone">
+                                <span>Phone Number প্রকাশের অনুমতি</span>
+                                <input type="checkbox" id="prefShowPhone">
+                            </label>
+                            <label class="perm-check" for="prefShowWhatsapp">
+                                <span>WhatsApp Number প্রকাশের অনুমতি</span>
+                                <input type="checkbox" id="prefShowWhatsapp">
+                            </label>
+                            <label class="perm-check" for="prefShowFacebook">
+                                <span>Facebook Profile URL প্রকাশের অনুমতি</span>
+                                <input type="checkbox" id="prefShowFacebook">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. SELLER CORNER & STATS -->
+            <section class="surface-card" id="sellerCornerSection" aria-labelledby="sellerCornerTitle">
+                <div class="card-pad">
+                    <div class="section-top">
+                        <h2 class="section-heading" id="sellerCornerTitle">
+                            <i class="fa-solid fa-store" aria-hidden="true"></i>
+                            <span>Seller Corner</span>
+                        </h2>
+                        <span class="mode-tag" id="sellerCornerModeTag">Firebase Sync Ready</span>
+                    </div>
+
+                    <div class="summary-tabs" role="group" aria-label="Seller Listings Filter">
+                        <button type="button" class="summary-tab-btn active" data-tab="all">
+                            <span class="summary-tab-num" id="countAllListings">0</span>
+                            <span class="summary-tab-lbl">মোট বইয়ের Listing</span>
+                        </button>
+                        <button type="button" class="summary-tab-btn" data-tab="active">
+                            <span class="summary-tab-num" id="countActiveListings">0</span>
+                            <span class="summary-tab-lbl">Active Listings</span>
+                        </button>
+                        <button type="button" class="summary-tab-btn" data-tab="sold">
+                            <span class="summary-tab-num" id="countSoldListings">0</span>
+                            <span class="summary-tab-lbl">Sold Books</span>
+                        </button>
+                    </div>
+
+                    <div class="analytics-grid" aria-label="Listing Engagement Statistics">
+                        <div class="analytics-box">
+                            <span class="analytics-label">মোট Views</span>
+                            <span class="analytics-pending">Firebase Integration Pending</span>
+                        </div>
+                        <div class="analytics-box">
+                            <span class="analytics-label">কতজন বইটি দেখেছে</span>
+                            <span class="analytics-pending">Firebase Integration Pending</span>
+                        </div>
+                        <div class="analytics-box">
+                            <span class="analytics-label">কতজন কেনার আগ্রহ প্রকাশ করেছে</span>
+                            <span class="analytics-pending">Firebase Integration Pending</span>
+                        </div>
+                        <div class="analytics-box">
+                            <span class="analytics-label">কতজন যোগাযোগ করেছে</span>
+                            <span class="analytics-pending">Firebase Integration Pending</span>
+                        </div>
+                    </div>
+
+                    <div class="listings-stack" id="sellerListingsList"></div>
+                </div>
+            </section>
+
+            <!-- 4. ACCOUNT & SETTINGS -->
+            <section class="surface-card" id="accountSettingsSection" aria-labelledby="accountSettingsTitle">
+                <div class="card-pad">
+                    <div class="section-top">
+                        <h2 class="section-heading" id="accountSettingsTitle">
+                            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+                            <span>Account &amp; Settings</span>
+                        </h2>
+                    </div>
+
+                    <div class="sub-panel" id="notificationPrefPanel" style="margin-top: 0; margin-bottom: 10px;">
+                        <div class="sub-panel-title">
+                            <i class="fa-regular fa-bell" aria-hidden="true"></i>
                             <span>Notification Settings</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
-                    </button>
+                        </div>
+                        <div class="perm-list">
+                            <label class="perm-check" for="prefOfficialNotif">
+                                <span>KroyKori নোটিফিকেশন সতর্কতা চালু রাখুন</span>
+                                <input type="checkbox" id="prefOfficialNotif">
+                            </label>
+                        </div>
+                    </div>
 
-                    <a href="support.html" class="settings-link-row">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
-                            <span>Help &amp; Support</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
-                    </a>
+                    <div class="settings-stack">
+                        <button type="button" class="settings-link-row" id="menuEditProfileBtn">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-user-pen" aria-hidden="true"></i></span>
+                                <span>Edit Profile</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                        </button>
 
-                    <a href="terms.html" class="settings-link-row">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-file-contract" aria-hidden="true"></i></span>
-                            <span>Terms &amp; Conditions</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
-                    </a>
+                        <button type="button" class="settings-link-row" id="menuPrivacyBtn">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i></span>
+                                <span>Privacy Settings</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                        </button>
 
-                    <button type="button" class="settings-link-row logout-item" id="menuLogoutBtn">
-                        <span class="settings-left">
-                            <span class="settings-ic"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
-                            <span>Log Out</span>
-                        </span>
-                        <i class="fa-solid fa-chevron-right" style="color: #b91c1c;" aria-hidden="true"></i>
-                    </button>
+                        <button type="button" class="settings-link-row" id="menuNotificationBtn">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-bell" aria-hidden="true"></i></span>
+                                <span>Notification Settings</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                        </button>
+
+                        <a href="support.html" class="settings-link-row">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-headset" aria-hidden="true"></i></span>
+                                <span>Help &amp; Support</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                        </a>
+
+                        <a href="terms.html" class="settings-link-row">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-file-contract" aria-hidden="true"></i></span>
+                                <span>Terms &amp; Conditions</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: var(--text-muted);" aria-hidden="true"></i>
+                        </a>
+
+                        <button type="button" class="settings-link-row logout-item" id="menuLogoutBtn">
+                            <span class="settings-left">
+                                <span class="settings-ic"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i></span>
+                                <span id="menuLogoutText">Log Out</span>
+                            </span>
+                            <i class="fa-solid fa-chevron-right" style="color: #b91c1c;" aria-hidden="true"></i>
+                        </button>
+                    </div>
                 </div>
-            </div>
-        </section>
+            </section>
+
+        </div>
 
     </main>
 
@@ -1620,8 +1959,8 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="editEmailInput">Email Address (ভবিষ্যতে Firebase Auth-এর মাধ্যমে ইমেইল পরিবর্তন/ভেরিফিকেশন নিয়ন্ত্রিত হবে)</label>
-                    <input type="email" id="editEmailInput" maxlength="120">
+                    <label for="editEmailInput">Email Address (Firebase Auth ইমেইল অনুযায়ী নির্ধারিত)</label>
+                    <input type="email" id="editEmailInput" maxlength="120" readonly>
                 </div>
 
                 <div class="two-col-inputs">
@@ -1757,7 +2096,7 @@
             </form>
             <div class="modal-foot">
                 <button type="button" class="btn-sec" id="cancelEditProfileBtn">Cancel</button>
-                <button type="submit" form="editProfileForm" class="btn-pri">Save</button>
+                <button type="submit" form="editProfileForm" class="btn-pri" id="saveEditProfileSubmitBtn">Save</button>
             </div>
         </div>
     </div>
@@ -1766,7 +2105,7 @@
     <div class="modal-backdrop" id="sellBookFormModal" role="dialog" aria-modal="true" aria-labelledby="sellBookFormHeading">
         <div class="modal-box">
             <div class="modal-head">
-                <h2 id="sellBookFormHeading">Sell a Book — Listing Form (Local Preview)</h2>
+                <h2 id="sellBookFormHeading">Sell a Book — Listing Form</h2>
                 <button type="button" class="modal-x-btn" id="closeSellBookFormBtn" aria-label="বন্ধ করুন">&times;</button>
             </div>
             <form id="sellBookForm" class="modal-scroll-body" novalidate>
@@ -1933,7 +2272,7 @@
             </form>
             <div class="modal-foot">
                 <button type="button" class="btn-sec" id="cancelSellBookFormBtn">Cancel</button>
-                <button type="submit" form="sellBookForm" class="btn-pri">Save Local Preview</button>
+                <button type="submit" form="sellBookForm" class="btn-pri" id="sellBookSubmitBtn">Save Listing</button>
             </div>
         </div>
     </div>
@@ -1970,8 +2309,28 @@
             <span>Profile</span>
         </a>
     </nav>
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import {
+            createUserWithEmailAndPassword,
+            signInWithEmailAndPassword,
+            signOut,
+            onAuthStateChanged,
+            sendPasswordResetEmail,
+            updateProfile
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import {
+            doc,
+            getDoc,
+            setDoc,
+            collection,
+            query,
+            where,
+            getDocs,
+            deleteDoc,
+            serverTimestamp
+        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
-    <script>
         // ================= BANGLADESH DIVISIONS, DISTRICTS & UPAZILAS =================
         const BD_GEO_DATA = {
             'বরিশাল': {
@@ -2056,16 +2415,24 @@
             }
         };
 
-        // ================= LOCAL PREVIEW STATE (NO FIREBASE ACTIVE YET) =================
-        // Large Base64 images are NOT stored in localStorage.
-        // Future Firestore user doc: `users/{uid}` with `businessLocation` & `publicBusinessLocation`
-        // Future Storage avatar path: `users/{uid}/profile/avatar_{timestamp}.{ext}`
-        // Safe Avatar Replacement Rule: Upload new -> Update Firestore -> Only after both succeed, delete old Storage file.
+        // ================= STORAGE KEYS & DEMO/REAL SEPARATION =================
+        // Existing localStorage key is preserved intact; demo data is NEVER written into real users' Firestore docs.
         const PROFILE_STORAGE_KEY = 'kroykori_profile_phase1_v1';
+        const PENDING_ACTION_KEY = 'kroykori_pending_auth_action_v1';
+        const ALLOWED_REDIRECT_PAGES = [
+            'index.html',
+            'studentcorner.html',
+            'buyer-activity.html',
+            'seller-activity.html',
+            'saved.html',
+            'profile.html'
+        ];
 
-        const DEFAULT_PROFILE = {
-            uid: 'local_guest_user',
-            fullName: 'KroyKori Student Member',
+        const DEFAULT_DEMO_PROFILE = {
+            uid: 'demo_local_profile',
+            isDemo: true,
+            source: 'demo_local',
+            fullName: 'KroyKori Student Member (Demo)',
             email: 'student.member@example.com',
             phone: '+8801700000000',
             whatsapp: '+8801700000000',
@@ -2098,7 +2465,9 @@
             listings: [
                 {
                     id: 'demo-book-1',
-                    ownerUid: 'local_guest_user',
+                    ownerUid: 'demo_local_profile',
+                    isDemo: true,
+                    source: 'demo_local',
                     title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (গাইডসহ)',
                     author: 'ড. মো. আনোয়ার হোসেন',
                     publisher: 'লেকচার পাবলিকেশন্স',
@@ -2114,7 +2483,7 @@
                     location: 'ভোলা • বোরহানউদ্দিন',
                     status: 'active',
                     sellerContact: {
-                        sellerName: 'KroyKori Student Member',
+                        sellerName: 'KroyKori Student Member (Demo)',
                         phone: '+8801700000000',
                         whatsapp: '+8801700000000',
                         facebookUrl: 'https://www.facebook.com/',
@@ -2129,7 +2498,9 @@
                 },
                 {
                     id: 'demo-book-2',
-                    ownerUid: 'local_guest_user',
+                    ownerUid: 'demo_local_profile',
+                    isDemo: true,
+                    source: 'demo_local',
                     title: 'SSC গণিত পূর্ণাঙ্গ টেস্ট পেপার',
                     author: '',
                     publisher: 'পাঞ্জেরী পাবলিকেশন্স',
@@ -2145,7 +2516,7 @@
                     location: 'বরিশাল • বরিশাল সদর',
                     status: 'sold',
                     sellerContact: {
-                        sellerName: 'KroyKori Student Member',
+                        sellerName: 'KroyKori Student Member (Demo)',
                         phone: '+8801700000000',
                         whatsapp: '+8801700000000',
                         facebookUrl: 'https://www.facebook.com/',
@@ -2161,19 +2532,60 @@
             ]
         };
 
-        function cloneDefaultProfile() {
-            return JSON.parse(JSON.stringify(DEFAULT_PROFILE));
+        function cloneDefaultDemoProfile() {
+            return JSON.parse(JSON.stringify(DEFAULT_DEMO_PROFILE));
         }
 
-        function loadProfileData() {
-            try {
-                if (typeof window === 'undefined' || !window.localStorage) return cloneDefaultProfile();
-                const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
-                if (!raw) return cloneDefaultProfile();
-                const parsed = JSON.parse(raw);
-                if (!parsed || typeof parsed !== 'object') return cloneDefaultProfile();
+        function createEmptyRealProfile(user, fallbackName = '') {
+            const nowDate = new Date();
+            const memberMonth = nowDate.toLocaleDateString('bn-BD', { month: 'long', year: 'numeric' });
+            return {
+                uid: user.uid,
+                isDemo: false,
+                source: 'firebase',
+                fullName: String(user.displayName || fallbackName || 'KroyKori Member').trim().slice(0, 80),
+                email: String(user.email || '').trim().slice(0, 120),
+                phone: '',
+                whatsapp: '',
+                facebookUrl: '',
+                division: '',
+                district: '',
+                upazila: '',
+                address: '',
+                publicBusinessLocation: false,
+                businessLocation: {
+                    locationName: '',
+                    division: '',
+                    district: '',
+                    upazila: '',
+                    mapsUrl: '',
+                    latitude: '',
+                    longitude: '',
+                    isPublic: false
+                },
+                memberSince: memberMonth,
+                photoStoragePath: '',
+                privacy: {
+                    showPhone: false,
+                    showWhatsapp: true,
+                    showFacebook: false
+                },
+                notifications: {
+                    officialUpdates: true
+                },
+                listings: []
+            };
+        }
 
-                const base = cloneDefaultProfile();
+        function loadDemoProfileData() {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return cloneDefaultDemoProfile();
+                const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) return cloneDefaultDemoProfile();
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') return cloneDefaultDemoProfile();
+
+                const base = cloneDefaultDemoProfile();
                 if (typeof parsed.fullName === 'string') base.fullName = parsed.fullName.trim().slice(0, 80);
                 if (typeof parsed.email === 'string') base.email = parsed.email.trim().slice(0, 120);
                 if (typeof parsed.phone === 'string') base.phone = parsed.phone.trim().slice(0, 20);
@@ -2212,7 +2624,9 @@
                 if (Array.isArray(parsed.listings)) {
                     base.listings = parsed.listings.map((item, i) => ({
                         id: String((item && item.id) || `demo-book-${i + 1}`),
-                        ownerUid: base.uid,
+                        ownerUid: 'demo_local_profile',
+                        isDemo: true,
+                        source: 'demo_local',
                         title: String((item && item.title) || '').slice(0, 160),
                         author: String((item && item.author) || '').slice(0, 120),
                         publisher: String((item && item.publisher) || '').slice(0, 120),
@@ -2242,34 +2656,486 @@
                         }
                     }));
                 }
+                base.isDemo = true;
+                base.source = 'demo_local';
+                base.uid = 'demo_local_profile';
                 return base;
             } catch (err) {
-                return cloneDefaultProfile();
+                return cloneDefaultDemoProfile();
             }
         }
 
-        function saveProfileData() {
+        function saveDemoProfileData(demoData) {
             try {
                 if (typeof window === 'undefined' || !window.localStorage) return false;
-                window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(profileState));
+                window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(demoData));
                 return true;
             } catch (err) {
                 return false;
             }
         }
 
-        let profileState = loadProfileData();
+        // ================= APP RUNTIME STATE =================
+        let currentAuthUser = null;
+        let isDemoPreviewMode = false;
+        let profileState = loadDemoProfileData();
         let sessionAvatarUrl = '';
         let sessionCoverThumbs = {};
         let activeListingTab = 'all';
         let editingListingId = null;
         let draftBookImages = []; // Max 4: { id, objectUrl, name }
 
-        function canModifyItem(ownerUid) {
-            return Boolean(profileState && profileState.uid && ownerUid === profileState.uid);
+        function isRealAuthenticated() {
+            return Boolean(currentAuthUser && currentAuthUser.uid && !isDemoPreviewMode);
         }
 
-        // Public profile builder: never exposes email or private home address; only shows business location when permitted
+        function canModifyItem(ownerUid) {
+            if (isRealAuthenticated()) {
+                return Boolean(ownerUid && ownerUid === currentAuthUser.uid);
+            }
+            return false; // Guest / Demo preview cannot modify real or protected listings
+        }
+
+        // ================= SAFE REDIRECT & PENDING ACTION HELPERS =================
+        function getSafeRedirectUrl(rawTarget) {
+            if (!rawTarget || typeof rawTarget !== 'string') return '';
+            const trimmed = rawTarget.trim();
+            if (!trimmed || trimmed.startsWith('http://') || trimmed.startsWith('https://') || trimmed.startsWith('//') || trimmed.includes(':')) {
+                return '';
+            }
+            const cleanBase = trimmed.split('?')[0].split('#')[0].replace(/^\.?\//, '');
+            if (!ALLOWED_REDIRECT_PAGES.includes(cleanBase)) {
+                return '';
+            }
+            return trimmed.replace(/^\.\//, '');
+        }
+
+        function readPendingAuthContext() {
+            const params = new URLSearchParams(window.location.search);
+            const paramRedirect = getSafeRedirectUrl(params.get('redirect') || '');
+            const paramAction = (params.get('action') || '').trim().slice(0, 60);
+            const paramBookId = (params.get('bookId') || '').trim().slice(0, 80);
+
+            if (paramRedirect) {
+                try {
+                    sessionStorage.setItem(PENDING_ACTION_KEY, JSON.stringify({
+                        redirect: paramRedirect,
+                        action: paramAction,
+                        bookId: paramBookId,
+                        savedAt: Date.now()
+                    }));
+                } catch (err) {
+                    // Ignore sessionStorage errors
+                }
+            }
+
+            try {
+                const stored = sessionStorage.getItem(PENDING_ACTION_KEY);
+                if (!stored) return null;
+                const parsed = JSON.parse(stored);
+                if (!parsed || typeof parsed !== 'object') return null;
+                const safeUrl = getSafeRedirectUrl(parsed.redirect || '');
+                if (!safeUrl) return null;
+                return {
+                    redirect: safeUrl,
+                    action: String(parsed.action || ''),
+                    bookId: String(parsed.bookId || '')
+                };
+            } catch (err) {
+                return null;
+            }
+        }
+
+        function consumePendingRedirectIfAny() {
+            const pending = readPendingAuthContext();
+            if (!pending || !pending.redirect || pending.redirect.startsWith('profile.html')) return false;
+            try {
+                sessionStorage.removeItem(PENDING_ACTION_KEY);
+            } catch (err) {
+                // Ignore
+            }
+            const targetUrl = new URL(pending.redirect, window.location.href);
+            if (pending.action) targetUrl.searchParams.set('resumeAction', pending.action);
+            if (pending.bookId) targetUrl.searchParams.set('bookId', pending.bookId);
+            window.location.href = targetUrl.pathname + targetUrl.search + targetUrl.hash;
+            return true;
+        }
+
+        // ================= FIREBASE ERROR MESSAGES (BANGLA) =================
+        function getBanglaAuthError(err) {
+            const code = (err && err.code) ? String(err.code) : '';
+            if (code === 'auth/invalid-email') return 'সঠিক Email Address লিখুন।';
+            if (code === 'auth/email-already-in-use') return 'এই ইমেইল দিয়ে আগেই একটি অ্যাকাউন্ট তৈরি করা হয়েছে। অনুগ্রহ করে Login করুন।';
+            if (code === 'auth/weak-password') return 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।';
+            if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+                return 'ইমেইল অথবা পাসওয়ার্ড সঠিক নয়। অনুগ্রহ করে আবার চেষ্টা করুন।';
+            }
+            if (code === 'auth/too-many-requests') return 'অনেকবার চেষ্টা করা হয়েছে। কিছুক্ষণ পর আবার চেষ্টা করুন।';
+            if (code === 'auth/network-request-failed') return 'ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+            return 'অপারেশনটি সম্পন্ন করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+        }
+
+        // ================= FIRESTORE SYNC FUNCTIONS (REAL USERS ONLY) =================
+        async function loadRealUserFromFirestore(user) {
+            const userRef = doc(db, 'users', user.uid);
+            const fallback = createEmptyRealProfile(user);
+
+            try {
+                const snap = await getDoc(userRef);
+                if (snap.exists()) {
+                    const data = snap.data() || {};
+                    fallback.fullName = typeof data.fullName === 'string' && data.fullName.trim() ? data.fullName.trim().slice(0, 80) : fallback.fullName;
+                    fallback.email = String(user.email || data.email || '').trim().slice(0, 120);
+                    fallback.phone = typeof data.phone === 'string' ? data.phone.trim().slice(0, 20) : '';
+                    fallback.whatsapp = typeof data.whatsapp === 'string' ? data.whatsapp.trim().slice(0, 20) : '';
+                    fallback.facebookUrl = typeof data.facebookUrl === 'string' ? data.facebookUrl.trim().slice(0, 220) : '';
+                    fallback.division = typeof data.division === 'string' ? data.division.trim() : '';
+                    fallback.district = typeof data.district === 'string' ? data.district.trim() : '';
+                    fallback.upazila = typeof data.upazila === 'string' ? data.upazila.trim() : '';
+                    fallback.address = typeof data.address === 'string' ? data.address.trim().slice(0, 180) : '';
+                    fallback.memberSince = typeof data.memberSince === 'string' && data.memberSince.trim() ? data.memberSince.trim() : fallback.memberSince;
+                    fallback.photoStoragePath = typeof data.photoStoragePath === 'string' ? data.photoStoragePath : '';
+
+                    if (data.businessLocation && typeof data.businessLocation === 'object') {
+                        fallback.businessLocation = {
+                            locationName: typeof data.businessLocation.locationName === 'string' ? data.businessLocation.locationName.trim().slice(0, 120) : '',
+                            division: typeof data.businessLocation.division === 'string' ? data.businessLocation.division.trim() : '',
+                            district: typeof data.businessLocation.district === 'string' ? data.businessLocation.district.trim() : '',
+                            upazila: typeof data.businessLocation.upazila === 'string' ? data.businessLocation.upazila.trim() : '',
+                            mapsUrl: typeof data.businessLocation.mapsUrl === 'string' ? data.businessLocation.mapsUrl.trim().slice(0, 300) : '',
+                            latitude: typeof data.businessLocation.latitude === 'string' ? data.businessLocation.latitude.trim().slice(0, 25) : '',
+                            longitude: typeof data.businessLocation.longitude === 'string' ? data.businessLocation.longitude.trim().slice(0, 25) : '',
+                            isPublic: Boolean(data.businessLocation.isPublic)
+                        };
+                    }
+                    fallback.publicBusinessLocation = Boolean(fallback.businessLocation && fallback.businessLocation.isPublic);
+
+                    if (data.privacy && typeof data.privacy === 'object') {
+                        fallback.privacy = {
+                            showPhone: Boolean(data.privacy.showPhone),
+                            showWhatsapp: Boolean(data.privacy.showWhatsapp),
+                            showFacebook: Boolean(data.privacy.showFacebook)
+                        };
+                    }
+                    if (data.notifications && typeof data.notifications === 'object') {
+                        fallback.notifications = {
+                            officialUpdates: Boolean(data.notifications.officialUpdates)
+                        };
+                    }
+                } else {
+                    await saveRealProfileToFirestore(fallback, true);
+                }
+            } catch (err) {
+                showToast('Firestore থেকে প্রোফাইল লোড করতে সমস্যা হয়েছে');
+            }
+
+            // Load ONLY this user's own listings from Firestore (`books` collection where ownerUid == user.uid)
+            try {
+                const booksQuery = query(collection(db, 'books'), where('ownerUid', '==', user.uid));
+                const querySnap = await getDocs(booksQuery);
+                const userListings = [];
+                querySnap.forEach((docSnap) => {
+                    const item = docSnap.data() || {};
+                    if (item.isDemo === true) return; // Never mix demo items into real user's personal listings
+                    userListings.push({
+                        id: docSnap.id,
+                        ownerUid: user.uid,
+                        isDemo: false,
+                        source: 'firebase',
+                        title: String(item.title || '').slice(0, 160),
+                        author: String(item.author || '').slice(0, 120),
+                        publisher: String(item.publisher || '').slice(0, 120),
+                        edition: String(item.edition || '').slice(0, 60),
+                        isbn: String(item.isbn || '').slice(0, 40),
+                        category: String(item.category || 'Others').slice(0, 40),
+                        subject: String(item.subject || '').slice(0, 100),
+                        classOrExam: String(item.classOrExam || '').slice(0, 100),
+                        academicYear: String(item.academicYear || 'প্রযোজ্য নয়').slice(0, 30),
+                        condition: String(item.condition || '').slice(0, 140),
+                        price: String(item.price || '').slice(0, 30),
+                        description: String(item.description || '').slice(0, 800),
+                        location: String(item.location || '').slice(0, 120),
+                        status: item.status === 'sold' ? 'sold' : 'active',
+                        sellerContact: item.sellerContact || {
+                            sellerName: fallback.fullName,
+                            phone: fallback.phone,
+                            whatsapp: fallback.whatsapp,
+                            facebookUrl: fallback.facebookUrl,
+                            district: fallback.district,
+                            upazila: fallback.upazila
+                        },
+                        contactPermissions: item.contactPermissions || {
+                            showPhone: Boolean(fallback.privacy.showPhone),
+                            showWhatsapp: Boolean(fallback.privacy.showWhatsapp),
+                            showFacebook: Boolean(fallback.privacy.showFacebook)
+                        }
+                    });
+                });
+                fallback.listings = userListings;
+            } catch (err) {
+                fallback.listings = [];
+            }
+
+            return fallback;
+        }
+
+        async function saveRealProfileToFirestore(stateObj, isNewAccount = false) {
+            if (!isRealAuthenticated() || !currentAuthUser) return false;
+            const userRef = doc(db, 'users', currentAuthUser.uid);
+            // Password is NEVER stored in Firestore; no adminRole is created from frontend
+            const payload = {
+                uid: currentAuthUser.uid,
+                isDemo: false,
+                source: 'firebase',
+                fullName: stateObj.fullName,
+                email: currentAuthUser.email || stateObj.email || '',
+                phone: stateObj.phone || '',
+                whatsapp: stateObj.whatsapp || '',
+                facebookUrl: stateObj.facebookUrl || '',
+                division: stateObj.division || '',
+                district: stateObj.district || '',
+                upazila: stateObj.upazila || '',
+                address: stateObj.address || '',
+                publicBusinessLocation: Boolean(stateObj.publicBusinessLocation),
+                businessLocation: stateObj.businessLocation || {},
+                memberSince: stateObj.memberSince || '',
+                photoStoragePath: stateObj.photoStoragePath || '',
+                privacy: stateObj.privacy || { showPhone: false, showWhatsapp: true, showFacebook: false },
+                notifications: stateObj.notifications || { officialUpdates: true },
+                updatedAt: serverTimestamp()
+            };
+            if (isNewAccount) {
+                payload.createdAt = serverTimestamp();
+            }
+            await setDoc(userRef, payload, { merge: true });
+            return true;
+        }
+
+        async function saveRealListingToFirestore(record, isNew = false) {
+            if (!isRealAuthenticated() || !currentAuthUser) return false;
+            if (record.ownerUid !== currentAuthUser.uid) return false;
+            const bookRef = doc(db, 'books', record.id);
+            const payload = {
+                ...record,
+                ownerUid: currentAuthUser.uid,
+                isDemo: false,
+                source: 'firebase',
+                updatedAt: serverTimestamp()
+            };
+            if (isNew) {
+                payload.createdAt = serverTimestamp();
+            }
+            await setDoc(bookRef, payload, { merge: true });
+            return true;
+        }
+
+        async function deleteRealListingFromFirestore(listingId, ownerUid) {
+            if (!isRealAuthenticated() || !currentAuthUser) return false;
+            if (ownerUid !== currentAuthUser.uid) return false;
+            await deleteDoc(doc(db, 'books', listingId));
+            return true;
+        }
+
+        // ================= AUTH GATE UI LOGIC =================
+        const authGateCard = document.getElementById('authGateCard');
+        const authRedirectBanner = document.getElementById('authRedirectBanner');
+        const demoPreviewBanner = document.getElementById('demoPreviewBanner');
+        const profileWorkspace = document.getElementById('profileWorkspace');
+        const authStatusBox = document.getElementById('authStatusBox');
+        const authTabLogin = document.getElementById('authTabLogin');
+        const authTabRegister = document.getElementById('authTabRegister');
+        const loginAuthForm = document.getElementById('loginAuthForm');
+        const registerAuthForm = document.getElementById('registerAuthForm');
+        const resetPasswordForm = document.getElementById('resetPasswordForm');
+
+        function setAuthStatus(message, type = '') {
+            authStatusBox.className = 'auth-status-box';
+            authStatusBox.textContent = message || '';
+            if (message && (type === 'err' || type === 'ok')) {
+                authStatusBox.classList.add(type);
+            }
+        }
+
+        function switchAuthMode(mode) {
+            setAuthStatus('');
+            const isLogin = mode === 'login';
+            const isRegister = mode === 'register';
+            const isReset = mode === 'reset';
+
+            authTabLogin.classList.toggle('active', isLogin);
+            authTabLogin.setAttribute('aria-selected', isLogin ? 'true' : 'false');
+            authTabRegister.classList.toggle('active', isRegister);
+            authTabRegister.setAttribute('aria-selected', isRegister ? 'true' : 'false');
+
+            loginAuthForm.style.display = isLogin ? 'flex' : 'none';
+            registerAuthForm.style.display = isRegister ? 'flex' : 'none';
+            resetPasswordForm.style.display = isReset ? 'flex' : 'none';
+        }
+
+        authTabLogin.addEventListener('click', () => switchAuthMode('login'));
+        authTabRegister.addEventListener('click', () => switchAuthMode('register'));
+        document.getElementById('openResetModeBtn').addEventListener('click', () => switchAuthMode('reset'));
+        document.getElementById('backToLoginFromResetBtn').addEventListener('click', () => switchAuthMode('login'));
+
+        function refreshWorkspaceVisibility() {
+            const pending = readPendingAuthContext();
+            if (pending && pending.redirect && !isRealAuthenticated()) {
+                authRedirectBanner.textContent = 'আপনার অনুরোধকৃত কাজটি সম্পন্ন করতে অনুগ্রহ করে Login বা Registration করুন। লগইন সফল হলে আপনাকে আগের পেজে ফিরিয়ে নেওয়া হবে।';
+                authRedirectBanner.classList.add('show');
+            } else {
+                authRedirectBanner.classList.remove('show');
+            }
+
+            if (isRealAuthenticated()) {
+                authGateCard.style.display = 'none';
+                demoPreviewBanner.classList.remove('show');
+                profileWorkspace.style.display = 'flex';
+                document.getElementById('headerAccountBadge').innerHTML = `<i class="fa-solid fa-user-check" aria-hidden="true"></i><span>Buyer &amp; Seller Account (Firebase)</span>`;
+                document.getElementById('personalInfoModeTag').textContent = 'Firebase Synced';
+                document.getElementById('personalInfoModeTag').className = 'mode-tag live';
+                document.getElementById('sellerCornerModeTag').textContent = 'Firestore Live';
+                document.getElementById('sellerCornerModeTag').className = 'mode-tag live';
+                document.getElementById('menuLogoutText').textContent = 'Log Out';
+            } else if (isDemoPreviewMode) {
+                authGateCard.style.display = 'none';
+                demoPreviewBanner.classList.add('show');
+                profileWorkspace.style.display = 'flex';
+                document.getElementById('headerAccountBadge').innerHTML = `<i class="fa-solid fa-flask" aria-hidden="true"></i><span>Demo Preview (Read-Only Guest)</span>`;
+                document.getElementById('personalInfoModeTag').textContent = 'Demo Data';
+                document.getElementById('personalInfoModeTag').className = 'mode-tag demo';
+                document.getElementById('sellerCornerModeTag').textContent = 'Demo Data';
+                document.getElementById('sellerCornerModeTag').className = 'mode-tag demo';
+                document.getElementById('menuLogoutText').textContent = 'Exit Demo Preview';
+            } else {
+                authGateCard.style.display = 'block';
+                demoPreviewBanner.classList.remove('show');
+                profileWorkspace.style.display = 'none';
+            }
+        }
+
+        document.getElementById('enterDemoPreviewBtn').addEventListener('click', () => {
+            if (currentAuthUser) return;
+            isDemoPreviewMode = true;
+            profileState = loadDemoProfileData();
+            refreshWorkspaceVisibility();
+            renderProfileHeader();
+            renderPersonalInfo();
+            renderSellerCorner();
+            showToast('Demo Preview Mode চালু হয়েছে (এটি বাস্তব Firebase Account নয়)');
+        });
+
+        document.getElementById('exitDemoToAuthBtn').addEventListener('click', () => {
+            isDemoPreviewMode = false;
+            refreshWorkspaceVisibility();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        loginAuthForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAuthStatus('');
+            const email = document.getElementById('loginEmailInput').value.trim();
+            const password = document.getElementById('loginPasswordInput').value;
+            const btn = document.getElementById('loginSubmitBtn');
+
+            if (!email || !password) {
+                setAuthStatus('অনুগ্রহ করে Email এবং Password উভয়ই লিখুন।', 'err');
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                loginAuthForm.reset();
+                showToast('সফলভাবে Login হয়েছে!');
+                consumePendingRedirectIfAny();
+            } catch (err) {
+                setAuthStatus(getBanglaAuthError(err), 'err');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        registerAuthForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAuthStatus('');
+            const fullName = document.getElementById('registerNameInput').value.trim();
+            const email = document.getElementById('registerEmailInput').value.trim();
+            const password = document.getElementById('registerPasswordInput').value;
+            const confirmPass = document.getElementById('registerConfirmPasswordInput').value;
+            const btn = document.getElementById('registerSubmitBtn');
+
+            if (fullName.length < 2) {
+                setAuthStatus('অনুগ্রহ করে কমপক্ষে ২ অক্ষরের পূর্ণ নাম লিখুন।', 'err');
+                return;
+            }
+            if (!email) {
+                setAuthStatus('অনুগ্রহ করে সঠিক Email Address লিখুন।', 'err');
+                return;
+            }
+            if (password.length < 6) {
+                setAuthStatus('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে।', 'err');
+                return;
+            }
+            if (password !== confirmPass) {
+                setAuthStatus('Password এবং Confirm Password মিলছে না।', 'err');
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                const cred = await createUserWithEmailAndPassword(auth, email, password);
+                await updateProfile(cred.user, { displayName: fullName });
+                currentAuthUser = cred.user;
+                isDemoPreviewMode = false;
+                const newProfile = createEmptyRealProfile(cred.user, fullName);
+                await saveRealProfileToFirestore(newProfile, true);
+                registerAuthForm.reset();
+                showToast('অ্যাকাউন্ট সফলভাবে তৈরি হয়েছে!');
+                consumePendingRedirectIfAny();
+            } catch (err) {
+                setAuthStatus(getBanglaAuthError(err), 'err');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        resetPasswordForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            setAuthStatus('');
+            const email = document.getElementById('resetEmailInput').value.trim();
+            const btn = document.getElementById('resetSubmitBtn');
+
+            if (!email) {
+                setAuthStatus('অনুগ্রহ করে আপনার নিবন্ধিত Email Address লিখুন।', 'err');
+                return;
+            }
+
+            btn.disabled = true;
+            try {
+                await sendPasswordResetEmail(auth, email);
+                setAuthStatus('পাসওয়ার্ড রিসেট লিংক আপনার ইমেইলে পাঠানো হয়েছে। Inbox বা Spam ফোল্ডার চেক করুন।', 'ok');
+                resetPasswordForm.reset();
+            } catch (err) {
+                setAuthStatus(getBanglaAuthError(err), 'err');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
+        onAuthStateChanged(auth, async (user) => {
+            currentAuthUser = user || null;
+            if (user) {
+                isDemoPreviewMode = false;
+                profileState = await loadRealUserFromFirestore(user);
+            } else if (!isDemoPreviewMode) {
+                profileState = loadDemoProfileData();
+            }
+            refreshWorkspaceVisibility();
+            renderProfileHeader();
+            renderPersonalInfo();
+            renderSellerCorner();
+        });
+// ================= PUBLIC PROFILE BUILDER & COMPATIBILITY HOOK =================
         function buildPublicProfileSummary() {
             const biz = profileState.businessLocation || {};
             const hasBizData = Boolean(biz.locationName || biz.district || biz.upazila || biz.mapsUrl || (biz.latitude && biz.longitude));
@@ -2278,6 +3144,8 @@
 
             return {
                 displayName: profileState.fullName,
+                isDemo: Boolean(profileState.isDemo),
+                source: profileState.source || (profileState.isDemo ? 'demo_local' : 'firebase'),
                 publicBusinessLocation: allowPublic ? {
                     locationName: biz.locationName || '',
                     district: biz.district || '',
@@ -2293,8 +3161,13 @@
 
         window.KroyKoriProfilePhase1 = {
             getProfileData: () => JSON.parse(JSON.stringify(profileState)),
+            getDemoProfileData: () => loadDemoProfileData(),
+            isAuthenticated: () => isRealAuthenticated(),
             buildPublicProfileSummary,
             async replaceAvatarSafely(uploadNewFn, updateFirestoreFn, deleteOldStorageFn) {
+                if (!isRealAuthenticated()) {
+                    throw new Error('Authentication required for avatar replacement.');
+                }
                 const oldPath = profileState.photoStoragePath;
                 const uploaded = await uploadNewFn();
                 if (!uploaded || !uploaded.photoURL || !uploaded.storagePath) {
@@ -2305,7 +3178,7 @@
                     photoStoragePath: uploaded.storagePath
                 });
                 profileState.photoStoragePath = uploaded.storagePath;
-                saveProfileData();
+                await saveRealProfileToFirestore(profileState, false);
                 if (oldPath && oldPath !== uploaded.storagePath && typeof deleteOldStorageFn === 'function') {
                     await deleteOldStorageFn(oldPath);
                 }
@@ -2321,6 +3194,12 @@
             toastEl.classList.add('show');
             clearTimeout(toastTimer);
             toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+        }
+
+        function requireRealAuth(actionLabel = 'এই কাজটি') {
+            if (isRealAuthenticated()) return true;
+            showToast(`${actionLabel} করতে অনুগ্রহ করে Login বা Registration করুন।`);
+            return false;
         }
 
         const menuToggle = document.getElementById('menuToggle');
@@ -2376,6 +3255,7 @@
         const AVATAR_MAX_BYTES = 2 * 1024 * 1024;
 
         function openAvatarChooser() {
+            if (!requireRealAuth('প্রোফাইল ছবি পরিবর্তন')) return;
             avatarFileInput.click();
         }
 
@@ -2386,6 +3266,7 @@
             const file = e.target.files && e.target.files[0];
             avatarFileInput.value = '';
             if (!file) return;
+            if (!requireRealAuth('প্রোফাইল ছবি পরিবর্তন')) return;
 
             if (!AVATAR_TYPES.includes(file.type)) {
                 showToast('শুধুমাত্র JPG, PNG বা WebP ছবি নির্বাচন করুন');
@@ -2399,16 +3280,21 @@
             if (sessionAvatarUrl) URL.revokeObjectURL(sessionAvatarUrl);
             sessionAvatarUrl = URL.createObjectURL(file);
             renderProfileHeader();
-            showToast('প্রোফাইল ছবি প্রিভিউ আপডেট হয়েছে (Local Preview)');
+            showToast('প্রোফাইল ছবি প্রিভিউ আপডেট হয়েছে (Storage আপলোড পরবর্তী ধাপে যুক্ত হবে)');
         });
 
-        document.getElementById('removePhotoBtn').addEventListener('click', () => {
+        document.getElementById('removePhotoBtn').addEventListener('click', async () => {
+            if (!requireRealAuth('প্রোফাইল ছবি সরাতে')) return;
             if (sessionAvatarUrl) {
                 URL.revokeObjectURL(sessionAvatarUrl);
                 sessionAvatarUrl = '';
             }
             profileState.photoStoragePath = '';
-            saveProfileData();
+            try {
+                await saveRealProfileToFirestore(profileState, false);
+            } catch (err) {
+                // Keep UI responsive even if offline
+            }
             renderProfileHeader();
             showToast('প্রোফাইল ছবি প্রিভিউ সরানো হয়েছে');
         });
@@ -2533,25 +3419,31 @@
             document.getElementById('prefOfficialNotif').checked = Boolean(profileState.notifications.officialUpdates);
         }
 
+        async function handlePreferenceToggle(el, updaterFn, successMsg) {
+            if (!requireRealAuth('সেটিংস পরিবর্তন')) {
+                el.checked = !el.checked;
+                return;
+            }
+            updaterFn(el.checked);
+            try {
+                await saveRealProfileToFirestore(profileState, false);
+                showToast(successMsg);
+            } catch (err) {
+                showToast('সেটিংস সংরক্ষণ করা যায়নি');
+            }
+        }
+
         document.getElementById('prefShowPhone').addEventListener('change', (e) => {
-            profileState.privacy.showPhone = e.target.checked;
-            saveProfileData();
-            showToast('Phone প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+            handlePreferenceToggle(e.target, (v) => { profileState.privacy.showPhone = v; }, 'Phone প্রকাশের পছন্দ Firestore-এ সংরক্ষিত হয়েছে');
         });
         document.getElementById('prefShowWhatsapp').addEventListener('change', (e) => {
-            profileState.privacy.showWhatsapp = e.target.checked;
-            saveProfileData();
-            showToast('WhatsApp প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+            handlePreferenceToggle(e.target, (v) => { profileState.privacy.showWhatsapp = v; }, 'WhatsApp প্রকাশের পছন্দ Firestore-এ সংরক্ষিত হয়েছে');
         });
         document.getElementById('prefShowFacebook').addEventListener('change', (e) => {
-            profileState.privacy.showFacebook = e.target.checked;
-            saveProfileData();
-            showToast('Facebook প্রকাশের পছন্দ সংরক্ষিত হয়েছে');
+            handlePreferenceToggle(e.target, (v) => { profileState.privacy.showFacebook = v; }, 'Facebook প্রকাশের পছন্দ Firestore-এ সংরক্ষিত হয়েছে');
         });
         document.getElementById('prefOfficialNotif').addEventListener('change', (e) => {
-            profileState.notifications.officialUpdates = e.target.checked;
-            saveProfileData();
-            showToast('Notification সেটিং সংরক্ষিত হয়েছে');
+            handlePreferenceToggle(e.target, (v) => { profileState.notifications.officialUpdates = v; }, 'Notification সেটিং Firestore-এ সংরক্ষিত হয়েছে');
         });
 
         // ================= 3. LOCATION DROPDOWNS, BUSINESS LOCATION & EDIT PROFILE MODAL =================
@@ -2714,7 +3606,8 @@
             updateMapPreviewFromInputs(false);
         });
 
-        document.getElementById('removeBizLocationBtn').addEventListener('click', () => {
+        document.getElementById('removeBizLocationBtn').addEventListener('click', async () => {
+            if (!requireRealAuth('লোকেশন সরাতে')) return;
             profileState.businessLocation = {
                 locationName: '',
                 division: '',
@@ -2736,9 +3629,13 @@
             clearBizMapError();
             bizMapPreviewCard.classList.remove('visible');
             refreshBizButtonsVisibility();
-            saveProfileData();
-            renderPersonalInfo();
-            showToast('Business Location ও Public প্রকাশ সরানো হয়েছে');
+            try {
+                await saveRealProfileToFirestore(profileState, false);
+                renderPersonalInfo();
+                showToast('Business Location ও Public প্রকাশ সরানো হয়েছে');
+            } catch (err) {
+                showToast('লোকেশন আপডেট করা যায়নি');
+            }
         });
 
         document.getElementById('captureOneTimeGpsBtn').addEventListener('click', () => {
@@ -2747,7 +3644,6 @@
                 showBizMapError('এই ব্রাউজারে Geolocation সমর্থিত নয়।');
                 return;
             }
-            // One-time explicit location request only; no continuous tracking
             navigator.geolocation.getCurrentPosition(
                 (pos) => {
                     document.getElementById('bizLatInput').value = Number(pos.coords.latitude).toFixed(6);
@@ -2766,7 +3662,8 @@
             );
         });
 
-        document.getElementById('saveBizLocationBtn').addEventListener('click', () => {
+        document.getElementById('saveBizLocationBtn').addEventListener('click', async () => {
+            if (!requireRealAuth('লোকেশন সংরক্ষণ')) return;
             const checkedUrl = updateMapPreviewFromInputs(true);
             if (checkedUrl === null) return;
 
@@ -2796,9 +3693,13 @@
             };
             profileState.publicBusinessLocation = isPub;
             refreshBizButtonsVisibility();
-            saveProfileData();
-            renderPersonalInfo();
-            showToast('Business Location সংরক্ষিত হয়েছে (Local Preview)');
+            try {
+                await saveRealProfileToFirestore(profileState, false);
+                renderPersonalInfo();
+                showToast('Business Location Firestore-এ সংরক্ষিত হয়েছে');
+            } catch (err) {
+                showToast('লোকেশন সংরক্ষণ করতে সমস্যা হয়েছে');
+            }
         });
 
         const editProfileModal = document.getElementById('editProfileModal');
@@ -2807,6 +3708,7 @@
         let lastFocusedEl = null;
 
         function openEditProfileModal() {
+            if (!requireRealAuth('প্রোফাইল এডিট')) return;
             lastFocusedEl = document.activeElement;
             editProfileErr.classList.remove('show');
             editProfileErr.textContent = '';
@@ -2855,10 +3757,11 @@
             if (e.target === editProfileModal) closeEditProfileModal();
         });
 
-        editProfileForm.addEventListener('submit', (e) => {
+        editProfileForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!requireRealAuth('প্রোফাইল সংরক্ষণ')) return;
+
             const nameVal = document.getElementById('editNameInput').value.trim();
-            const emailVal = document.getElementById('editEmailInput').value.trim();
             const phoneVal = document.getElementById('editPhoneInput').value.trim();
             const whatsappVal = document.getElementById('editWhatsappInput').value.trim();
             const facebookVal = document.getElementById('editFacebookInput').value.trim();
@@ -2873,16 +3776,10 @@
             const lngVal = document.getElementById('bizLngInput').value.trim();
             const bizPubVal = document.getElementById('bizPublicPermissionCheck').checked;
 
-            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             const phonePattern = /^[+0-9\s()-]{6,20}$/;
 
             if (nameVal.length < 2) {
                 editProfileErr.textContent = 'অনুগ্রহ করে কমপক্ষে ২ অক্ষরের পূর্ণ নাম লিখুন।';
-                editProfileErr.classList.add('show');
-                return;
-            }
-            if (emailVal && !emailPattern.test(emailVal)) {
-                editProfileErr.textContent = 'সঠিক Email Address লিখুন।';
                 editProfileErr.classList.add('show');
                 return;
             }
@@ -2919,8 +3816,10 @@
                 return;
             }
 
+            const submitBtn = document.getElementById('saveEditProfileSubmitBtn');
+            submitBtn.disabled = true;
+
             profileState.fullName = nameVal;
-            profileState.email = emailVal;
             profileState.phone = phoneVal;
             profileState.whatsapp = whatsappVal;
             profileState.facebookUrl = facebookVal;
@@ -2942,11 +3841,21 @@
             };
             profileState.publicBusinessLocation = hasAnyBiz ? bizPubVal : false;
 
-            saveProfileData();
-            renderProfileHeader();
-            renderPersonalInfo();
-            closeEditProfileModal();
-            showToast('প্রোফাইল তথ্য লোকাল প্রিভিউতে সংরক্ষিত হয়েছে');
+            try {
+                if (currentAuthUser && currentAuthUser.displayName !== nameVal) {
+                    await updateProfile(currentAuthUser, { displayName: nameVal });
+                }
+                await saveRealProfileToFirestore(profileState, false);
+                renderProfileHeader();
+                renderPersonalInfo();
+                closeEditProfileModal();
+                showToast('প্রোফাইল তথ্য Firestore-এ সংরক্ষিত হয়েছে');
+            } catch (err) {
+                editProfileErr.textContent = 'প্রোফাইল সংরক্ষণ করতে সমস্যা হয়েছে। ইন্টারনেট সংযোগ পরীক্ষা করুন।';
+                editProfileErr.classList.add('show');
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
         // ================= 4. SELLER CORNER & LISTINGS =================
@@ -2975,7 +3884,9 @@
             if (list.length === 0) {
                 const empty = document.createElement('div');
                 empty.style.cssText = 'text-align:center; padding:16px 12px; background:#f8fafb; border:1px dashed #cbd5e1; border-radius:11px; font-size:13px; color:var(--text-muted);';
-                empty.textContent = 'এই বিভাগে কোনো Listing নেই।';
+                empty.textContent = isRealAuthenticated()
+                    ? 'আপনার এখনো কোনো বইয়ের Listing নেই। "+ Sell a Book" বাটনে চাপ দিয়ে প্রথম বই যুক্ত করুন।'
+                    : 'এই বিভাগে কোনো Listing নেই।';
                 container.appendChild(empty);
                 return;
             }
@@ -3006,12 +3917,23 @@
                 title.className = 'listing-row-title';
                 title.textContent = item.title;
 
+                const badgeWrap = document.createElement('div');
+                badgeWrap.style.cssText = 'display:inline-flex; align-items:center; gap:5px; flex-shrink:0;';
+
+                if (item.isDemo) {
+                    const demoPill = document.createElement('span');
+                    demoPill.className = 'badge-demo-tag';
+                    demoPill.textContent = 'Demo';
+                    badgeWrap.appendChild(demoPill);
+                }
+
                 const statusBadge = document.createElement('span');
                 statusBadge.className = `badge-status ${item.status === 'sold' ? 'sold' : 'active'}`;
                 statusBadge.textContent = item.status === 'sold' ? 'Sold' : 'Active';
+                badgeWrap.appendChild(statusBadge);
 
                 head.appendChild(title);
-                head.appendChild(statusBadge);
+                head.appendChild(badgeWrap);
 
                 const sub = document.createElement('div');
                 sub.className = 'listing-row-sub';
@@ -3033,7 +3955,7 @@
                 body.appendChild(head);
                 body.appendChild(sub);
 
-                if (canModifyItem(item.ownerUid)) {
+                if (canModifyItem(item.ownerUid) && !item.isDemo) {
                     const btns = document.createElement('div');
                     btns.className = 'listing-row-btns';
 
@@ -3047,26 +3969,36 @@
                     soldBtn.type = 'button';
                     soldBtn.className = 'tiny-btn sold-btn';
                     soldBtn.innerHTML = `<i class="fa-solid fa-circle-check" aria-hidden="true"></i> <span>${item.status === 'sold' ? 'Mark Active' : 'Sold Mark'}</span>`;
-                    soldBtn.addEventListener('click', () => {
+                    soldBtn.addEventListener('click', async () => {
+                        const prevStatus = item.status;
                         item.status = item.status === 'sold' ? 'active' : 'sold';
-                        saveProfileData();
-                        renderSellerCorner();
-                        showToast(item.status === 'sold' ? 'Sold হিসেবে চিহ্নিত হয়েছে (Local Preview)' : 'Active হিসেবে চিহ্নিত হয়েছে');
+                        try {
+                            await saveRealListingToFirestore(item, false);
+                            renderSellerCorner();
+                            showToast(item.status === 'sold' ? 'Sold হিসেবে চিহ্নিত হয়েছে' : 'Active হিসেবে চিহ্নিত হয়েছে');
+                        } catch (err) {
+                            item.status = prevStatus;
+                            showToast('স্ট্যাটাস আপডেট করা যায়নি');
+                        }
                     });
 
                     const delBtn = document.createElement('button');
                     delBtn.type = 'button';
                     delBtn.className = 'tiny-btn del-btn';
                     delBtn.innerHTML = `<i class="fa-solid fa-trash" aria-hidden="true"></i> <span>Delete</span>`;
-                    delBtn.addEventListener('click', () => {
-                        if (sessionCoverThumbs[item.id]) {
-                            URL.revokeObjectURL(sessionCoverThumbs[item.id]);
-                            delete sessionCoverThumbs[item.id];
+                    delBtn.addEventListener('click', async () => {
+                        try {
+                            await deleteRealListingFromFirestore(item.id, item.ownerUid);
+                            if (sessionCoverThumbs[item.id]) {
+                                URL.revokeObjectURL(sessionCoverThumbs[item.id]);
+                                delete sessionCoverThumbs[item.id];
+                            }
+                            profileState.listings = profileState.listings.filter((x) => x.id !== item.id);
+                            renderSellerCorner();
+                            showToast('Listing Firestore থেকে সরানো হয়েছে');
+                        } catch (err) {
+                            showToast('Listing মুছতে সমস্যা হয়েছে');
                         }
-                        profileState.listings = profileState.listings.filter((x) => x.id !== item.id);
-                        saveProfileData();
-                        renderSellerCorner();
-                        showToast('Listing সরানো হয়েছে (Local Preview)');
                     });
 
                     btns.appendChild(editBtn);
@@ -3194,6 +4126,7 @@
         });
 
         function openSellBookModal(existing = null) {
+            if (!requireRealAuth('বইয়ের Listing তৈরি বা এডিট')) return;
             lastFocusedEl = document.activeElement;
             sellBookFormErr.classList.remove('show');
             sellBookFormErr.textContent = '';
@@ -3205,7 +4138,7 @@
 
             if (existing && canModifyItem(existing.ownerUid)) {
                 editingListingId = existing.id;
-                document.getElementById('sellBookFormHeading').textContent = 'Edit Book Listing (Local Preview)';
+                document.getElementById('sellBookFormHeading').textContent = 'Edit Book Listing';
                 document.getElementById('bookTitleInput').value = existing.title || '';
                 document.getElementById('bookAuthorInput').value = existing.author || '';
                 document.getElementById('bookPublisherInput').value = existing.publisher || '';
@@ -3232,11 +4165,10 @@
                 document.getElementById('allowListingFacebook').checked = Boolean(cp.showFacebook);
             } else {
                 editingListingId = null;
-                document.getElementById('sellBookFormHeading').textContent = 'Sell a Book — Listing Form (Local Preview)';
+                document.getElementById('sellBookFormHeading').textContent = 'Sell a Book — Listing Form';
                 sellBookForm.reset();
                 document.getElementById('bookAcademicYearSelect').value = 'প্রযোজ্য নয়';
 
-                // Auto-fill from Profile without altering Profile when edited inside this form
                 document.getElementById('listingSellerNameInput').value = profileState.fullName;
                 document.getElementById('listingPhoneInput').value = profileState.phone;
                 document.getElementById('listingWhatsappInput').value = profileState.whatsapp;
@@ -3272,8 +4204,10 @@
             if (e.target === sellBookFormModal) closeSellBookModal();
         });
 
-        sellBookForm.addEventListener('submit', (e) => {
+        sellBookForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+            if (!requireRealAuth('বইয়ের Listing সংরক্ষণ')) return;
+
             const titleVal = document.getElementById('bookTitleInput').value.trim();
             const authorVal = document.getElementById('bookAuthorInput').value.trim();
             const publisherVal = document.getElementById('bookPublisherInput').value.trim();
@@ -3309,21 +4243,21 @@
                 return;
             }
 
+            const submitBtn = document.getElementById('sellBookSubmitBtn');
+            submitBtn.disabled = true;
+
             const formattedPrice = rawPriceVal
                 ? (rawPriceVal.startsWith('৳') ? rawPriceVal : `৳ ${rawPriceVal}`)
                 : '';
             const areaLabel = [distVal, upzVal].filter(Boolean).join(' • ');
-            const targetId = editingListingId || `local-book-${Date.now()}`;
-
-            if (draftBookImages.length > 0) {
-                if (sessionCoverThumbs[targetId]) URL.revokeObjectURL(sessionCoverThumbs[targetId]);
-                sessionCoverThumbs[targetId] = draftBookImages[0].objectUrl;
-                draftBookImages[0].objectUrl = '';
-            }
+            const isNewListing = !editingListingId;
+            const targetId = editingListingId || `book_${currentAuthUser.uid.slice(0, 8)}_${Date.now()}`;
 
             const record = {
                 id: targetId,
-                ownerUid: profileState.uid,
+                ownerUid: currentAuthUser.uid,
+                isDemo: false,
+                source: 'firebase',
                 title: titleVal,
                 author: authorVal,
                 publisher: publisherVal,
@@ -3353,23 +4287,37 @@
                 }
             };
 
-            if (editingListingId) {
-                const idx = profileState.listings.findIndex((x) => x.id === editingListingId);
-                if (idx >= 0 && canModifyItem(profileState.listings[idx].ownerUid)) {
-                    record.status = profileState.listings[idx].status;
-                    profileState.listings[idx] = record;
+            try {
+                if (editingListingId) {
+                    const idx = profileState.listings.findIndex((x) => x.id === editingListingId);
+                    if (idx >= 0 && canModifyItem(profileState.listings[idx].ownerUid)) {
+                        record.status = profileState.listings[idx].status;
+                        await saveRealListingToFirestore(record, false);
+                        profileState.listings[idx] = record;
+                    }
+                } else {
+                    await saveRealListingToFirestore(record, true);
+                    profileState.listings.unshift(record);
                 }
-            } else {
-                profileState.listings.unshift(record);
-            }
 
-            saveProfileData();
-            renderSellerCorner();
-            closeSellBookModal();
-            showToast('লোকাল প্রিভিউতে সংরক্ষিত হয়েছে (Firebase যুক্ত হলে লাইভ Publish হবে)');
+                if (draftBookImages.length > 0) {
+                    if (sessionCoverThumbs[targetId]) URL.revokeObjectURL(sessionCoverThumbs[targetId]);
+                    sessionCoverThumbs[targetId] = draftBookImages[0].objectUrl;
+                    draftBookImages[0].objectUrl = '';
+                }
+
+                renderSellerCorner();
+                closeSellBookModal();
+                showToast(isNewListing ? 'বইয়ের Listing Firestore-এ সংরক্ষিত হয়েছে' : 'Listing আপডেট হয়েছে');
+            } catch (err) {
+                sellBookFormErr.textContent = 'Listing সংরক্ষণ করতে সমস্যা হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।';
+                sellBookFormErr.classList.add('show');
+            } finally {
+                submitBtn.disabled = false;
+            }
         });
 
-        // ================= 6. SETTINGS SCROLL & LOCAL LOGOUT =================
+        // ================= 6. SETTINGS SCROLL & FIREBASE LOGOUT =================
         document.getElementById('menuPrivacyBtn').addEventListener('click', () => {
             document.getElementById('contactPrivacyPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
@@ -3378,25 +4326,31 @@
             document.getElementById('notificationPrefPanel').scrollIntoView({ behavior: 'smooth', block: 'center' });
         });
 
-        document.getElementById('menuLogoutBtn').addEventListener('click', () => {
+        document.getElementById('menuLogoutBtn').addEventListener('click', async () => {
+            if (isDemoPreviewMode && !currentAuthUser) {
+                isDemoPreviewMode = false;
+                refreshWorkspaceVisibility();
+                showToast('Demo Preview বন্ধ করা হয়েছে');
+                return;
+            }
+
+            if (!currentAuthUser) return;
+
             try {
-                if (window.localStorage) window.localStorage.removeItem(PROFILE_STORAGE_KEY);
+                await signOut(auth);
+                if (sessionAvatarUrl) {
+                    URL.revokeObjectURL(sessionAvatarUrl);
+                    sessionAvatarUrl = '';
+                }
+                Object.keys(sessionCoverThumbs).forEach((k) => {
+                    URL.revokeObjectURL(sessionCoverThumbs[k]);
+                    delete sessionCoverThumbs[k];
+                });
+                // Note: Existing localStorage demo data is intentionally NOT deleted
+                showToast('সফলভাবে Log Out হয়েছে');
             } catch (err) {
-                // Ignore storage errors
+                showToast('Log Out করতে সমস্যা হয়েছে');
             }
-            if (sessionAvatarUrl) {
-                URL.revokeObjectURL(sessionAvatarUrl);
-                sessionAvatarUrl = '';
-            }
-            Object.keys(sessionCoverThumbs).forEach((k) => {
-                URL.revokeObjectURL(sessionCoverThumbs[k]);
-                delete sessionCoverThumbs[k];
-            });
-            profileState = cloneDefaultProfile();
-            renderProfileHeader();
-            renderPersonalInfo();
-            renderSellerCorner();
-            showToast('লোকাল প্রিভিউ সেশন রিসেট করা হয়েছে (Firebase Auth সংযুক্ত নয়)');
         });
 
         document.addEventListener('keydown', (e) => {
@@ -3412,7 +4366,8 @@
             }
         });
 
-        // Initial Render
+        // Initial Guest Render before onAuthStateChanged resolves
+        refreshWorkspaceVisibility();
         renderProfileHeader();
         renderPersonalInfo();
         renderSellerCorner();
