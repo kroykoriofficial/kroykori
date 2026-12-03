@@ -1,0 +1,3220 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KroyKori Admin Control Center — Phase 1 (Demo UI)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --dark-green: #0a4d2e;
+            --vibrant-green: #107c49;
+            --dark-maroon: #4a0e17;
+            --gold: #d4af37;
+            --light-gold: #f7e7b4;
+            --bg-main: #eef2f0;
+            --card-bg: #ffffff;
+            --text-primary: #1a221e;
+            --text-secondary: #58655e;
+            --border-subtle: #d6e2dc;
+            --shadow-card: 0 2px 10px rgba(10, 77, 46, 0.06);
+            --sidebar-width: 260px;
+            --navbar-height: 62px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        a:focus-visible,
+        button:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--gold);
+            outline-offset: 2px;
+        }
+
+        /* ================= TOP NAVBAR ================= */
+        .top-navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: var(--navbar-height);
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            z-index: 1050;
+            gap: 12px;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 0;
+        }
+
+        .sidebar-toggle-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: #f5f9f7;
+            color: var(--dark-green);
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .sidebar-toggle-btn:hover {
+            background: #e6f2ec;
+        }
+
+        .page-title-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .current-page-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--dark-green);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .demo-mode-pill {
+            font-size: 11px;
+            font-weight: 700;
+            background: #fef6dc;
+            color: #7c5306;
+            border: 1px solid var(--gold);
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .navbar-center {
+            flex: 1;
+            max-width: 340px;
+            display: none;
+        }
+
+        @media (min-width: 900px) {
+            .navbar-center {
+                display: block;
+            }
+        }
+
+        .global-search-input {
+            width: 100%;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: #f7faf8;
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .role-badge {
+            display: none;
+            align-items: center;
+            gap: 6px;
+            background: var(--dark-green);
+            color: var(--light-gold);
+            border: 1px solid var(--gold);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 640px) {
+            .role-badge {
+                display: inline-flex;
+            }
+        }
+
+        .nav-icon-btn {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: #f7faf8;
+            color: var(--dark-green);
+            font-size: 14px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .notif-dot {
+            position: absolute;
+            top: 6px;
+            right: 7px;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--dark-maroon);
+        }
+
+        .admin-profile-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 4px 10px 4px 6px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: #f7faf8;
+            color: var(--text-primary);
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .admin-avatar-sm {
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: var(--dark-green);
+            color: var(--light-gold);
+            border: 1px solid var(--gold);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .profile-dropdown-menu {
+            position: fixed;
+            top: calc(var(--navbar-height) + 6px);
+            right: 16px;
+            width: 230px;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            box-shadow: 0 12px 28px rgba(10, 77, 46, 0.14);
+            padding: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            z-index: 1200;
+        }
+
+        .profile-dropdown-menu.open {
+            display: flex;
+        }
+
+        .profile-menu-meta {
+            padding: 8px 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 4px;
+        }
+
+        .profile-menu-meta strong {
+            display: block;
+            font-size: 13px;
+            color: var(--dark-green);
+        }
+
+        .profile-menu-meta span {
+            font-size: 11px;
+            color: var(--text-secondary);
+        }
+
+        .profile-menu-btn {
+            border: none;
+            background: transparent;
+            text-align: left;
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--text-primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-menu-btn:hover {
+            background: #eff6f2;
+            color: var(--dark-green);
+        }
+
+        /* ================= LEFT SIDEBAR ================= */
+        .sidebar-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 25, 18, 0.45);
+            z-index: 1090;
+            display: none;
+        }
+
+        .sidebar-backdrop.open {
+            display: block;
+        }
+
+        .admin-sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            width: var(--sidebar-width);
+            background: var(--dark-green);
+            color: #ffffff;
+            border-right: 2px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            z-index: 1100;
+            transform: translateX(-100%);
+            transition: transform 0.22s ease;
+        }
+
+        .admin-sidebar.open {
+            transform: translateX(0);
+        }
+
+        @media (min-width: 1024px) {
+            .admin-sidebar {
+                transform: translateX(0);
+            }
+            .admin-sidebar.collapsed {
+                transform: translateX(-100%);
+            }
+            .sidebar-backdrop {
+                display: none !important;
+            }
+        }
+
+        .sidebar-brand {
+            height: var(--navbar-height);
+            padding: 0 16px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+
+        .sidebar-logo-text {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .sidebar-logo-text .gold-k {
+            color: var(--gold);
+        }
+
+        .sidebar-admin-tag {
+            font-size: 10.5px;
+            font-weight: 700;
+            background: rgba(212, 175, 55, 0.18);
+            color: var(--light-gold);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            padding: 2px 7px;
+            border-radius: 6px;
+        }
+
+        .sidebar-nav-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .sidebar-nav-btn {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: #dcebe3;
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.15s ease, color 0.15s ease;
+        }
+
+        .sidebar-nav-btn i {
+            width: 18px;
+            text-align: center;
+            font-size: 13.5px;
+            color: var(--light-gold);
+        }
+
+        .sidebar-nav-btn:hover {
+            background: rgba(255, 255, 255, 0.08);
+            color: #ffffff;
+        }
+
+        .sidebar-nav-btn.active {
+            background: var(--vibrant-green);
+            color: #ffffff;
+            border: 1px solid rgba(212, 175, 55, 0.6);
+        }
+
+        .sidebar-footer {
+            padding: 10px 8px;
+            border-top: 1px solid rgba(212, 175, 55, 0.25);
+            flex-shrink: 0;
+        }
+
+        .logout-placeholder-btn {
+            width: 100%;
+            border: 1px solid rgba(247, 231, 180, 0.35);
+            background: rgba(74, 14, 23, 0.45);
+            color: var(--light-gold);
+            padding: 9px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        /* ================= MAIN WORKSPACE ================= */
+        .main-workspace {
+            margin-top: var(--navbar-height);
+            padding: 18px 16px 40px;
+            transition: margin-left 0.22s ease;
+        }
+
+        @media (min-width: 1024px) {
+            .main-workspace {
+                margin-left: var(--sidebar-width);
+                padding: 20px 24px 44px;
+            }
+            .main-workspace.expanded {
+                margin-left: 0;
+            }
+        }
+
+        .admin-section {
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .section-banner-bar {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-left: 4px solid var(--dark-green);
+            border-radius: 12px;
+            padding: 12px 16px;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-banner-bar h2 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        .section-banner-bar p {
+            font-size: 12.5px;
+            color: var(--text-secondary);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 14px;
+            box-shadow: var(--shadow-card);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .card-header-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e6eee9;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--dark-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        /* ================= STAT CARDS GRID ================= */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .stats-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1180px) {
+            .stats-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        .stat-box {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 13px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .stat-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .stat-icon {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            background: #eaf4ef;
+            color: var(--dark-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .stat-num {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--dark-green);
+        }
+
+        .stat-demo-note {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: #855806;
+        }
+
+        /* ================= CHARTS & VISUALIZATIONS ================= */
+        .charts-grid-3 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        @media (min-width: 900px) {
+            .charts-grid-3 {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .bar-chart-row {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .bar-item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 3px;
+        }
+
+        .bar-track {
+            height: 8px;
+            background: #e6efe9;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: var(--vibrant-green);
+            border-radius: 999px;
+        }
+
+        .bar-fill.gold {
+            background: var(--gold);
+        }
+
+        .bar-fill.maroon {
+            background: var(--dark-maroon);
+        }
+
+        /* ================= FILTER TOOLBAR & TABLES ================= */
+        .filter-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .filter-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .filter-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: 9px;
+            border: 1px solid var(--border-subtle);
+            background: #ffffff;
+            color: var(--text-primary);
+            font-size: 12.5px;
+        }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        table.data-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12.5px;
+            min-width: 680px;
+        }
+
+        table.data-table th {
+            background: #f2f7f4;
+            color: var(--dark-green);
+            font-weight: 700;
+            text-align: left;
+            padding: 10px 10px;
+            border-bottom: 1px solid var(--border-subtle);
+            white-space: nowrap;
+        }
+
+        table.data-table td {
+            padding: 9px 10px;
+            border-bottom: 1px solid #edf2ef;
+            color: var(--text-primary);
+            vertical-align: middle;
+        }
+
+        table.data-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .status-badge.active {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .status-badge.suspended,
+        .status-badge.disabled,
+        .status-badge.rejected {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-badge.pending,
+        .status-badge.review {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .status-badge.resolved,
+        .status-badge.sold {
+            background: #e0f2fe;
+            color: #075985;
+        }
+
+        .btn {
+            border: 1px solid var(--border-subtle);
+            background: #ffffff;
+            color: var(--text-primary);
+            padding: 6px 11px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .btn:hover {
+            background: #f2f7f4;
+        }
+
+        .btn-primary {
+            background: var(--dark-green);
+            color: #ffffff;
+            border-color: var(--dark-green);
+        }
+
+        .btn-primary:hover {
+            background: var(--vibrant-green);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #0b2418;
+            border-color: var(--gold);
+            font-weight: 700;
+        }
+
+        .btn-danger {
+            background: #ffffff;
+            color: var(--dark-maroon);
+            border-color: #e2b5bc;
+        }
+
+        .btn-danger:hover {
+            background: #fdf2f4;
+        }
+
+        .action-cell-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+
+        .pagination-bar {
+            margin-top: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ================= TWO-COLUMN & MULTI-CARD LAYOUTS ================= */
+        .two-col-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        @media (min-width: 860px) {
+            .two-col-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .preview-box {
+            background: #f7faf8;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 11px 12px;
+            font-size: 12.5px;
+            line-height: 1.55;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 20px 12px;
+            color: var(--text-secondary);
+            font-size: 13px;
+            background: #f9fbfa;
+            border: 1px dashed var(--border-subtle);
+            border-radius: 10px;
+        }
+
+        /* ================= MODALS ================= */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(12, 26, 19, 0.58);
+            z-index: 1500;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-dialog {
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1.5px solid var(--gold);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--dark-green);
+            color: #ffffff;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .modal-header h3 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--light-gold);
+        }
+
+        .modal-close-x {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            border: 1px solid rgba(247, 231, 180, 0.5);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+            font-size: 16px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 13px;
+        }
+
+        .modal-footer {
+            padding: 11px 15px;
+            background: #f5f9f7;
+            border-top: 1px solid var(--border-subtle);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .toast-banner {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            background: var(--dark-green);
+            color: #ffffff;
+            border: 1px solid var(--gold);
+            padding: 9px 15px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            z-index: 2000;
+            display: none;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+        }
+
+        .toast-banner.show {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP NAVBAR ================= -->
+    <header class="top-navbar">
+        <div class="navbar-left">
+            <button type="button" class="sidebar-toggle-btn" id="sidebarToggleBtn" aria-label="Toggle Sidebar">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+            </button>
+            <div class="page-title-wrap">
+                <h1 class="current-page-title" id="navbarPageTitle">Dashboard</h1>
+                <span class="demo-mode-pill">DEMO DATA • PHASE 1</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <input type="search" id="globalAdminSearch" class="global-search-input" placeholder="ডেমো রেকর্ড খুঁজুন (ইউজার, বই, রিপোর্ট)..." aria-label="Global Admin Search">
+        </div>
+
+        <div class="navbar-right">
+            <span class="role-badge" id="currentRoleBadge">
+                <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                <span>Super Admin</span>
+            </span>
+
+            <button type="button" class="nav-icon-btn" id="topNotifBtn" aria-label="Notifications">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                <span class="notif-dot" aria-hidden="true"></span>
+            </button>
+
+            <button type="button" class="admin-profile-chip" id="adminProfileMenuBtn" aria-expanded="false" aria-controls="adminProfileDropdown">
+                <span class="admin-avatar-sm" aria-hidden="true">KK</span>
+                <span>Admin</span>
+                <i class="fa-solid fa-chevron-down" style="font-size: 10px;" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Admin Profile Dropdown -->
+    <div class="profile-dropdown-menu" id="adminProfileDropdown" role="menu">
+        <div class="profile-menu-meta">
+            <strong>KroyKori Control Center</strong>
+            <span>Role: Super Admin (Demo UI)</span>
+        </div>
+        <button type="button" class="profile-menu-btn" data-nav-target="admin-roles">
+            <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+            <span>Admin Team &amp; Roles</span>
+        </button>
+        <button type="button" class="profile-menu-btn" data-nav-target="settings">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+            <span>Platform Settings</span>
+        </button>
+        <button type="button" class="profile-menu-btn" id="dropdownLogoutPlaceholder">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i>
+            <span>Logout (Placeholder)</span>
+        </button>
+    </div>
+
+    <!-- Mobile Backdrop -->
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- ================= LEFT SIDEBAR ================= -->
+    <aside class="admin-sidebar" id="adminSidebar" aria-label="Admin Sidebar Navigation">
+        <div class="sidebar-brand">
+            <div class="sidebar-logo-text">
+                <i class="fa-solid fa-book-open-reader" style="color: var(--gold);" aria-hidden="true"></i>
+                <span><b class="gold-k">K</b>roy<b class="gold-k">K</b>ori</span>
+            </div>
+            <span class="sidebar-admin-tag">ADMIN</span>
+        </div>
+
+        <nav class="sidebar-nav-list" id="sidebarNavList">
+            <button type="button" class="sidebar-nav-btn active" data-section="dashboard">
+                <i class="fa-solid fa-gauge-high" aria-hidden="true"></i>
+                <span>Dashboard</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="users">
+                <i class="fa-solid fa-users" aria-hidden="true"></i>
+                <span>User Management</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="sellers">
+                <i class="fa-solid fa-store" aria-hidden="true"></i>
+                <span>Seller Management</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="buyers">
+                <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                <span>Buyer Management</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="books">
+                <i class="fa-solid fa-book" aria-hidden="true"></i>
+                <span>Book Management</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="categories">
+                <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                <span>Categories</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="reports">
+                <i class="fa-solid fa-flag" aria-hidden="true"></i>
+                <span>Reports &amp; Complaints</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="messaging">
+                <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                <span>Messaging Center</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="notifications">
+                <i class="fa-regular fa-bell" aria-hidden="true"></i>
+                <span>Notifications</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="analytics">
+                <i class="fa-solid fa-chart-column" aria-hidden="true"></i>
+                <span>Analytics</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="admin-roles">
+                <i class="fa-solid fa-user-shield" aria-hidden="true"></i>
+                <span>Admin Team &amp; Roles</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="activity-logs">
+                <i class="fa-solid fa-clipboard-list" aria-hidden="true"></i>
+                <span>Activity Logs</span>
+            </button>
+            <button type="button" class="sidebar-nav-btn" data-section="settings">
+                <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+                <span>Platform Settings</span>
+            </button>
+        </nav>
+
+        <div class="sidebar-footer">
+            <button type="button" class="logout-placeholder-btn" id="sidebarLogoutPlaceholder">
+                <span><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Logout</span>
+                <span style="font-size: 10px; opacity: 0.85;">Placeholder</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ================= MAIN CONTENT WORKSPACE ================= -->
+    <main class="main-workspace" id="mainWorkspace">
+
+        <!-- 1. DASHBOARD OVERVIEW -->
+        <section class="admin-section active" id="section-dashboard" aria-label="Dashboard Overview">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>সব পরিসংখ্যান ও চার্ট DEMO DATA হিসেবে দেখানো হচ্ছে; Firebase এখনো সংযুক্ত নয়।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA ONLY</span>
+            </div>
+
+            <div class="stats-grid" id="overviewStatsGrid"></div>
+
+            <div class="charts-grid-3">
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-user-plus" aria-hidden="true"></i> User Registration Chart</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="regChartBars"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> Book Listing Activity Chart</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="listingChartBars"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-users-gear" aria-hidden="true"></i> User Distribution by Role</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="roleChartBars"></div>
+                </div>
+            </div>
+
+            <div class="charts-grid-3">
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-id-card" aria-hidden="true"></i> Recent Registrations</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div id="overviewRecentRegistrations"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Recent Admin Activities</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div id="overviewRecentActivities"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Recent Reports</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div id="overviewRecentReports"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. USER MANAGEMENT -->
+        <section class="admin-section" id="section-users" aria-label="User Management">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>User Management</h2>
+                    <p>ডেমো ইউজার তালিকা যাচাই ও মডারেশন UI (লোকাল প্রিভিউ — প্রকৃত অ্যাকাউন্ট পরিবর্তন হয় না)।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA</span>
+            </div>
+
+            <div class="card">
+                <div class="filter-grid">
+                    <input type="search" id="userSearchText" class="form-control" placeholder="নাম, UID, ইমেইল বা ফোন দিয়ে খুঁজুন...">
+                    <select id="userTypeFilter" class="form-control" aria-label="Filter by User Type">
+                        <option value="ALL">সব User Type</option>
+                        <option value="Seller">Seller</option>
+                        <option value="Buyer">Buyer</option>
+                        <option value="Both">Both</option>
+                    </select>
+                    <select id="userStatusFilter" class="form-control" aria-label="Filter by Account Status">
+                        <option value="ALL">সব Account Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                        <option value="Disabled">Disabled</option>
+                    </select>
+                    <select id="userDistrictFilter" class="form-control" aria-label="Filter by District">
+                        <option value="ALL">সব জেলা</option>
+                        <option value="ভোলা">ভোলা</option>
+                        <option value="বরিশাল">বরিশাল</option>
+                        <option value="ঢাকা">ঢাকা</option>
+                        <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+                    <label style="font-size: 12px; font-weight: 600; color: var(--text-secondary);">
+                        Registration Date From:
+                        <input type="date" id="userRegDateFilter" class="form-control" style="width: auto; display: inline-block; margin-left: 6px;">
+                    </label>
+                    <button type="button" class="btn" id="resetUserFiltersBtn">ফিল্টার রিসেট</button>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Profile</th>
+                                <th>Full Name</th>
+                                <th>User ID</th>
+                                <th>Email</th>
+                                <th>User Type</th>
+                                <th>District</th>
+                                <th>Registration Date</th>
+                                <th>Account Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="usersTableBody"></tbody>
+                    </table>
+                </div>
+
+                <div class="pagination-bar">
+                    <span id="usersPaginationInfo">Page 1</span>
+                    <div style="display: flex; gap: 6px;">
+                        <button type="button" class="btn" id="userPrevPageBtn">পূর্ববর্তী</button>
+                        <button type="button" class="btn" id="userNextPageBtn">পরবর্তী</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. SELLER MANAGEMENT -->
+        <section class="admin-section" id="section-sellers" aria-label="Seller Management">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Seller Management</h2>
+                    <p>ডেমো সেলার তালিকা, ভেরিফিকেশন প্লেসহোল্ডার ও প্রকাশ্য বইয়ের প্রিভিউ।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA</span>
+            </div>
+
+            <div class="card">
+                <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+                    <input type="search" id="sellerSearchInput" class="form-control" placeholder="সেলার নাম বা ID খুঁজুন...">
+                    <select id="sellerDistrictFilter" class="form-control" aria-label="Seller District Filter">
+                        <option value="ALL">সব জেলা</option>
+                        <option value="ভোলা">ভোলা</option>
+                        <option value="বরিশাল">বরিশাল</option>
+                        <option value="ঢাকা">ঢাকা</option>
+                    </select>
+                    <select id="sellerStatusFilter" class="form-control" aria-label="Seller Status Filter">
+                        <option value="ALL">সব Status</option>
+                        <option value="Active">Active</option>
+                        <option value="Suspended">Suspended</option>
+                    </select>
+                </div>
+
+                <div id="sellersListContainer" class="two-col-grid"></div>
+            </div>
+        </section>
+
+        <!-- 4. BUYER MANAGEMENT -->
+        <section class="admin-section" id="section-buyers" aria-label="Buyer Management">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Buyer Management</h2>
+                    <p>ডেমো বায়ার তালিকা, Saved/Recently Viewed সামারি প্লেসহোল্ডার ও যোগাযোগ UI।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA</span>
+            </div>
+
+            <div class="card">
+                <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));">
+                    <input type="search" id="buyerSearchInput" class="form-control" placeholder="বায়ার নাম বা ID খুঁজুন...">
+                    <select id="buyerDistrictFilter" class="form-control" aria-label="Buyer District Filter">
+                        <option value="ALL">সব জেলা</option>
+                        <option value="ভোলা">ভোলা</option>
+                        <option value="বরিশাল">বরিশাল</option>
+                        <option value="চট্টগ্রাম">চট্টগ্রাম</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Buyer</th>
+                                <th>District</th>
+                                <th>Registration Date</th>
+                                <th>Account Status</th>
+                                <th>Saved Summary</th>
+                                <th>Recently Viewed</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="buyersTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. BOOK MANAGEMENT -->
+        <section class="admin-section" id="section-books" aria-label="Book Management">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Book Management</h2>
+                    <p>সব ডেমো বইয়ের লিস্টিং পর্যালোচনা, অনুমোদন, Sold মার্ক বা অপসারণ UI।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA</span>
+            </div>
+
+            <div class="card">
+                <div class="filter-grid">
+                    <input type="search" id="bookMgmtSearch" class="form-control" placeholder="বইয়ের শিরোনাম বা সেলার খুঁজুন...">
+                    <select id="bookMgmtCategory" class="form-control" aria-label="Book Category Filter">
+                        <option value="ALL">সব Category</option>
+                        <option value="HSC">HSC</option>
+                        <option value="SSC">SSC</option>
+                        <option value="Admission">Admission</option>
+                        <option value="Class 6–10">Class 6–10</option>
+                        <option value="University">University</option>
+                    </select>
+                    <select id="bookMgmtCondition" class="form-control" aria-label="Book Condition Filter">
+                        <option value="ALL">সব Condition</option>
+                        <option value="Used">Used / ব্যবহৃত</option>
+                        <option value="New">New / নতুন</option>
+                    </select>
+                    <select id="bookMgmtStatus" class="form-control" aria-label="Book Status Filter">
+                        <option value="ALL">সব Status</option>
+                        <option value="Available">Available</option>
+                        <option value="Pending">Pending Approval</option>
+                        <option value="Sold">Sold</option>
+                        <option value="Reported">Reported</option>
+                    </select>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Book Title</th>
+                                <th>Seller</th>
+                                <th>Category</th>
+                                <th>Condition</th>
+                                <th>Price</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="booksMgmtTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. CATEGORIES -->
+        <section class="admin-section" id="section-categories" aria-label="Category Management">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Categories</h2>
+                    <p>বইয়ের ক্যাটাগরি ডেমো তালিকা (রিয়েল ডাটাবেসে সংরক্ষিত হয় না)।</p>
+                </div>
+                <span class="demo-mode-pill">LOCAL DEMO ONLY</span>
+            </div>
+
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-folder-plus" aria-hidden="true"></i> Add / Edit Category</span>
+                    </div>
+                    <form id="categoryForm" style="display: flex; flex-direction: column; gap: 10px;">
+                        <input type="hidden" id="editingCategoryId">
+                        <div class="input-group">
+                            <label for="catNameInput">Category Name *</label>
+                            <input type="text" id="catNameInput" class="form-control" placeholder="যেমন: Madrasah / আলিম">
+                        </div>
+                        <div class="input-group">
+                            <label for="catIconInput">Category Icon Placeholder</label>
+                            <input type="text" id="catIconInput" class="form-control" placeholder="যেমন: fa-book-quran">
+                        </div>
+                        <div style="display: flex; gap: 8px;">
+                            <button type="submit" class="btn btn-primary" id="saveCategoryBtn">Add Category (Demo)</button>
+                            <button type="button" class="btn" id="cancelCategoryEditBtn" style="display: none;">বাতিল</button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-list" aria-hidden="true"></i> Category List</span>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="data-table" style="min-width: 420px;">
+                            <thead>
+                                <tr>
+                                    <th>Icon</th>
+                                    <th>Category Name</th>
+                                    <th>Books</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="categoriesTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. REPORTS & COMPLAINTS -->
+        <section class="admin-section" id="section-reports" aria-label="Reports & Complaints">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Reports &amp; Complaints</h2>
+                    <p>ডেমো রিপোর্ট ও অভিযোগ পর্যালোচনা UI।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA</span>
+            </div>
+
+            <div class="card">
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Report ID</th>
+                                <th>Reporter</th>
+                                <th>Reported Target</th>
+                                <th>Reason</th>
+                                <th>Date</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="reportsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. MESSAGING CENTER -->
+        <section class="admin-section" id="section-messaging" aria-label="Messaging Center">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Messaging Center</h2>
+                    <p>Individual ও Broadcast মেসেজিং UI — Firebase সংযুক্ত না থাকায় কোনো বার্তা পাঠানো হয় না।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO MODE • NOT SENT</span>
+            </div>
+
+            <div class="two-col-grid">
+                <!-- A. Individual Messaging -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-user-message" aria-hidden="true"></i> A. Individual Messaging</span>
+                        <span class="demo-mode-pill">DEMO MODE</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px;">
+                        <input type="search" id="indivUserSearch" class="form-control" placeholder="ইউজার খুঁজুন (নাম বা UID)...">
+                        <select id="indivUserSelect" class="form-control" aria-label="Select User"></select>
+
+                        <div class="preview-box" id="indivUserPreview">
+                            কোনো ইউজার নির্বাচন করা হয়নি।
+                        </div>
+
+                        <textarea id="indivMessageInput" class="form-control" rows="3" placeholder="ব্যক্তিগত বার্তা লিখুন (Demo Preview)..."></textarea>
+
+                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                            <span style="font-size: 11.5px; color: var(--text-secondary);" id="indivDeliveryStatus">Status: Ready (Demo Mode)</span>
+                            <button type="button" class="btn btn-primary" id="indivSendBtn">
+                                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                                <span>Send (Demo)</span>
+                            </button>
+                        </div>
+
+                        <div class="preview-box" id="indivMessageHistory" style="max-height: 150px; overflow-y: auto;">
+                            <div class="empty-state">Message history placeholder (Demo Mode)</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- B. Broadcast Messaging -->
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> B. Broadcast Messaging</span>
+                        <span class="demo-mode-pill">DEMO MODE</span>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 9px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 600;">
+                            <label><input type="checkbox" class="bcast-group-chk" value="All Users"> Select All Users</label>
+                            <label><input type="checkbox" class="bcast-group-chk" value="All Sellers"> Select All Sellers</label>
+                            <label><input type="checkbox" class="bcast-group-chk" value="All Buyers"> Select All Buyers</label>
+                            <label><input type="checkbox" class="bcast-group-chk" value="Active Users"> Select Active Users</label>
+                        </div>
+
+                        <div class="two-col-inputs">
+                            <select id="bcastDistrictFilter" class="form-control" aria-label="Broadcast District Filter">
+                                <option value="">সব জেলা</option>
+                                <option value="ভোলা">ভোলা</option>
+                                <option value="বরিশাল">বরিশাল</option>
+                                <option value="ঢাকা">ঢাকা</option>
+                            </select>
+                            <input type="text" id="bcastUpazilaFilter" class="form-control" placeholder="উপজেলা ফিল্টার (ঐচ্ছিক)">
+                        </div>
+
+                        <select id="bcastCustomSelect" class="form-control" multiple size="3" aria-label="Custom Recipient Selection"></select>
+
+                        <div class="preview-box" id="bcastRecipientPreview">
+                            আনুমানিক প্রাপক (Demo): <strong>0 জন</strong>
+                        </div>
+
+                        <input type="text" id="bcastSubjectInput" class="form-control" placeholder="Message Subject">
+                        <textarea id="bcastBodyInput" class="form-control" rows="2" placeholder="Broadcast Message Body"></textarea>
+
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button type="button" class="btn" id="bcastPreviewBtn">Preview</button>
+                            <button type="button" class="btn btn-gold" id="bcastSendBtn">Send Broadcast (Demo)</button>
+                        </div>
+
+                        <div class="preview-box" id="bcastLivePreview" style="display: none;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header-row">
+                    <span class="card-title"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Broadcast History (Demo)</span>
+                </div>
+                <div id="broadcastHistoryList"></div>
+            </div>
+        </section>
+
+        <!-- 9. NOTIFICATIONS -->
+        <section class="admin-section" id="section-notifications" aria-label="Notifications">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Notifications</h2>
+                    <p>অ্যানাউন্সমেন্ট ও নোটিফিকেশন হিস্ট্রি UI (Demo-only)।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO ONLY</span>
+            </div>
+
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-plus" aria-hidden="true"></i> Create Announcement (Demo)</span>
+                    </div>
+                    <form id="announcementForm" style="display: flex; flex-direction: column; gap: 10px;">
+                        <div class="input-group">
+                            <label for="notifTitleInput">Notification Title *</label>
+                            <input type="text" id="notifTitleInput" class="form-control" placeholder="নোটিফিকেশনের শিরোনাম">
+                        </div>
+                        <div class="input-group">
+                            <label for="notifAudienceSelect">Target Audience</label>
+                            <select id="notifAudienceSelect" class="form-control">
+                                <option value="All Users">All Users</option>
+                                <option value="Sellers">Sellers</option>
+                                <option value="Buyers">Buyers</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="notifMessageInput">Message Preview *</label>
+                            <textarea id="notifMessageInput" class="form-control" rows="2" placeholder="বার্তার সারসংক্ষেপ..."></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Add to Demo History</button>
+                    </form>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Notification List &amp; History</span>
+                    </div>
+                    <div id="notificationsListContainer"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. ANALYTICS -->
+        <section class="admin-section" id="section-analytics" aria-label="Analytics">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Analytics</h2>
+                    <p>সব চার্ট ও মেট্রিক Placeholder স্পষ্টভাবে DEMO DATA হিসেবে চিহ্নিত।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO DATA CHARTS</span>
+            </div>
+
+            <div class="two-col-grid">
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title">Registration Trends (Daily / Weekly / Monthly)</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="analyticsRegTrends"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title">Listing Trends &amp; Popular Categories</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="analyticsCategoryTrends"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title">User Distribution by District</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="bar-chart-row" id="analyticsDistrictDist"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header-row">
+                        <span class="card-title">Seller &amp; Buyer Activity Overview</span>
+                        <span class="demo-mode-pill">DEMO DATA</span>
+                    </div>
+                    <div class="preview-box">
+                        <p><strong>Seller Activity:</strong> Demo UI Placeholder — Firebase Analytics/Firestore সংযুক্ত হলে লাইভ হিসাব আসবে।</p>
+                        <p style="margin-top: 6px;"><strong>Buyer Activity:</strong> Demo UI Placeholder — বাস্তব বায়ার অ্যাক্টিভিটি এখনো যুক্ত নয়।</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. ADMIN TEAM & ROLES -->
+        <section class="admin-section" id="section-admin-roles" aria-label="Admin Team & Roles">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Admin Team &amp; Roles</h2>
+                    <p>চারটি ভূমিকা (Super Admin, Admin, Moderator, Support) ও Permission Matrix প্রিভিউ।</p>
+                </div>
+                <span class="demo-mode-pill">UI PREVIEW ONLY</span>
+            </div>
+
+            <div class="card">
+                <div class="card-header-row">
+                    <span class="card-title"><i class="fa-solid fa-shield" aria-hidden="true"></i> Permission Matrix</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Permission</th>
+                                <th>Super Admin</th>
+                                <th>Admin</th>
+                                <th>Moderator</th>
+                                <th>Support</th>
+                            </tr>
+                        </thead>
+                        <tbody id="permissionMatrixBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12. ACTIVITY LOGS -->
+        <section class="admin-section" id="section-activity-logs" aria-label="Activity Logs">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Activity Logs</h2>
+                    <p>প্রদর্শিত লগগুলো Demo Example; কোনো লাইভ অডিট সার্ভার নেই।</p>
+                </div>
+                <span class="demo-mode-pill">DEMO EXAMPLES</span>
+            </div>
+
+            <div class="card">
+                <div class="filter-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
+                    <select id="logActionTypeFilter" class="form-control" aria-label="Action Type Filter">
+                        <option value="ALL">সব Action Type</option>
+                        <option value="Warning">Warning</option>
+                        <option value="Moderation">Moderation</option>
+                        <option value="Listing">Listing</option>
+                        <option value="Messaging">Messaging</option>
+                    </select>
+                    <select id="logAdminRoleFilter" class="form-control" aria-label="Admin Role Filter">
+                        <option value="ALL">সব Admin Role</option>
+                        <option value="Super Admin">Super Admin</option>
+                        <option value="Admin">Admin</option>
+                        <option value="Moderator">Moderator</option>
+                        <option value="Support">Support</option>
+                    </select>
+                    <input type="date" id="logDateFilter" class="form-control" aria-label="Log Date Filter">
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Admin Name</th>
+                                <th>Admin Role</th>
+                                <th>Action Type</th>
+                                <th>Target</th>
+                                <th>Date &amp; Time</th>
+                                <th>Action Details</th>
+                            </tr>
+                        </thead>
+                        <tbody id="activityLogsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13. PLATFORM SETTINGS -->
+        <section class="admin-section" id="section-settings" aria-label="Platform Settings">
+            <div class="section-banner-bar">
+                <div>
+                    <h2>Platform Settings</h2>
+                    <p>প্ল্যাটফর্ম কনফিগারেশন UI — Production Settings পরিবর্তন হয় না।</p>
+                </div>
+                <span class="demo-mode-pill">LOCAL UI PREVIEW</span>
+            </div>
+
+            <div class="card">
+                <form id="platformSettingsForm" style="display: flex; flex-direction: column; gap: 12px;">
+                    <div class="two-col-inputs">
+                        <div class="input-group">
+                            <label for="settingPlatformName">Platform Name</label>
+                            <input type="text" id="settingPlatformName" class="form-control" value="KroyKori (ক্রয় করি)">
+                        </div>
+                        <div class="input-group">
+                            <label for="settingSupportEmail">Support Contact Information</label>
+                            <input type="text" id="settingSupportEmail" class="form-control" value="abdullahtanim93@gmail.com">
+                        </div>
+                    </div>
+
+                    <div class="preview-box">
+                        <strong>Logo Preview Placeholder:</strong> <span style="font-weight: 700; color: var(--dark-green);">KroyKori • Student Book Marketplace</span>
+                    </div>
+
+                    <div class="two-col-inputs">
+                        <label class="preview-box" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>Maintenance Mode (Demo Toggle)</span>
+                            <input type="checkbox" id="settingMaintenanceToggle">
+                        </label>
+                        <label class="preview-box" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>User Registration Enabled (Demo)</span>
+                            <input type="checkbox" id="settingRegToggle" checked>
+                        </label>
+                        <label class="preview-box" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>Book Listing Approval Required</span>
+                            <input type="checkbox" id="settingApprovalToggle" checked>
+                        </label>
+                        <label class="preview-box" style="display: flex; align-items: center; justify-content: space-between; cursor: pointer;">
+                            <span>System Notification Preferences</span>
+                            <input type="checkbox" id="settingNotifPrefToggle" checked>
+                        </label>
+                    </div>
+
+                    <div>
+                        <button type="submit" class="btn btn-primary">Save Settings (Demo Preview)</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= DETAIL & CONFIRMATION MODAL ================= -->
+    <div class="modal-overlay" id="adminDetailModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="adminModalTitle">বিস্তারিত</h3>
+                <button type="button" class="modal-close-x" id="closeAdminModalBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <div class="modal-body" id="adminModalBody"></div>
+            <div class="modal-footer" id="adminModalFooter">
+                <button type="button" class="btn btn-primary" id="adminModalOkBtn">বন্ধ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast-banner" id="adminToast" role="status" aria-live="polite"></div>
+
+    <script>
+        // ================= DEMO DATA LAYER (REPLACEABLE WITH FIREBASE SERVICES LATER) =================
+        const DEMO_DASHBOARD_STATS = [
+            { label: 'Total Users', value: '120', icon: 'fa-users' },
+            { label: 'Active Users', value: '104', icon: 'fa-user-check' },
+            { label: 'Suspended Users', value: '9', icon: 'fa-user-slash' },
+            { label: 'Total Sellers', value: '48', icon: 'fa-store' },
+            { label: 'Total Buyers', value: '72', icon: 'fa-bag-shopping' },
+            { label: 'Total Books', value: '215', icon: 'fa-book' },
+            { label: 'Pending Listings', value: '14', icon: 'fa-clock' },
+            { label: 'Sold Books', value: '36', icon: 'fa-tag' },
+            { label: 'Pending Reports', value: '5', icon: 'fa-flag' },
+            { label: 'Unread Messages', value: '8', icon: 'fa-envelope' }
+        ];
+
+        const DEMO_REG_CHART = [
+            { label: 'সোম', count: 14, pct: 55 },
+            { label: 'মঙ্গল', count: 19, pct: 72 },
+            { label: 'বুধ', count: 12, pct: 48 },
+            { label: 'বৃহঃ', count: 24, pct: 90 },
+            { label: 'শুক্র', count: 17, pct: 66 }
+        ];
+
+        const DEMO_LISTING_CHART = [
+            { label: 'HSC', count: 68, pct: 85 },
+            { label: 'SSC', count: 54, pct: 68 },
+            { label: 'Admission', count: 42, pct: 52 },
+            { label: 'Class 6–10', count: 31, pct: 40 },
+            { label: 'University', count: 20, pct: 28 }
+        ];
+
+        const DEMO_ROLE_CHART = [
+            { label: 'Buyers Only', count: 72, pct: 60 },
+            { label: 'Sellers Only', count: 28, pct: 25 },
+            { label: 'Both Buyer & Seller', count: 20, pct: 18 }
+        ];
+
+        const DEMO_USERS = [
+            {
+                uid: 'USR-DEMO-101',
+                name: 'রাফি আহমেদ (Demo)',
+                email: 'rafi.demo@example.com',
+                phone: '01700-000101',
+                userType: 'Seller',
+                district: 'ভোলা',
+                upazila: 'বোরহানউদ্দিন',
+                regDate: '2026-10-12',
+                status: 'Active',
+                verifiedSeller: 'Pending Verification (Demo)',
+                listingsCount: 3,
+                savedCount: 2,
+                recentViewsCount: 5
+            },
+            {
+                uid: 'USR-DEMO-102',
+                name: 'সাদিয়া ইসলাম (Demo)',
+                email: 'sadia.demo@example.com',
+                phone: '01700-000102',
+                userType: 'Both',
+                district: 'ঢাকা',
+                upazila: 'মিরপুর',
+                regDate: '2026-10-18',
+                status: 'Active',
+                verifiedSeller: 'Unverified (Demo)',
+                listingsCount: 2,
+                savedCount: 4,
+                recentViewsCount: 8
+            },
+            {
+                uid: 'USR-DEMO-103',
+                name: 'তানভীর হাসান (Demo)',
+                email: 'tanvir.demo@example.com',
+                phone: '01700-000103',
+                userType: 'Seller',
+                district: 'বরিশাল',
+                upazila: 'বরিশাল সদর',
+                regDate: '2026-10-25',
+                status: 'Suspended',
+                verifiedSeller: 'Under Review (Demo)',
+                listingsCount: 1,
+                savedCount: 1,
+                recentViewsCount: 3
+            },
+            {
+                uid: 'USR-DEMO-104',
+                name: 'নুসরাত জাহান (Demo)',
+                email: 'nusrat.demo@example.com',
+                phone: '01700-000104',
+                userType: 'Buyer',
+                district: 'চট্টগ্রাম',
+                upazila: 'চট্টগ্রাম সদর',
+                regDate: '2026-11-02',
+                status: 'Active',
+                verifiedSeller: 'N/A',
+                listingsCount: 0,
+                savedCount: 6,
+                recentViewsCount: 9
+            },
+            {
+                uid: 'USR-DEMO-105',
+                name: 'মাহমুদুল করিম (Demo)',
+                email: 'mahmud.demo@example.com',
+                phone: '01700-000105',
+                userType: 'Buyer',
+                district: 'বরিশাল',
+                upazila: 'দৌলতখান',
+                regDate: '2026-11-09',
+                status: 'Disabled',
+                verifiedSeller: 'N/A',
+                listingsCount: 0,
+                savedCount: 1,
+                recentViewsCount: 2
+            }
+        ];
+
+        const DEMO_BOOKS = [
+            {
+                id: 'BK-DEMO-01',
+                title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (Demo)',
+                seller: 'রাফি আহমেদ (Demo)',
+                category: 'HSC',
+                condition: 'Used',
+                price: '৳ ৩২০',
+                status: 'Available'
+            },
+            {
+                id: 'BK-DEMO-02',
+                title: 'SSC গণিত টেস্ট পেপার (Demo)',
+                seller: 'সাদিয়া ইসলাম (Demo)',
+                category: 'SSC',
+                condition: 'New',
+                price: '৳ ৪৫০',
+                status: 'Pending'
+            },
+            {
+                id: 'BK-DEMO-03',
+                title: 'HSC ICT সহায়িকা (Demo)',
+                seller: 'তানভীর হাসান (Demo)',
+                category: 'HSC',
+                condition: 'Used',
+                price: '৳ ২৬০',
+                status: 'Reported'
+            },
+            {
+                id: 'BK-DEMO-04',
+                title: 'ভর্তি প্রস্তুতি প্রশ্নব্যাংক (Demo)',
+                seller: 'রাফি আহমেদ (Demo)',
+                category: 'Admission',
+                condition: 'Used',
+                price: '৳ ২৯০',
+                status: 'Sold'
+            }
+        ];
+
+        let demoCategories = [
+            { id: 'cat-1', name: 'HSC', icon: 'fa-graduation-cap', booksCount: 68 },
+            { id: 'cat-2', name: 'SSC', icon: 'fa-book-open', booksCount: 54 },
+            { id: 'cat-3', name: 'Admission', icon: 'fa-pen-nib', booksCount: 42 },
+            { id: 'cat-4', name: 'Class 6–10', icon: 'fa-book', booksCount: 31 },
+            { id: 'cat-5', name: 'University', icon: 'fa-university', booksCount: 20 }
+        ];
+
+        let demoReports = [
+            {
+                id: 'RPT-DEMO-01',
+                reporter: 'নুসরাত জাহান (Demo)',
+                target: 'BK-DEMO-03 (HSC ICT সহায়িকা)',
+                reason: 'বইয়ের অবস্থার বর্ণনা যাচাইয়ের অনুরোধ (Demo)',
+                date: '2026-11-28',
+                status: 'Pending',
+                notes: 'Demo note: Firebase যুক্ত হলে রিয়েল রিপোর্ট নোট সংরক্ষিত হবে।'
+            },
+            {
+                id: 'RPT-DEMO-02',
+                reporter: 'সাদিয়া ইসলাম (Demo)',
+                target: 'USR-DEMO-103 (তানভীর হাসান)',
+                reason: 'লিস্টিং তথ্য অসম্পূর্ণ থাকার অভিযোগ (Demo)',
+                date: '2026-11-29',
+                status: 'Under Review',
+                notes: 'Demo review note placeholder.'
+            }
+        ];
+
+        const PERMISSION_MATRIX_ROWS = [
+            { perm: 'Dashboard access', superAdmin: true, admin: true, moderator: true, support: true },
+            { perm: 'User viewing', superAdmin: true, admin: true, moderator: true, support: true },
+            { perm: 'User moderation', superAdmin: true, admin: true, moderator: true, support: false },
+            { perm: 'Seller management', superAdmin: true, admin: true, moderator: true, support: false },
+            { perm: 'Book moderation', superAdmin: true, admin: true, moderator: true, support: false },
+            { perm: 'Reports management', superAdmin: true, admin: true, moderator: true, support: true },
+            { perm: 'Individual messaging', superAdmin: true, admin: true, moderator: false, support: true },
+            { perm: 'Broadcast messaging', superAdmin: true, admin: true, moderator: false, support: false },
+            { perm: 'Analytics access', superAdmin: true, admin: true, moderator: true, support: false },
+            { perm: 'Admin management', superAdmin: true, admin: false, moderator: false, support: false },
+            { perm: 'Platform settings', superAdmin: true, admin: false, moderator: false, support: false }
+        ];
+
+        let demoActivityLogs = [
+            {
+                adminName: 'Demo Super Admin',
+                adminRole: 'Super Admin',
+                actionType: 'Moderation',
+                target: 'USR-DEMO-103',
+                dateTime: '2026-11-30 14:20',
+                details: 'ডেমো পর্যালোচনা রেকর্ড (Demo Example)'
+            },
+            {
+                adminName: 'Demo Moderator',
+                adminRole: 'Moderator',
+                actionType: 'Listing',
+                target: 'BK-DEMO-02',
+                dateTime: '2026-11-30 16:05',
+                details: 'ডেমো পেন্ডিং লিস্টিং যাচাই নোট (Demo Example)'
+            },
+            {
+                adminName: 'Demo Support',
+                adminRole: 'Support',
+                actionType: 'Messaging',
+                target: 'USR-DEMO-104',
+                dateTime: '2026-12-01 10:15',
+                details: 'ডেমো সাপোর্ট বার্তা প্রিভিউ (Demo Example)'
+            }
+        ];
+
+        let demoBroadcastHistory = [
+            {
+                subject: 'Student Corner ডেমো আপডেট (Demo)',
+                audience: 'All Users',
+                recipientsCount: 120,
+                dateTime: '2026-11-29 18:00'
+            }
+        ];
+
+        let demoNotifications = [
+            {
+                id: 'NTF-DEMO-1',
+                title: 'নিরাপদ লেনদেনের সতর্কতা (Demo)',
+                message: 'ক্রেতা ও বিক্রেতা নিজ দায়িত্বে তথ্য যাচাই করুন।',
+                audience: 'All Users',
+                date: '2026-11-30',
+                status: 'Demo Draft'
+            }
+        ];
+
+        // ================= UI STATE =================
+        let activeSectionId = 'dashboard';
+        let userPage = 1;
+        const usersPerPage = 4;
+        let indivMessageThreads = {};
+        let lastFocusedElement = null;
+
+        const toastEl = document.getElementById('adminToast');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = String(msg || '');
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2400);
+        }
+
+        function createStatusBadge(statusText) {
+            const span = document.createElement('span');
+            const lower = String(statusText || '').toLowerCase();
+            let cls = 'active';
+            if (lower.includes('suspend') || lower.includes('disabl') || lower.includes('reject')) cls = 'suspended';
+            else if (lower.includes('pend') || lower.includes('review')) cls = 'pending';
+            else if (lower.includes('resolv') || lower.includes('sold')) cls = 'resolved';
+            span.className = `status-badge ${cls}`;
+            span.textContent = statusText;
+            return span;
+        }
+
+        // ================= MODAL HELPER =================
+        const detailModal = document.getElementById('adminDetailModal');
+        const modalTitleEl = document.getElementById('adminModalTitle');
+        const modalBodyEl = document.getElementById('adminModalBody');
+        const modalFooterEl = document.getElementById('adminModalFooter');
+
+        function openAdminModal(title, contentNodesOrFn, customFooterButtons = null) {
+            lastFocusedElement = document.activeElement;
+            modalTitleEl.textContent = title;
+            modalBodyEl.replaceChildren();
+
+            if (typeof contentNodesOrFn === 'function') {
+                contentNodesOrFn(modalBodyEl);
+            } else if (Array.isArray(contentNodesOrFn)) {
+                contentNodesOrFn.forEach((n) => modalBodyEl.appendChild(n));
+            } else if (contentNodesOrFn instanceof Node) {
+                modalBodyEl.appendChild(contentNodesOrFn);
+            }
+
+            modalFooterEl.replaceChildren();
+            if (Array.isArray(customFooterButtons) && customFooterButtons.length > 0) {
+                customFooterButtons.forEach((btn) => modalFooterEl.appendChild(btn));
+            } else {
+                const closeBtn = document.createElement('button');
+                closeBtn.type = 'button';
+                closeBtn.className = 'btn btn-primary';
+                closeBtn.textContent = 'বন্ধ করুন';
+                closeBtn.addEventListener('click', closeAdminModal);
+                modalFooterEl.appendChild(closeBtn);
+            }
+
+            detailModal.classList.add('open');
+            document.getElementById('closeAdminModalBtn').focus();
+        }
+
+        function closeAdminModal() {
+            detailModal.classList.remove('open');
+            if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
+                lastFocusedElement.focus();
+            }
+        }
+
+        document.getElementById('closeAdminModalBtn').addEventListener('click', closeAdminModal);
+        detailModal.addEventListener('click', (e) => {
+            if (e.target === detailModal) closeAdminModal();
+        });
+
+        function confirmDemoAction(title, message, onConfirm) {
+            const cancelBtn = document.createElement('button');
+            cancelBtn.type = 'button';
+            cancelBtn.className = 'btn';
+            cancelBtn.textContent = 'বাতিল';
+            cancelBtn.addEventListener('click', closeAdminModal);
+
+            const okBtn = document.createElement('button');
+            okBtn.type = 'button';
+            okBtn.className = 'btn btn-primary';
+            okBtn.textContent = 'নিশ্চিত করুন (Demo)';
+            okBtn.addEventListener('click', () => {
+                closeAdminModal();
+                if (typeof onConfirm === 'function') onConfirm();
+            });
+
+            const p = document.createElement('p');
+            p.textContent = message;
+
+            openAdminModal(title, p, [cancelBtn, okBtn]);
+        }
+
+        // ================= SIDEBAR & TOP NAVBAR NAVIGATION =================
+        const sidebarEl = document.getElementById('adminSidebar');
+        const workspaceEl = document.getElementById('mainWorkspace');
+        const backdropEl = document.getElementById('sidebarBackdrop');
+        const navTitleEl = document.getElementById('navbarPageTitle');
+        const profileDropdown = document.getElementById('adminProfileDropdown');
+
+        function setActiveSection(sectionKey) {
+            const targetSection = document.getElementById(`section-${sectionKey}`);
+            if (!targetSection) return;
+            activeSectionId = sectionKey;
+
+            document.querySelectorAll('.admin-section').forEach((sec) => sec.classList.remove('active'));
+            targetSection.classList.add('active');
+
+            document.querySelectorAll('.sidebar-nav-btn').forEach((btn) => {
+                const isMatch = btn.getAttribute('data-section') === sectionKey;
+                btn.classList.toggle('active', isMatch);
+                if (isMatch) {
+                    const labelSpan = btn.querySelector('span');
+                    if (labelSpan) navTitleEl.textContent = labelSpan.textContent;
+                }
+            });
+
+            if (window.innerWidth < 1024) {
+                sidebarEl.classList.remove('open');
+                backdropEl.classList.remove('open');
+            }
+            profileDropdown.classList.remove('open');
+        }
+
+        document.querySelectorAll('.sidebar-nav-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                setActiveSection(btn.getAttribute('data-section'));
+            });
+        });
+
+        document.querySelectorAll('[data-nav-target]').forEach((el) => {
+            el.addEventListener('click', () => {
+                setActiveSection(el.getAttribute('data-nav-target'));
+            });
+        });
+
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+            if (window.innerWidth < 1024) {
+                const isOpen = sidebarEl.classList.toggle('open');
+                backdropEl.classList.toggle('open', isOpen);
+            } else {
+                const isCollapsed = sidebarEl.classList.toggle('collapsed');
+                workspaceEl.classList.toggle('expanded', isCollapsed);
+            }
+        });
+
+        backdropEl.addEventListener('click', () => {
+            sidebarEl.classList.remove('open');
+            backdropEl.classList.remove('open');
+        });
+
+        document.getElementById('adminProfileMenuBtn').addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = profileDropdown.classList.toggle('open');
+            e.currentTarget.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!profileDropdown.contains(e.target) && !document.getElementById('adminProfileMenuBtn').contains(e.target)) {
+                profileDropdown.classList.remove('open');
+            }
+        });
+
+        document.getElementById('topNotifBtn').addEventListener('click', () => {
+            setActiveSection('notifications');
+            showToast('Notifications বিভাগ খোলা হয়েছে (Demo)');
+        });
+
+        function handleLogoutPlaceholder() {
+            showToast('Logout visual placeholder — Auth এখনো সংযুক্ত নয়');
+        }
+        document.getElementById('sidebarLogoutPlaceholder').addEventListener('click', handleLogoutPlaceholder);
+        document.getElementById('dropdownLogoutPlaceholder').addEventListener('click', handleLogoutPlaceholder);
+
+        document.getElementById('globalAdminSearch').addEventListener('input', (e) => {
+            const q = e.target.value.trim();
+            if (q && activeSectionId === 'users') {
+                document.getElementById('userSearchText').value = q;
+                userPage = 1;
+                renderUsersTable();
+            } else if (q && activeSectionId === 'books') {
+                document.getElementById('bookMgmtSearch').value = q;
+                renderBooksMgmtTable();
+            }
+        });
+
+        // ================= RENDER DASHBOARD OVERVIEW =================
+        function renderBarChart(containerId, items, barColorClass = '') {
+            const container = document.getElementById(containerId);
+            container.replaceChildren();
+            items.forEach((it) => {
+                const wrap = document.createElement('div');
+                const meta = document.createElement('div');
+                meta.className = 'bar-item-meta';
+                const l = document.createElement('span');
+                l.textContent = it.label;
+                const r = document.createElement('span');
+                r.textContent = `${it.count} (Demo)`;
+                meta.appendChild(l);
+                meta.appendChild(r);
+
+                const track = document.createElement('div');
+                track.className = 'bar-track';
+                const fill = document.createElement('div');
+                fill.className = `bar-fill ${barColorClass}`.trim();
+                fill.style.width = `${Math.max(5, Math.min(100, it.pct))}%`;
+                track.appendChild(fill);
+
+                wrap.appendChild(meta);
+                wrap.appendChild(track);
+                container.appendChild(wrap);
+            });
+        }
+
+        function renderDashboardOverview() {
+            const statsGrid = document.getElementById('overviewStatsGrid');
+            statsGrid.replaceChildren();
+
+            DEMO_DASHBOARD_STATS.forEach((st) => {
+                const box = document.createElement('div');
+                box.className = 'stat-box';
+                const top = document.createElement('div');
+                top.className = 'stat-top';
+                const lbl = document.createElement('span');
+                lbl.className = 'stat-label';
+                lbl.textContent = st.label;
+                const ic = document.createElement('span');
+                ic.className = 'stat-icon';
+                ic.innerHTML = `<i class="fa-solid ${st.icon}" aria-hidden="true"></i>`;
+                top.appendChild(lbl);
+                top.appendChild(ic);
+
+                const num = document.createElement('div');
+                num.className = 'stat-num';
+                num.textContent = st.value;
+
+                const tag = document.createElement('span');
+                tag.className = 'stat-demo-note';
+                tag.textContent = 'DEMO DATA';
+
+                box.appendChild(top);
+                box.appendChild(num);
+                box.appendChild(tag);
+                statsGrid.appendChild(box);
+            });
+
+            renderBarChart('regChartBars', DEMO_REG_CHART, '');
+            renderBarChart('listingChartBars', DEMO_LISTING_CHART, 'gold');
+            renderBarChart('roleChartBars', DEMO_ROLE_CHART, 'maroon');
+
+            // Recent Registrations
+            const regBox = document.getElementById('overviewRecentRegistrations');
+            regBox.replaceChildren();
+            DEMO_USERS.slice(0, 3).forEach((u) => {
+                const p = document.createElement('div');
+                p.className = 'preview-box';
+                p.style.marginBottom = '7px';
+                p.textContent = `${u.name} • ${u.district} (${u.regDate}) — DEMO DATA`;
+                regBox.appendChild(p);
+            });
+
+            // Recent Admin Activities
+            const actBox = document.getElementById('overviewRecentActivities');
+            actBox.replaceChildren();
+            demoActivityLogs.slice(0, 3).forEach((a) => {
+                const p = document.createElement('div');
+                p.className = 'preview-box';
+                p.style.marginBottom = '7px';
+                p.textContent = `${a.adminName}: ${a.details} — DEMO DATA`;
+                actBox.appendChild(p);
+            });
+
+            // Recent Reports
+            const repBox = document.getElementById('overviewRecentReports');
+            repBox.replaceChildren();
+            demoReports.slice(0, 3).forEach((r) => {
+                const p = document.createElement('div');
+                p.className = 'preview-box';
+                p.style.marginBottom = '7px';
+                p.textContent = `${r.id}: ${r.reason} [${r.status}] — DEMO DATA`;
+                repBox.appendChild(p);
+            });
+        }
+
+        // ================= RENDER USER MANAGEMENT =================
+        function getFilteredUsers() {
+            const q = document.getElementById('userSearchText').value.trim().toLowerCase();
+            const typeVal = document.getElementById('userTypeFilter').value;
+            const statusVal = document.getElementById('userStatusFilter').value;
+            const distVal = document.getElementById('userDistrictFilter').value;
+            const dateFrom = document.getElementById('userRegDateFilter').value;
+
+            return DEMO_USERS.filter((u) => {
+                const matchSearch = !q ||
+                    u.name.toLowerCase().includes(q) ||
+                    u.uid.toLowerCase().includes(q) ||
+                    u.email.toLowerCase().includes(q) ||
+                    u.phone.toLowerCase().includes(q);
+                const matchType = typeVal === 'ALL' || u.userType === typeVal;
+                const matchStatus = statusVal === 'ALL' || u.status === statusVal;
+                const matchDist = distVal === 'ALL' || u.district === distVal;
+                const matchDate = !dateFrom || u.regDate >= dateFrom;
+                return matchSearch && matchType && matchStatus && matchDist && matchDate;
+            });
+        }
+
+        function openUserDetailsModal(user) {
+            openAdminModal(`User Details — ${user.name} (Demo)`, (body) => {
+                const info = document.createElement('div');
+                info.className = 'preview-box';
+                info.innerHTML = `
+                    <div><strong>User ID:</strong> ${user.uid}</div>
+                    <div><strong>Email:</strong> ${user.email}</div>
+                    <div><strong>User Type:</strong> ${user.userType}</div>
+                    <div><strong>District:</strong> ${user.district} (${user.upazila})</div>
+                    <div><strong>Registration Date:</strong> ${user.regDate}</div>
+                    <div><strong>Account Status:</strong> ${user.status}</div>
+                `;
+
+                const summary = document.createElement('div');
+                summary.className = 'preview-box';
+                summary.innerHTML = `
+                    <div><strong>Activity Summary (Demo):</strong> Listings: ${user.listingsCount}, Saved: ${user.savedCount}, Recent Views: ${user.recentViewsCount}</div>
+                    <div style="margin-top:4px;"><strong>Warning History Placeholder:</strong> কোনো ডেমো ওয়ার্নিং রেকর্ড নেই</div>
+                    <div style="margin-top:4px;"><strong>Admin Action History Placeholder:</strong> UI Preview Mode (Firebase সংযুক্ত নয়)</div>
+                `;
+
+                body.appendChild(info);
+                body.appendChild(summary);
+            });
+        }
+
+        function renderUsersTable() {
+            const tbody = document.getElementById('usersTableBody');
+            tbody.replaceChildren();
+
+            const filtered = getFilteredUsers();
+            const totalPages = Math.max(1, Math.ceil(filtered.length / usersPerPage));
+            if (userPage > totalPages) userPage = totalPages;
+
+            const startIdx = (userPage - 1) * usersPerPage;
+            const pageItems = filtered.slice(startIdx, startIdx + usersPerPage);
+
+            if (pageItems.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 9;
+                td.className = 'empty-state';
+                td.textContent = 'ফিল্টার অনুযায়ী কোনো ডেমো ইউজার পাওয়া যায়নি।';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+            } else {
+                pageItems.forEach((u) => {
+                    const tr = document.createElement('tr');
+
+                    const tdProf = document.createElement('td');
+                    tdProf.innerHTML = `<span class="admin-avatar-sm">${u.name.charAt(0)}</span>`;
+
+                    const tdName = document.createElement('td');
+                    tdName.textContent = u.name;
+
+                    const tdUid = document.createElement('td');
+                    tdUid.textContent = u.uid;
+
+                    const tdEmail = document.createElement('td');
+                    tdEmail.textContent = u.email;
+
+                    const tdType = document.createElement('td');
+                    tdType.textContent = u.userType;
+
+                    const tdDist = document.createElement('td');
+                    tdDist.textContent = u.district;
+
+                    const tdDate = document.createElement('td');
+                    tdDate.textContent = u.regDate;
+
+                    const tdStatus = document.createElement('td');
+                    tdStatus.appendChild(createStatusBadge(u.status));
+
+                    const tdActions = document.createElement('td');
+                    const actGroup = document.createElement('div');
+                    actGroup.className = 'action-cell-group';
+
+                    const viewBtn = document.createElement('button');
+                    viewBtn.type = 'button';
+                    viewBtn.className = 'btn';
+                    viewBtn.textContent = 'View Profile';
+                    viewBtn.addEventListener('click', () => openUserDetailsModal(u));
+
+                    const msgBtn = document.createElement('button');
+                    msgBtn.type = 'button';
+                    msgBtn.className = 'btn';
+                    msgBtn.textContent = 'Send Message';
+                    msgBtn.addEventListener('click', () => {
+                        setActiveSection('messaging');
+                        document.getElementById('indivUserSelect').value = u.uid;
+                        renderIndividualUserPreview();
+                        showToast(`${u.name} নির্বাচিত হয়েছে (Demo Messaging)`);
+                    });
+
+                    const warnBtn = document.createElement('button');
+                    warnBtn.type = 'button';
+                    warnBtn.className = 'btn';
+                    warnBtn.textContent = 'Issue Warning';
+                    warnBtn.addEventListener('click', () => {
+                        confirmDemoAction('Issue Warning (Demo)', `${u.name}-কে ডেমো ওয়ার্নিং দিতে চান? (প্রকৃত অ্যাকাউন্ট পরিবর্তন হবে না)`, () => {
+                            showToast(`Demo Warning প্রিভিউ সম্পন্ন: ${u.name}`);
+                        });
+                    });
+
+                    const suspBtn = document.createElement('button');
+                    suspBtn.type = 'button';
+                    suspBtn.className = 'btn btn-danger';
+                    suspBtn.textContent = 'Suspend';
+                    suspBtn.addEventListener('click', () => {
+                        confirmDemoAction('Suspend Account (Demo)', `${u.name}-এর অ্যাকাউন্ট Suspend প্রিভিউ নিশ্চিত করুন। (রিয়েল সাসপেনশন হয় না)`, () => {
+                            showToast(`Demo Suspend প্রিভিউ: ${u.name}`);
+                        });
+                    });
+
+                    const reinBtn = document.createElement('button');
+                    reinBtn.type = 'button';
+                    reinBtn.className = 'btn';
+                    reinBtn.textContent = 'Reinstate';
+                    reinBtn.addEventListener('click', () => {
+                        confirmDemoAction('Reinstate Account (Demo)', `${u.name}-এর অ্যাকাউন্ট Reinstate প্রিভিউ নিশ্চিত করুন।`, () => {
+                            showToast(`Demo Reinstate প্রিভিউ: ${u.name}`);
+                        });
+                    });
+
+                    const disBtn = document.createElement('button');
+                    disBtn.type = 'button';
+                    disBtn.className = 'btn btn-danger';
+                    disBtn.textContent = 'Disable';
+                    disBtn.addEventListener('click', () => {
+                        confirmDemoAction('Disable Account (Demo)', `${u.name}-এর অ্যাকাউন্ট Disable প্রিভিউ নিশ্চিত করুন।`, () => {
+                            showToast(`Demo Disable প্রিভিউ: ${u.name}`);
+                        });
+                    });
+
+                    actGroup.append(viewBtn, msgBtn, warnBtn, suspBtn, reinBtn, disBtn);
+                    tdActions.appendChild(actGroup);
+
+                    tr.append(tdProf, tdName, tdUid, tdEmail, tdType, tdDist, tdDate, tdStatus, tdActions);
+                    tbody.appendChild(tr);
+                });
+            }
+
+            document.getElementById('usersPaginationInfo').textContent =
+                `Page ${userPage} of ${totalPages} • মোট ডেমো রেকর্ড: ${filtered.length}`;
+        }
+
+        ['userSearchText', 'userTypeFilter', 'userStatusFilter', 'userDistrictFilter', 'userRegDateFilter'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', () => {
+                userPage = 1;
+                renderUsersTable();
+            });
+            document.getElementById(id).addEventListener('change', () => {
+                userPage = 1;
+                renderUsersTable();
+            });
+        });
+
+        document.getElementById('resetUserFiltersBtn').addEventListener('click', () => {
+            document.getElementById('userSearchText').value = '';
+            document.getElementById('userTypeFilter').value = 'ALL';
+            document.getElementById('userStatusFilter').value = 'ALL';
+            document.getElementById('userDistrictFilter').value = 'ALL';
+            document.getElementById('userRegDateFilter').value = '';
+            userPage = 1;
+            renderUsersTable();
+        });
+
+        document.getElementById('userPrevPageBtn').addEventListener('click', () => {
+            if (userPage > 1) {
+                userPage--;
+                renderUsersTable();
+            }
+        });
+
+        document.getElementById('userNextPageBtn').addEventListener('click', () => {
+            const totalPages = Math.max(1, Math.ceil(getFilteredUsers().length / usersPerPage));
+            if (userPage < totalPages) {
+                userPage++;
+                renderUsersTable();
+            }
+        });
+
+        // ================= RENDER SELLER & BUYER MANAGEMENT =================
+        function renderSellersSection() {
+            const q = document.getElementById('sellerSearchInput').value.trim().toLowerCase();
+            const dist = document.getElementById('sellerDistrictFilter').value;
+            const st = document.getElementById('sellerStatusFilter').value;
+
+            const sellers = DEMO_USERS.filter((u) => u.userType === 'Seller' || u.userType === 'Both').filter((s) => {
+                const matchQ = !q || s.name.toLowerCase().includes(q) || s.uid.toLowerCase().includes(q);
+                const matchD = dist === 'ALL' || s.district === dist;
+                const matchS = st === 'ALL' || s.status === st;
+                return matchQ && matchD && matchS;
+            });
+
+            const container = document.getElementById('sellersListContainer');
+            container.replaceChildren();
+
+            if (sellers.length === 0) {
+                container.innerHTML = '<div class="empty-state">কোনো ডেমো সেলার পাওয়া যায়নি।</div>';
+                return;
+            }
+
+            sellers.forEach((s) => {
+                const card = document.createElement('div');
+                card.className = 'preview-box';
+                const sellerBooks = DEMO_BOOKS.filter((b) => b.seller === s.name);
+
+                const head = document.createElement('div');
+                head.style.cssText = 'display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;';
+                const title = document.createElement('strong');
+                title.style.fontSize = '14px';
+                title.style.color = 'var(--dark-green)';
+                title.textContent = `${s.name} (${s.uid})`;
+                head.appendChild(title);
+                head.appendChild(createStatusBadge(s.status));
+
+                const meta = document.createElement('div');
+                meta.textContent = `জেলা: ${s.district} • Verification: ${s.verifiedSeller} • Published Books: ${sellerBooks.length} (Demo)`;
+
+                const acts = document.createElement('div');
+                acts.style.cssText = 'margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;';
+
+                const contactBtn = document.createElement('button');
+                contactBtn.type = 'button';
+                contactBtn.className = 'btn btn-primary';
+                contactBtn.textContent = 'Contact Seller (Demo)';
+                contactBtn.addEventListener('click', () => {
+                    setActiveSection('messaging');
+                    document.getElementById('indivUserSelect').value = s.uid;
+                    renderIndividualUserPreview();
+                    showToast(`${s.name}-এর সাথে মেসেজ UI খোলা হয়েছে`);
+                });
+
+                acts.appendChild(contactBtn);
+                card.append(head, meta, acts);
+                container.appendChild(card);
+            });
+        }
+
+        ['sellerSearchInput', 'sellerDistrictFilter', 'sellerStatusFilter'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', renderSellersSection);
+            document.getElementById(id).addEventListener('change', renderSellersSection);
+        });
+
+        function renderBuyersSection() {
+            const q = document.getElementById('buyerSearchInput').value.trim().toLowerCase();
+            const dist = document.getElementById('buyerDistrictFilter').value;
+
+            const buyers = DEMO_USERS.filter((u) => u.userType === 'Buyer' || u.userType === 'Both').filter((b) => {
+                const matchQ = !q || b.name.toLowerCase().includes(q) || b.uid.toLowerCase().includes(q);
+                const matchD = dist === 'ALL' || b.district === dist;
+                return matchQ && matchD;
+            });
+
+            const tbody = document.getElementById('buyersTableBody');
+            tbody.replaceChildren();
+
+            if (buyers.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 7;
+                td.className = 'empty-state';
+                td.textContent = 'কোনো ডেমো বায়ার পাওয়া যায়নি।';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            buyers.forEach((b) => {
+                const tr = document.createElement('tr');
+                const tdName = document.createElement('td');
+                tdName.textContent = `${b.name} (${b.uid})`;
+
+                const tdDist = document.createElement('td');
+                tdDist.textContent = b.district;
+
+                const tdDate = document.createElement('td');
+                tdDate.textContent = b.regDate;
+
+                const tdSt = document.createElement('td');
+                tdSt.appendChild(createStatusBadge(b.status));
+
+                const tdSaved = document.createElement('td');
+                tdSaved.textContent = `Saved: ${b.savedCount} (Demo Placeholder)`;
+
+                const tdViewed = document.createElement('td');
+                tdViewed.textContent = `Viewed: ${b.recentViewsCount} (Demo Placeholder)`;
+
+                const tdAct = document.createElement('td');
+                const cBtn = document.createElement('button');
+                cBtn.type = 'button';
+                cBtn.className = 'btn';
+                cBtn.textContent = 'Contact Buyer';
+                cBtn.addEventListener('click', () => {
+                    setActiveSection('messaging');
+                    document.getElementById('indivUserSelect').value = b.uid;
+                    renderIndividualUserPreview();
+                    showToast(`${b.name} মেসেজিংয়ে যুক্ত হয়েছে (Demo)`);
+                });
+                tdAct.appendChild(cBtn);
+
+                tr.append(tdName, tdDist, tdDate, tdSt, tdSaved, tdViewed, tdAct);
+                tbody.appendChild(tr);
+            });
+        }
+
+        ['buyerSearchInput', 'buyerDistrictFilter'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', renderBuyersSection);
+            document.getElementById(id).addEventListener('change', renderBuyersSection);
+        });
+
+        // ================= RENDER BOOK MANAGEMENT =================
+        function renderBooksMgmtTable() {
+            const q = document.getElementById('bookMgmtSearch').value.trim().toLowerCase();
+            const cat = document.getElementById('bookMgmtCategory').value;
+            const cond = document.getElementById('bookMgmtCondition').value;
+            const st = document.getElementById('bookMgmtStatus').value;
+
+            const filtered = DEMO_BOOKS.filter((bk) => {
+                const matchQ = !q || bk.title.toLowerCase().includes(q) || bk.seller.toLowerCase().includes(q);
+                const matchCat = cat === 'ALL' || bk.category === cat;
+                const matchCond = cond === 'ALL' || bk.condition === cond;
+                const matchSt = st === 'ALL' || bk.status === st;
+                return matchQ && matchCat && matchCond && matchSt;
+            });
+
+            const tbody = document.getElementById('booksMgmtTableBody');
+            tbody.replaceChildren();
+
+            if (filtered.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 7;
+                td.className = 'empty-state';
+                td.textContent = 'কোনো ডেমো বই পাওয়া যায়নি।';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            filtered.forEach((bk) => {
+                const tr = document.createElement('tr');
+                const tdTitle = document.createElement('td');
+                tdTitle.textContent = `${bk.title} (${bk.id})`;
+
+                const tdSeller = document.createElement('td');
+                tdSeller.textContent = bk.seller;
+
+                const tdCat = document.createElement('td');
+                tdCat.textContent = bk.category;
+
+                const tdCond = document.createElement('td');
+                tdCond.textContent = bk.condition;
+
+                const tdPrice = document.createElement('td');
+                tdPrice.textContent = bk.price;
+
+                const tdStatus = document.createElement('td');
+                tdStatus.appendChild(createStatusBadge(bk.status));
+
+                const tdActions = document.createElement('td');
+                const grp = document.createElement('div');
+                grp.className = 'action-cell-group';
+
+                const viewBtn = document.createElement('button');
+                viewBtn.type = 'button';
+                viewBtn.className = 'btn';
+                viewBtn.textContent = 'View Book';
+                viewBtn.addEventListener('click', () => {
+                    const p = document.createElement('div');
+                    p.className = 'preview-box';
+                    p.textContent = `${bk.title} • Seller: ${bk.seller} • Category: ${bk.category} • Price: ${bk.price} • Status: ${bk.status} (Demo)`;
+                    openAdminModal('Book Details (Demo)', p);
+                });
+
+                const appBtn = document.createElement('button');
+                appBtn.type = 'button';
+                appBtn.className = 'btn';
+                appBtn.textContent = 'Approve';
+                appBtn.addEventListener('click', () => {
+                    confirmDemoAction('Approve Listing (Demo)', `"${bk.title}" লিস্টিং অনুমোদন প্রিভিউ নিশ্চিত করুন।`, () => {
+                        bk.status = 'Available';
+                        renderBooksMgmtTable();
+                        showToast('Demo Approve প্রিভিউ সম্পন্ন');
+                    });
+                });
+
+                const rejBtn = document.createElement('button');
+                rejBtn.type = 'button';
+                rejBtn.className = 'btn';
+                rejBtn.textContent = 'Reject';
+                rejBtn.addEventListener('click', () => {
+                    confirmDemoAction('Reject Listing (Demo)', `"${bk.title}" লিস্টিং Reject প্রিভিউ নিশ্চিত করুন।`, () => {
+                        bk.status = 'Rejected';
+                        renderBooksMgmtTable();
+                        showToast('Demo Reject প্রিভিউ সম্পন্ন');
+                    });
+                });
+
+                const soldBtn = document.createElement('button');
+                soldBtn.type = 'button';
+                soldBtn.className = 'btn';
+                soldBtn.textContent = 'Mark as Sold';
+                soldBtn.addEventListener('click', () => {
+                    confirmDemoAction('Mark as Sold (Demo)', `"${bk.title}"-কে Sold মার্ক প্রিভিউ নিশ্চিত করুন।`, () => {
+                        bk.status = 'Sold';
+                        renderBooksMgmtTable();
+                        showToast('Demo Sold মার্ক সম্পন্ন');
+                    });
+                });
+
+                const remBtn = document.createElement('button');
+                remBtn.type = 'button';
+                remBtn.className = 'btn btn-danger';
+                remBtn.textContent = 'Remove';
+                remBtn.addEventListener('click', () => {
+                    confirmDemoAction('Remove Listing (Demo)', `"${bk.title}" লিস্টিং অপসারণ প্রিভিউ নিশ্চিত করুন।`, () => {
+                        const idx = DEMO_BOOKS.findIndex((x) => x.id === bk.id);
+                        if (idx >= 0) DEMO_BOOKS.splice(idx, 1);
+                        renderBooksMgmtTable();
+                        showToast('Demo Listing তালিকা থেকে সরানো হয়েছে');
+                    });
+                });
+
+                grp.append(viewBtn, appBtn, rejBtn, soldBtn, remBtn);
+                tdActions.appendChild(grp);
+
+                tr.append(tdTitle, tdSeller, tdCat, tdCond, tdPrice, tdStatus, tdActions);
+                tbody.appendChild(tr);
+            });
+        }
+
+        ['bookMgmtSearch', 'bookMgmtCategory', 'bookMgmtCondition', 'bookMgmtStatus'].forEach((id) => {
+            document.getElementById(id).addEventListener('input', renderBooksMgmtTable);
+            document.getElementById(id).addEventListener('change', renderBooksMgmtTable);
+        });
+
+        // ================= RENDER CATEGORIES =================
+        function renderCategoriesTable() {
+            const tbody = document.getElementById('categoriesTableBody');
+            tbody.replaceChildren();
+
+            demoCategories.forEach((cat) => {
+                const tr = document.createElement('tr');
+                const tdIc = document.createElement('td');
+                tdIc.innerHTML = `<i class="fa-solid ${cat.icon || 'fa-book'}" style="color:var(--dark-green);" aria-hidden="true"></i>`;
+
+                const tdName = document.createElement('td');
+                tdName.textContent = cat.name;
+
+                const tdCnt = document.createElement('td');
+                tdCnt.textContent = `${cat.booksCount} (Demo)`;
+
+                const tdAct = document.createElement('td');
+                const grp = document.createElement('div');
+                grp.className = 'action-cell-group';
+
+                const editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'btn';
+                editBtn.textContent = 'Edit';
+                editBtn.addEventListener('click', () => {
+                    document.getElementById('editingCategoryId').value = cat.id;
+                    document.getElementById('catNameInput').value = cat.name;
+                    document.getElementById('catIconInput').value = cat.icon || '';
+                    document.getElementById('saveCategoryBtn').textContent = 'Update Category (Demo)';
+                    document.getElementById('cancelCategoryEditBtn').style.display = 'inline-flex';
+                });
+
+                const delBtn = document.createElement('button');
+                delBtn.type = 'button';
+                delBtn.className = 'btn btn-danger';
+                delBtn.textContent = 'Delete';
+                delBtn.addEventListener('click', () => {
+                    confirmDemoAction('Delete Category (Demo)', `"${cat.name}" ক্যাটাগরি ডেমো তালিকা থেকে মুছতে চান?`, () => {
+                        demoCategories = demoCategories.filter((c) => c.id !== cat.id);
+                        renderCategoriesTable();
+                        showToast('Demo Category মুছে ফেলা হয়েছে');
+                    });
+                });
+
+                grp.append(editBtn, delBtn);
+                tdAct.appendChild(grp);
+                tr.append(tdIc, tdName, tdCnt, tdAct);
+                tbody.appendChild(tr);
+            });
+        }
+
+        document.getElementById('categoryForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const nameVal = document.getElementById('catNameInput').value.trim();
+            const iconVal = document.getElementById('catIconInput').value.trim() || 'fa-book';
+            const editId = document.getElementById('editingCategoryId').value;
+
+            if (!nameVal) {
+                showToast('Category Name লিখুন');
+                return;
+            }
+
+            if (editId) {
+                const found = demoCategories.find((c) => c.id === editId);
+                if (found) {
+                    found.name = nameVal;
+                    found.icon = iconVal;
+                }
+                showToast('Demo Category আপডেট হয়েছে (রিয়েল DB নয়)');
+            } else {
+                demoCategories.push({
+                    id: `cat-${Date.now()}`,
+                    name: nameVal,
+                    icon: iconVal,
+                    booksCount: 0
+                });
+                showToast('নতুন Demo Category যুক্ত হয়েছে (রিয়েল DB নয়)');
+            }
+
+            document.getElementById('editingCategoryId').value = '';
+            document.getElementById('catNameInput').value = '';
+            document.getElementById('catIconInput').value = '';
+            document.getElementById('saveCategoryBtn').textContent = 'Add Category (Demo)';
+            document.getElementById('cancelCategoryEditBtn').style.display = 'none';
+            renderCategoriesTable();
+        });
+
+        document.getElementById('cancelCategoryEditBtn').addEventListener('click', () => {
+            document.getElementById('editingCategoryId').value = '';
+            document.getElementById('catNameInput').value = '';
+            document.getElementById('catIconInput').value = '';
+            document.getElementById('saveCategoryBtn').textContent = 'Add Category (Demo)';
+            document.getElementById('cancelCategoryEditBtn').style.display = 'none';
+        });
+
+        // ================= RENDER REPORTS & COMPLAINTS =================
+        function renderReportsTable() {
+            const tbody = document.getElementById('reportsTableBody');
+            tbody.replaceChildren();
+
+            demoReports.forEach((rep) => {
+                const tr = document.createElement('tr');
+                const tdId = document.createElement('td');
+                tdId.textContent = rep.id;
+                const tdRep = document.createElement('td');
+                tdRep.textContent = rep.reporter;
+                const tdTgt = document.createElement('td');
+                tdTgt.textContent = rep.target;
+                const tdRsn = document.createElement('td');
+                tdRsn.textContent = rep.reason;
+                const tdDt = document.createElement('td');
+                tdDt.textContent = rep.date;
+                const tdSt = document.createElement('td');
+                tdSt.appendChild(createStatusBadge(rep.status));
+
+                const tdAct = document.createElement('td');
+                const grp = document.createElement('div');
+                grp.className = 'action-cell-group';
+
+                const viewBtn = document.createElement('button');
+                viewBtn.type = 'button';
+                viewBtn.className = 'btn';
+                viewBtn.textContent = 'View Report';
+                viewBtn.addEventListener('click', () => {
+                    const box = document.createElement('div');
+                    box.className = 'preview-box';
+                    box.innerHTML = `
+                        <div><strong>Report ID:</strong> ${rep.id}</div>
+                        <div><strong>Reporter:</strong> ${rep.reporter}</div>
+                        <div><strong>Target:</strong> ${rep.target}</div>
+                        <div><strong>Reason:</strong> ${rep.reason}</div>
+                        <div><strong>Status:</strong> ${rep.status}</div>
+                        <div style="margin-top:6px;"><strong>Notes Placeholder:</strong> ${rep.notes}</div>
+                    `;
+                    openAdminModal(`Report Details — ${rep.id} (Demo)`, box);
+                });
+
+                const revBtn = document.createElement('button');
+                revBtn.type = 'button';
+                revBtn.className = 'btn';
+                revBtn.textContent = 'Assign Review';
+                revBtn.addEventListener('click', () => {
+                    rep.status = 'Under Review';
+                    renderReportsTable();
+                    showToast(`${rep.id} Under Review (Demo)`);
+                });
+
+                const resBtn = document.createElement('button');
+                resBtn.type = 'button';
+                resBtn.className = 'btn';
+                resBtn.textContent = 'Resolve';
+                resBtn.addEventListener('click', () => {
+                    rep.status = 'Resolved';
+                    renderReportsTable();
+                    showToast(`${rep.id} Resolved (Demo)`);
+                });
+
+                const rejBtn = document.createElement('button');
+                rejBtn.type = 'button';
+                rejBtn.className = 'btn btn-danger';
+                rejBtn.textContent = 'Reject';
+                rejBtn.addEventListener('click', () => {
+                    rep.status = 'Rejected';
+                    renderReportsTable();
+                    showToast(`${rep.id} Rejected (Demo)`);
+                });
+
+                grp.append(viewBtn, revBtn, resBtn, rejBtn);
+                tdAct.appendChild(grp);
+                tr.append(tdId, tdRep, tdTgt, tdRsn, tdDt, tdSt, tdAct);
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ================= MESSAGING CENTER (INDIVIDUAL & BROADCAST — DEMO MODE) =================
+        function populateIndividualUserSelect() {
+            const q = document.getElementById('indivUserSearch').value.trim().toLowerCase();
+            const sel = document.getElementById('indivUserSelect');
+            sel.replaceChildren();
+
+            const matches = DEMO_USERS.filter((u) => !q || u.name.toLowerCase().includes(q) || u.uid.toLowerCase().includes(q));
+            matches.forEach((u) => {
+                const opt = document.createElement('option');
+                opt.value = u.uid;
+                opt.textContent = `${u.name} (${u.uid}) — ${u.district}`;
+                sel.appendChild(opt);
+            });
+            renderIndividualUserPreview();
+        }
+
+        function renderIndividualUserPreview() {
+            const uid = document.getElementById('indivUserSelect').value;
+            const user = DEMO_USERS.find((u) => u.uid === uid);
+            const prevBox = document.getElementById('indivUserPreview');
+            const histBox = document.getElementById('indivMessageHistory');
+
+            if (!user) {
+                prevBox.textContent = 'কোনো ইউজার নির্বাচন করা হয়নি।';
+                return;
+            }
+            prevBox.textContent = `নির্বাচিত: ${user.name} | UID: ${user.uid} | Type: ${user.userType} | জেলা: ${user.district}`;
+
+            const thread = indivMessageThreads[user.uid] || [];
+            histBox.replaceChildren();
+            if (thread.length === 0) {
+                histBox.innerHTML = '<div class="empty-state">এই ইউজারের জন্য এখনো কোনো Demo বার্তা নেই।</div>';
+            } else {
+                thread.forEach((m) => {
+                    const line = document.createElement('div');
+                    line.style.marginBottom = '6px';
+                    line.textContent = `[DEMO MODE] ${m.text} (${m.status})`;
+                    histBox.appendChild(line);
+                });
+            }
+        }
+
+        document.getElementById('indivUserSearch').addEventListener('input', populateIndividualUserSelect);
+        document.getElementById('indivUserSelect').addEventListener('change', renderIndividualUserPreview);
+
+        document.getElementById('indivSendBtn').addEventListener('click', () => {
+            const uid = document.getElementById('indivUserSelect').value;
+            const msgText = document.getElementById('indivMessageInput').value.trim();
+            if (!uid || !msgText) {
+                showToast('ইউজার এবং বার্তা লিখুন');
+                return;
+            }
+            if (!indivMessageThreads[uid]) indivMessageThreads[uid] = [];
+            indivMessageThreads[uid].unshift({ text: msgText, status: 'Simulated / Not Sent' });
+            document.getElementById('indivMessageInput').value = '';
+            document.getElementById('indivDeliveryStatus').textContent = 'Status: Simulated in DEMO MODE (Firebase সংযুক্ত নয়)';
+            renderIndividualUserPreview();
+            showToast('DEMO MODE: বার্তা বাস্তবে পাঠানো হয়নি');
+        });
+
+        function populateBroadcastCustomSelect() {
+            const dist = document.getElementById('bcastDistrictFilter').value;
+            const upz = document.getElementById('bcastUpazilaFilter').value.trim().toLowerCase();
+            const sel = document.getElementById('bcastCustomSelect');
+            sel.replaceChildren();
+
+            const list = DEMO_USERS.filter((u) => {
+                const matchD = !dist || u.district === dist;
+                const matchU = !upz || (u.upazila && u.upazila.toLowerCase().includes(upz));
+                return matchD && matchU;
+            });
+
+            list.forEach((u) => {
+                const opt = document.createElement('option');
+                opt.value = u.uid;
+                opt.textContent = `${u.name} • ${u.userType} • ${u.district}`;
+                sel.appendChild(opt);
+            });
+            updateBroadcastCountPreview();
+        }
+
+        function updateBroadcastCountPreview() {
+            const groups = Array.from(document.querySelectorAll('.bcast-group-chk:checked')).map((c) => c.value);
+            const selectedCustom = Array.from(document.getElementById('bcastCustomSelect').selectedOptions).length;
+            let baseCount = 0;
+            if (groups.includes('All Users')) baseCount = 120;
+            else {
+                if (groups.includes('All Sellers')) baseCount += 48;
+                if (groups.includes('All Buyers')) baseCount += 72;
+                if (groups.includes('Active Users') && baseCount === 0) baseCount = 104;
+            }
+            const totalPreview = Math.max(baseCount, selectedCustom);
+            document.getElementById('bcastRecipientPreview').innerHTML =
+                `আনুমানিক প্রাপক (DEMO MODE): <strong>${totalPreview} জন</strong>`;
+        }
+
+        document.querySelectorAll('.bcast-group-chk').forEach((c) => c.addEventListener('change', updateBroadcastCountPreview));
+        document.getElementById('bcastDistrictFilter').addEventListener('change', populateBroadcastCustomSelect);
+        document.getElementById('bcastUpazilaFilter').addEventListener('input', populateBroadcastCustomSelect);
+        document.getElementById('bcastCustomSelect').addEventListener('change', updateBroadcastCountPreview);
+
+        document.getElementById('bcastPreviewBtn').addEventListener('click', () => {
+            const subj = document.getElementById('bcastSubjectInput').value.trim() || '(বিষয় নেই)';
+            const body = document.getElementById('bcastBodyInput').value.trim() || '(বার্তা খালি)';
+            const box = document.getElementById('bcastLivePreview');
+            box.style.display = 'block';
+            box.textContent = `Preview [DEMO MODE] — Subject: ${subj} | Body: ${body}`;
+        });
+
+        document.getElementById('bcastSendBtn').addEventListener('click', () => {
+            const subj = document.getElementById('bcastSubjectInput').value.trim();
+            const body = document.getElementById('bcastBodyInput').value.trim();
+            if (!subj || !body) {
+                showToast('Subject এবং Message Body লিখুন');
+                return;
+            }
+            confirmDemoAction('Confirm Broadcast (DEMO MODE)', 'Firebase সংযুক্ত না থাকায় এটি শুধু Demo History-তে যুক্ত হবে। নিশ্চিত করবেন?', () => {
+                demoBroadcastHistory.unshift({
+                    subject: subj,
+                    audience: 'Selected Demo Audience',
+                    recipientsCount: 0,
+                    dateTime: 'Local Demo Preview'
+                });
+                document.getElementById('bcastSubjectInput').value = '';
+                document.getElementById('bcastBodyInput').value = '';
+                renderBroadcastHistory();
+                showToast('DEMO MODE: Broadcast পাঠানো হয়নি, হিস্ট্রিতে যুক্ত হয়েছে');
+            });
+        });
+
+        function renderBroadcastHistory() {
+            const container = document.getElementById('broadcastHistoryList');
+            container.replaceChildren();
+            if (demoBroadcastHistory.length === 0) {
+                container.innerHTML = '<div class="empty-state">কোনো Broadcast History নেই।</div>';
+                return;
+            }
+            demoBroadcastHistory.forEach((h) => {
+                const div = document.createElement('div');
+                div.className = 'preview-box';
+                div.style.marginBottom = '8px';
+                div.textContent = `${h.subject} • Audience: ${h.audience} • ${h.dateTime} (DEMO MODE)`;
+                container.appendChild(div);
+            });
+        }
+
+        // ================= RENDER NOTIFICATIONS =================
+        function renderNotificationsSection() {
+            const container = document.getElementById('notificationsListContainer');
+            container.replaceChildren();
+
+            demoNotifications.forEach((n) => {
+                const box = document.createElement('div');
+                box.className = 'preview-box';
+                box.style.marginBottom = '8px';
+                box.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; gap:8px;">
+                        <strong>${n.title}</strong>
+                        <span class="demo-mode-pill">${n.status}</span>
+                    </div>
+                    <div style="margin-top:4px;">${n.message}</div>
+                    <div style="margin-top:4px; font-size:11px; color:var(--text-secondary);">Audience: ${n.audience} • Date: ${n.date}</div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        document.getElementById('announcementForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const titleVal = document.getElementById('notifTitleInput').value.trim();
+            const audVal = document.getElementById('notifAudienceSelect').value;
+            const msgVal = document.getElementById('notifMessageInput').value.trim();
+
+            if (!titleVal || !msgVal) {
+                showToast('Title এবং Message লিখুন');
+                return;
+            }
+
+            demoNotifications.unshift({
+                id: `NTF-${Date.now()}`,
+                title: titleVal,
+                message: msgVal,
+                audience: audVal,
+                date: 'Local Demo',
+                status: 'Demo Only'
+            });
+            document.getElementById('notifTitleInput').value = '';
+            document.getElementById('notifMessageInput').value = '';
+            renderNotificationsSection();
+            showToast('Demo Notification যুক্ত হয়েছে (Live Push চালু নয়)');
+        });
+
+        // ================= RENDER ANALYTICS =================
+        function renderAnalyticsSection() {
+            renderBarChart('analyticsRegTrends', [
+                { label: 'Daily Registrations (Demo)', count: 18, pct: 60 },
+                { label: 'Weekly Registrations (Demo)', count: 86, pct: 75 },
+                { label: 'Monthly Registrations (Demo)', count: 120, pct: 90 }
+            ], '');
+
+            renderBarChart('analyticsCategoryTrends', DEMO_LISTING_CHART, 'gold');
+
+            renderBarChart('analyticsDistrictDist', [
+                { label: 'ঢাকা (Demo)', count: 44, pct: 80 },
+                { label: 'বরিশাল (Demo)', count: 32, pct: 62 },
+                { label: 'ভোলা (Demo)', count: 26, pct: 50 },
+                { label: 'চট্টগ্রাম (Demo)', count: 18, pct: 38 }
+            ], 'maroon');
+        }
+
+        // ================= RENDER ADMIN TEAM & ROLES =================
+        function renderPermissionMatrix() {
+            const tbody = document.getElementById('permissionMatrixBody');
+            tbody.replaceChildren();
+
+            PERMISSION_MATRIX_ROWS.forEach((row) => {
+                const tr = document.createElement('tr');
+                const tdPerm = document.createElement('td');
+                tdPerm.textContent = row.perm;
+
+                const makeCell = (allowed) => {
+                    const td = document.createElement('td');
+                    td.textContent = allowed ? '✓ Allowed' : '—';
+                    td.style.fontWeight = allowed ? '700' : '400';
+                    td.style.color = allowed ? 'var(--dark-green)' : 'var(--text-secondary)';
+                    return td;
+                };
+
+                tr.append(
+                    tdPerm,
+                    makeCell(row.superAdmin),
+                    makeCell(row.admin),
+                    makeCell(row.moderator),
+                    makeCell(row.support)
+                );
+                tbody.appendChild(tr);
+            });
+        }
+
+        // ================= RENDER ACTIVITY LOGS =================
+        function renderActivityLogsTable() {
+            const typeFilter = document.getElementById('logActionTypeFilter').value;
+            const roleFilter = document.getElementById('logAdminRoleFilter').value;
+            const dateFilter = document.getElementById('logDateFilter').value;
+
+            const filtered = demoActivityLogs.filter((lg) => {
+                const matchType = typeFilter === 'ALL' || lg.actionType === typeFilter;
+                const matchRole = roleFilter === 'ALL' || lg.adminRole === roleFilter;
+                const matchDate = !dateFilter || lg.dateTime.startsWith(dateFilter);
+                return matchType && matchRole && matchDate;
+            });
+
+            const tbody = document.getElementById('activityLogsTableBody');
+            tbody.replaceChildren();
+
+            if (filtered.length === 0) {
+                const tr = document.createElement('tr');
+                const td = document.createElement('td');
+                td.colSpan = 6;
+                td.className = 'empty-state';
+                td.textContent = 'কোনো Demo Activity Log পাওয়া যায়নি।';
+                tr.appendChild(td);
+                tbody.appendChild(tr);
+                return;
+            }
+
+            filtered.forEach((lg) => {
+                const tr = document.createElement('tr');
+                const c1 = document.createElement('td');
+                c1.textContent = lg.adminName;
+                const c2 = document.createElement('td');
+                c2.textContent = lg.adminRole;
+                const c3 = document.createElement('td');
+                c3.textContent = lg.actionType;
+                const c4 = document.createElement('td');
+                c4.textContent = lg.target;
+                const c5 = document.createElement('td');
+                c5.textContent = lg.dateTime;
+                const c6 = document.createElement('td');
+                c6.textContent = lg.details;
+
+                tr.append(c1, c2, c3, c4, c5, c6);
+                tbody.appendChild(tr);
+            });
+        }
+
+        ['logActionTypeFilter', 'logAdminRoleFilter', 'logDateFilter'].forEach((id) => {
+            document.getElementById(id).addEventListener('change', renderActivityLogsTable);
+            document.getElementById(id).addEventListener('input', renderActivityLogsTable);
+        });
+
+        // ================= PLATFORM SETTINGS =================
+        document.getElementById('platformSettingsForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast('Demo Settings Preview সংরক্ষিত হয়েছে (Production Settings পরিবর্তিত হয়নি)');
+        });
+
+        // Escape Key Handler
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (detailModal.classList.contains('open')) {
+                    closeAdminModal();
+                } else if (profileDropdown.classList.contains('open')) {
+                    profileDropdown.classList.remove('open');
+                } else if (sidebarEl.classList.contains('open')) {
+                    sidebarEl.classList.remove('open');
+                    backdropEl.classList.remove('open');
+                }
+            }
+        });
+
+        // ================= INITIALIZE ALL DEMO SECTIONS =================
+        renderDashboardOverview();
+        renderUsersTable();
+        renderSellersSection();
+        renderBuyersSection();
+        renderBooksMgmtTable();
+        renderCategoriesTable();
+        renderReportsTable();
+        populateIndividualUserSelect();
+        populateBroadcastCustomSelect();
+        renderBroadcastHistory();
+        renderNotificationsSection();
+        renderAnalyticsSection();
+        renderPermissionMatrix();
+        renderActivityLogsTable();
+    </script>
+</body>
+</html>
