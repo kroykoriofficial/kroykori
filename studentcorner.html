@@ -110,7 +110,8 @@
         .nav-tab-btn:focus-visible,
         .nav-center-floating-btn:focus-visible,
         .banner-policy-trigger:focus-visible,
-        .policy-ack-btn:focus-visible {
+        .policy-ack-btn:focus-visible,
+        .state-action-btn:focus-visible {
             outline: 2px solid var(--accent-gold);
             outline-offset: 2px;
         }
@@ -188,16 +189,6 @@
             font-size: 11.5px;
             font-weight: 600;
             padding: 3px 11px;
-            border-radius: 999px;
-        }
-
-        .demo-tag {
-            font-size: 11px;
-            font-weight: 700;
-            background: #fef3c7;
-            color: #92400e;
-            border: 1px solid #f59e0b;
-            padding: 2px 9px;
             border-radius: 999px;
         }
 
@@ -381,26 +372,6 @@
             padding: 0 2px;
         }
 
-        .firestore-status-note {
-            font-size: 12px;
-            color: var(--primary-green);
-            background: #ecfdf5;
-            border: 1px solid #a7f3d0;
-            border-radius: 10px;
-            padding: 7px 11px;
-            display: none;
-        }
-
-        .firestore-status-note.show {
-            display: block;
-        }
-
-        .firestore-status-note.warn {
-            color: #92400e;
-            background: #fffbeb;
-            border-color: #fcd34d;
-        }
-
         /* ================= BOOK GRID & CARDS (ALWAYS 2 COLUMNS) ================= */
         .books-grid {
             display: grid;
@@ -451,7 +422,7 @@
             padding: 2px 7px;
             border-radius: 999px;
             box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
-            max-width: calc(100% - 62px);
+            max-width: calc(100% - 16px);
             white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
@@ -467,18 +438,6 @@
             background: #dcfce7;
             color: #166534;
             border: 1px solid #22c55e;
-        }
-
-        .book-demo-chip {
-            position: absolute;
-            top: 8px;
-            right: 8px;
-            font-size: 9.5px;
-            font-weight: 700;
-            background: rgba(15, 23, 42, 0.78);
-            color: var(--gold-light);
-            padding: 2px 6px;
-            border-radius: 6px;
         }
 
         .book-card-body {
@@ -653,6 +612,90 @@
             border: 1px dashed #cbd5e1;
             color: var(--text-muted);
             font-size: 14px;
+        }
+
+        /* ================= REAL-TIME LOADING, EMPTY & ERROR STATES ================= */
+        .feed-state-box {
+            grid-column: 1 / -1;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 32px 18px;
+            text-align: center;
+            border: 1px solid rgba(10, 77, 46, 0.14);
+            box-shadow: var(--fb-3d-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .books-spinner {
+            width: 38px;
+            height: 38px;
+            border: 3.5px solid rgba(10, 77, 46, 0.16);
+            border-top-color: var(--primary-green);
+            border-radius: 50%;
+            animation: kroykoriSpin 0.85s linear infinite;
+        }
+
+        @keyframes kroykoriSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .loading-caption {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .empty-state-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .empty-state-sub {
+            font-size: 13.5px;
+            color: var(--text-muted);
+        }
+
+        .state-action-btn {
+            margin-top: 4px;
+            border: 1.5px solid var(--accent-gold);
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            font-size: 13.5px;
+            font-weight: 700;
+            padding: 9px 18px;
+            border-radius: 11px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .state-action-btn:hover {
+            opacity: 0.94;
+        }
+
+        .error-state-box {
+            border-color: #fca5a5;
+            background: #fef2f2;
+        }
+
+        .error-state-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #991b1b;
+        }
+
+        .error-state-sub {
+            font-size: 13px;
+            color: #7f1d1d;
+            line-height: 1.5;
         }
 
         /* ================= SELLER ETHICS / SPECIAL MESSAGE SECTION ================= */
@@ -1536,6 +1579,9 @@
                     0 0 24px rgba(255, 224, 102, 0.24),
                     inset 0 0 20px rgba(255, 235, 153, 0.13);
             }
+            .books-spinner {
+                animation-duration: 1.8s;
+            }
             .book-card,
             .banner-policy-trigger,
             .card-icon-action-btn,
@@ -1572,7 +1618,6 @@
                 <span class="sc-pill">
                     <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i> Student Corner • স্টুডেন্ট কর্নার
                 </span>
-                <span class="demo-tag" id="feedSourceBadge">Firestore Read + Demo Fallback</span>
             </div>
             <h1>শিক্ষার্থীদের <span>পুরোনো ও নতুন বই</span> কেনাবেচার জায়গা</h1>
             <p>একাডেমিক বই, গাইড, টেস্ট পেপার ও ভর্তি প্রস্তুতির বই খুঁজে নিন অথবা সরাসরি বিক্রেতার সাথে যোগাযোগ করুন।</p>
@@ -1621,15 +1666,11 @@
                     <option value="location_priority">এলাকা অনুযায়ী অগ্রাধিকার (উপজেলা/জেলা)</option>
                 </select>
             </div>
-
-            <div class="firestore-status-note show" id="firestoreFeedStatus" role="status" aria-live="polite">
-                Firestore থেকে বই লোড করা হচ্ছে...
-            </div>
         </section>
 
         <!-- Results Counter -->
         <div class="results-bar">
-            <span id="resultsCountText">মোট ৬টি বই দেখানো হচ্ছে (Demo)</span>
+            <span id="resultsCountText">বইয়ের তালিকা লোড হচ্ছে...</span>
             <span>বিস্তারিত দেখতে বইয়ে ক্লিক করুন</span>
         </div>
 
@@ -1769,13 +1810,15 @@
             <span>Profile</span>
         </a>
     </nav>
-    <script type="module">
+
+        <script type="module">
         import { auth, db } from "./firebase-config.js";
         import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import {
             collection,
             query,
             where,
+            onSnapshot,
             getDocs,
             doc,
             setDoc,
@@ -1997,7 +2040,7 @@
                     <text x="99" y="58" text-anchor="middle" fill="#f7e7b4" font-size="12" font-weight="700">${safeView}</text>
                     <text x="44" y="114" fill="#ffffff" font-size="21" font-weight="700">${safeTitle}</text>
                     <text x="44" y="146" fill="#d1fae5" font-size="14">${safeSub}</text>
-                    <text x="44" y="212" fill="#f7e7b4" font-size="12" font-weight="600">KroyKori Demo Preview</text>
+                    <text x="44" y="212" fill="#f7e7b4" font-size="12" font-weight="600">KroyKori Student Corner</text>
                 </svg>
             `;
         }
@@ -2031,7 +2074,7 @@
             );
         }
 
-        // ================= DEMO BOOK LISTINGS (FALLBACK DATA) =================
+        // ================= DEMO BOOK DATA (PRESERVED ONLY FOR FUTURE ADMIN PANEL; DISCONNECTED FROM PUBLIC UI) =================
         const DEMO_STUDENT_BOOKS = [
             {
                 id: 'demo-book-1',
@@ -2205,12 +2248,17 @@
             }
         ];
 
-        let studentBooks = DEMO_STUDENT_BOOKS.map((b) => ({ ...b }));
-        let activeFeedIsFirestore = false;
+        // Public Listing-এ শুধু Firestore Real-time Data ব্যবহৃত হবে (কোনো Demo Fallback নেই)
+        let studentBooks = [];
+        let feedState = 'loading'; // 'loading' | 'ready' | 'error'
+        let feedErrorMessage = '';
+        let unsubscribeBooksListener = null;
+        let hasHandledInitialUrlParam = false;
 
         // ================= FIRESTORE BOOK NORMALIZER & DEDUPLICATOR =================
         function isPublicActiveBookDoc(docId, rawData) {
             if (!isValidBookId(docId) || !rawData || typeof rawData !== 'object') return false;
+            if (rawData.isDemo === true) return false;
             if (rawData.isDeleted === true || rawData.deleted === true) return false;
             const status = String(rawData.status || 'active').trim().toLowerCase();
             if (['deleted', 'removed', 'rejected', 'hidden', 'draft', 'archived', 'sold'].includes(status)) {
@@ -2283,7 +2331,7 @@
 
             return {
                 id: docId.trim(),
-                isDemo: raw.isDemo === true,
+                isDemo: false,
                 sellerId: typeof (raw.ownerUid || raw.sellerId) === 'string' ? String(raw.ownerUid || raw.sellerId).trim().slice(0, 80) : '',
                 title: String(raw.title || raw.bookName || 'নাম উল্লেখ নেই').trim().slice(0, 200),
                 author: String(raw.author || raw.authorName || '').trim().slice(0, 120),
@@ -2311,62 +2359,81 @@
         function deduplicateBooksList(list) {
             const map = new Map();
             (Array.isArray(list) ? list : []).forEach((item) => {
-                if (!item || !isValidBookId(item.id)) return;
+                if (!item || item.isDemo === true || !isValidBookId(item.id)) return;
                 const cleanId = item.id.trim();
-                const existing = map.get(cleanId);
-                if (!existing || (existing.isDemo && item.isDemo === false)) {
-                    map.set(cleanId, { ...item, id: cleanId });
-                }
+                map.set(cleanId, { ...item, id: cleanId });
             });
             return Array.from(map.values());
         }
 
-        const feedStatusEl = document.getElementById('firestoreFeedStatus');
-        const feedSourceBadgeEl = document.getElementById('feedSourceBadge');
-
-        function setFeedStatusBanner(message, mode = 'info') {
-            if (!feedStatusEl) return;
-            feedStatusEl.textContent = message;
-            feedStatusEl.classList.toggle('warn', mode === 'warn');
-            feedStatusEl.classList.add('show');
+        function cleanupBooksListener() {
+            if (typeof unsubscribeBooksListener === 'function') {
+                unsubscribeBooksListener();
+                unsubscribeBooksListener = null;
+            }
         }
 
-        async function loadBooksFromFirestore() {
-            setFeedStatusBanner('Firestore থেকে বইয়ের তালিকা লোড হচ্ছে...', 'info');
-            try {
-                // Matches Firestore Security Rules: only active books are queried publicly
-                const activeBooksQuery = query(collection(db, 'books'), where('status', '==', 'active'));
-                const snap = await getDocs(activeBooksQuery);
-                const liveBooks = [];
-
-                snap.forEach((docSnap) => {
-                    const data = docSnap.data();
-                    if (isPublicActiveBookDoc(docSnap.id, data)) {
-                        liveBooks.push(normalizeFirestoreBook(docSnap.id, data));
-                    }
-                });
-
-                if (liveBooks.length > 0) {
-                    activeFeedIsFirestore = true;
-                    studentBooks = deduplicateBooksList(liveBooks);
-                    if (feedSourceBadgeEl) feedSourceBadgeEl.textContent = 'Firestore Live Books';
-                    setFeedStatusBanner(`Firestore থেকে ${studentBooks.length}টি Active বই লোড হয়েছে।`, 'info');
-                } else {
-                    activeFeedIsFirestore = false;
-                    studentBooks = deduplicateBooksList(DEMO_STUDENT_BOOKS);
-                    if (feedSourceBadgeEl) feedSourceBadgeEl.textContent = 'Frontend Demo Listings';
-                    setFeedStatusBanner('Firestore-এ কোনো সক্রিয় বই পাওয়া যায়নি; Demo Data দেখানো হচ্ছে।', 'warn');
-                }
-            } catch (err) {
-                activeFeedIsFirestore = false;
-                studentBooks = deduplicateBooksList(DEMO_STUDENT_BOOKS);
-                if (feedSourceBadgeEl) feedSourceBadgeEl.textContent = 'Demo Fallback';
-                setFeedStatusBanner('Firestore সংযোগ পাওয়া যায়নি বা Rules সীমাবদ্ধ; Demo Data ও LocalStorage Fallback সক্রিয় আছে।', 'warn');
+        function handleSellBookRedirectAction() {
+            if (currentAuthUser && currentAuthUser.uid) {
+                window.location.href = 'profile.html?action=sell_book';
+                return;
             }
+            try {
+                sessionStorage.setItem(PENDING_ACTION_KEY, JSON.stringify({
+                    redirect: 'studentcorner.html',
+                    action: 'sell_book',
+                    bookId: '',
+                    savedAt: Date.now()
+                }));
+            } catch (err) {
+                // Non-fatal
+            }
+            window.location.href = 'profile.html?redirect=studentcorner.html&action=sell_book';
+        }
 
+        function startRealtimeBooksListener() {
+            cleanupBooksListener();
+            feedState = 'loading';
+            feedErrorMessage = '';
             applyFiltersAndRender();
-            handleSharedBookUrlParam();
-            handleResumeActionFromAuth();
+
+            try {
+                const activeBooksQuery = query(collection(db, 'books'), where('status', '==', 'active'));
+                unsubscribeBooksListener = onSnapshot(
+                    activeBooksQuery,
+                    (snap) => {
+                        const liveBooks = [];
+                        snap.forEach((docSnap) => {
+                            const data = docSnap.data();
+                            if (isPublicActiveBookDoc(docSnap.id, data)) {
+                                liveBooks.push(normalizeFirestoreBook(docSnap.id, data));
+                            }
+                        });
+
+                        studentBooks = deduplicateBooksList(liveBooks);
+                        feedState = 'ready';
+                        feedErrorMessage = '';
+                        applyFiltersAndRender();
+
+                        if (!hasHandledInitialUrlParam) {
+                            hasHandledInitialUrlParam = true;
+                            handleSharedBookUrlParam();
+                        }
+                        handleResumeActionFromAuth();
+                    },
+                    (err) => {
+                        studentBooks = [];
+                        feedState = 'error';
+                        feedErrorMessage = 'বইয়ের তালিকা লোড করতে সমস্যা হয়েছে। অনুগ্রহ করে ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+                        applyFiltersAndRender();
+                    }
+                );
+            } catch (err) {
+                studentBooks = [];
+                feedState = 'error';
+                feedErrorMessage = 'Firestore সংযোগ চালু করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।';
+                applyFiltersAndRender();
+            }
         }
 
         async function loadUserSavedBooksFromFirestore(user) {
@@ -2380,7 +2447,9 @@
             } catch (err) {
                 // Fallback to localStorage if offline
             }
-            applyFiltersAndRender();
+            if (feedState === 'ready') {
+                applyFiltersAndRender();
+            }
         }
 
         onAuthStateChanged(auth, async (user) => {
@@ -2390,11 +2459,15 @@
                 handleResumeActionFromAuth();
             } else {
                 firestoreSavedIds = new Set();
-                applyFiltersAndRender();
+                if (feedState === 'ready') {
+                    applyFiltersAndRender();
+                }
             }
         });
 
-      // ================= SAVED BOOKS (AUTH GUARD + FIRESTORE + LOCALSTORAGE) =================
+        window.addEventListener('pagehide', cleanupBooksListener);
+        window.addEventListener('beforeunload', cleanupBooksListener);
+        // ================= SAVED BOOKS (AUTH GUARD + FIRESTORE + LOCALSTORAGE) =================
         function sanitizeBookForStorage(book) {
             if (!book || !isValidBookId(book.id)) return null;
             const safeImages = Array.isArray(book.images)
@@ -2475,7 +2548,6 @@
             if (!isValidBookId(bookId)) return false;
             const cleanId = bookId.trim();
 
-            // Auth Guard: Guest users must login/register before saving a book
             if (!currentAuthUser || !currentAuthUser.uid) {
                 redirectToLoginForAction('save_book', cleanId);
                 return false;
@@ -2551,7 +2623,7 @@
             }
         }
 
-        // ================= RECENTLY VIEWED BOOKS (kroykori_recently_viewed_books_v1) =================
+        // ================= RECENTLY VIEWED BOOKS =================
         function recordRecentlyViewedBook(book) {
             if (!book || !isValidBookId(book.id)) return;
             const cleanId = book.id.trim();
@@ -2577,7 +2649,7 @@
             appendBuyerActivityLogSafe('viewed_book', 'Viewed Book', `${entry.title} (${cleanId})`, cleanId);
         }
 
-        // ================= INTERESTED BOOKS (AUTH GUARD + LOCALSTORAGE + FIRESTORE LOG) =================
+        // ================= INTERESTED BOOKS (AUTH GUARD) =================
         function readInterestedBooks() {
             const raw = readStorageArraySafe(INTERESTED_BOOKS_KEY);
             const seen = new Set();
@@ -2652,7 +2724,7 @@
             return nowInterested;
         }
 
-        // ================= CONTACTED SELLERS (kroykori_contacted_sellers_v1) =================
+        // ================= CONTACTED SELLERS =================
         function recordExplicitSellerContact(book, contactType) {
             if (!book || !isValidBookId(book.id)) return;
             const cleanBookId = book.id.trim();
@@ -2827,6 +2899,7 @@
             setBooks(newBooksList) {
                 if (!Array.isArray(newBooksList)) return;
                 studentBooks = deduplicateBooksList(newBooksList);
+                feedState = 'ready';
                 applyFiltersAndRender();
             },
             getSavedBooks() {
@@ -2873,6 +2946,65 @@
         });
 
         function applyFiltersAndRender() {
+            booksGridContainer.replaceChildren();
+
+            // 1. LOADING STATE
+            if (feedState === 'loading') {
+                resultsCountText.textContent = 'বই লোড হচ্ছে...';
+                const loadBox = document.createElement('div');
+                loadBox.className = 'feed-state-box';
+                loadBox.setAttribute('role', 'status');
+                loadBox.setAttribute('aria-live', 'polite');
+                loadBox.innerHTML = `
+                    <div class="books-spinner" aria-hidden="true"></div>
+                    <div class="loading-caption">Loading books...</div>
+                `;
+                booksGridContainer.appendChild(loadBox);
+                return;
+            }
+
+            // 2. ERROR STATE
+            if (feedState === 'error') {
+                resultsCountText.textContent = 'বই লোড করা যায়নি';
+                const errBox = document.createElement('div');
+                errBox.className = 'feed-state-box error-state-box';
+                errBox.setAttribute('role', 'alert');
+                errBox.innerHTML = `
+                    <i class="fa-solid fa-circle-exclamation" style="font-size: 26px; color: #b91c1c;" aria-hidden="true"></i>
+                    <div class="error-state-title">ডাটা লোড করতে সমস্যা হয়েছে</div>
+                    <div class="error-state-sub">${feedErrorMessage}</div>
+                `;
+                const retryBtn = document.createElement('button');
+                retryBtn.type = 'button';
+                retryBtn.className = 'state-action-btn';
+                retryBtn.innerHTML = `<i class="fa-solid fa-rotate-right" aria-hidden="true"></i> <span>Retry</span>`;
+                retryBtn.addEventListener('click', startRealtimeBooksListener);
+                errBox.appendChild(retryBtn);
+                booksGridContainer.appendChild(errBox);
+                return;
+            }
+
+            // 3. EMPTY STATE (NO PUBLIC BOOKS IN FIRESTORE)
+            if (studentBooks.length === 0) {
+                resultsCountText.textContent = 'মোট ০টি বই পাওয়া গেছে';
+                const emptyBox = document.createElement('div');
+                emptyBox.className = 'feed-state-box';
+                emptyBox.innerHTML = `
+                    <i class="fa-solid fa-book-open" style="font-size: 28px; color: var(--primary-green);" aria-hidden="true"></i>
+                    <div class="empty-state-title">No books have been added yet.</div>
+                    <div class="empty-state-sub">এখনো কোনো বই যুক্ত করা হয়নি।</div>
+                `;
+                const sellBtn = document.createElement('button');
+                sellBtn.type = 'button';
+                sellBtn.className = 'state-action-btn';
+                sellBtn.innerHTML = `<i class="fa-solid fa-plus" aria-hidden="true"></i> <span>বই বিক্রি করুন</span>`;
+                sellBtn.addEventListener('click', handleSellBookRedirectAction);
+                emptyBox.appendChild(sellBtn);
+                booksGridContainer.appendChild(emptyBox);
+                return;
+            }
+
+            // 4. FILTER & SORT LIVE BOOKS
             const userLocPrefs = readBuyerLocationPrefsSafe();
             const hasUserLoc = Boolean(userLocPrefs.district || userLocPrefs.upazila);
 
@@ -2897,9 +3029,7 @@
                 });
             }
 
-            const labelSuffix = activeFeedIsFirestore ? '(Firestore)' : '(Demo)';
-            resultsCountText.textContent = `মোট ${scoredWithIndex.length}টি বই পাওয়া গেছে ${labelSuffix}`;
-            booksGridContainer.replaceChildren();
+            resultsCountText.textContent = `মোট ${scoredWithIndex.length}টি বই পাওয়া গেছে`;
 
             if (scoredWithIndex.length === 0) {
                 const emptyDiv = document.createElement('div');
@@ -2924,11 +3054,6 @@
                 typeBadge.className = `book-type-badge ${book.bookType === 'New' ? 'new' : 'used'}`;
                 typeBadge.textContent = book.bookType === 'New' ? 'নতুন বই' : 'ব্যবহৃত বই';
                 thumbWrap.appendChild(typeBadge);
-
-                const demoChip = document.createElement('span');
-                demoChip.className = 'book-demo-chip';
-                demoChip.textContent = book.isDemo === false ? 'Live' : 'Demo';
-                thumbWrap.appendChild(demoChip);
 
                 const body = document.createElement('div');
                 body.className = 'book-card-body';
@@ -3131,9 +3256,7 @@
             if (addedCount === 0) {
                 const noContact = document.createElement('div');
                 noContact.className = 'no-contact-msg';
-                noContact.textContent = book && book.isDemo !== false
-                    ? 'এটি ডেমো লিস্টিং; সরাসরি যোগাযোগের কোনো নম্বর বা লিংক যুক্ত করা হয়নি।'
-                    : 'বিক্রেতার কোনো যোগাযোগ তথ্য প্রকাশ করা হয়নি।';
+                noContact.textContent = 'বিক্রেতার কোনো যোগাযোগ তথ্য প্রকাশ করা হয়নি।';
                 group.appendChild(noContact);
             }
             return group;
@@ -3621,7 +3744,7 @@
 
         let resumeHandled = false;
         function handleResumeActionFromAuth() {
-            if (resumeHandled || !currentAuthUser) return;
+            if (resumeHandled || !currentAuthUser || feedState !== 'ready') return;
             try {
                 const params = new URLSearchParams(window.location.search || '');
                 const resumeAction = (params.get('resumeAction') || '').trim();
@@ -3643,10 +3766,9 @@
             }
         }
 
-        // Initial Render + Firestore Read Integration
+        // Initial Setup + Real-time Firestore Listener
         syncSellerPolicyPopupContent();
-        applyFiltersAndRender();
-        loadBooksFromFirestore();
+        startRealtimeBooksListener();
     </script>
 </body>
 </html>
