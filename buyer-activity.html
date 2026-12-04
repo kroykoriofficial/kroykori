@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Activity - KroyKori | ক্রেতা কার্যক্রম ড্যাশবোর্ড</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #4a0e17;
+            --primary-green: #0a4d2e;
+            --green-vibrant: #107c49;
+            --accent-gold: #d4af37;
+            --gold-light: #f7e7b4;
+            --fb-bg: #eef2f0;
+            --card-bg: #ffffff;
+            --text-dark: #1c1e21;
+            --text-muted: #5f6670;
+            --border-soft: rgba(10, 77, 46, 0.14);
+            --fb-3d-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(10, 77, 46, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--fb-bg);
+            color: var(--text-dark);
+            padding-top: 68px;
+            padding-bottom: 92px;
+        }
+
+        /* ================= TOP HEADER ================= */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 58%, #107c49 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            z-index: 1000;
+            box-shadow: 0 5px 16px rgba(7, 56, 33, 0.25);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-logo .k-gold {
+            color: var(--accent-gold);
+        }
+
+        .header-home-btn {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+
+        /* ================= THREE-DOT DROPDOWN MENU ================= */
+        .dropdown-menu {
+            position: fixed;
+            top: 66px;
+            left: 12px;
+            width: 245px;
+            max-width: calc(100vw - 24px);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 1002;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            border-radius: 10px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #e6f4ed;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fdf4;
+            color: var(--primary-green);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 3px 6px;
+        }
+
+        /* ================= MAIN CONTAINER & CARDS ================= */
+        .page-container {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .surface-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--fb-3d-shadow);
+            overflow: hidden;
+        }
+
+        .card-pad {
+            padding: 15px 16px;
+        }
+
+        /* ================= BUYER HERO BANNER ================= */
+        .buyer-hero {
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(212, 175, 55, 0.72);
+            padding: 16px 18px;
+        }
+
+        .hero-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            color: var(--gold-light);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .mode-pill {
+            font-size: 11px;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .buyer-hero h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .buyer-hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .buyer-hero p {
+            font-size: 13px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .quick-nav-strip {
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(247, 231, 180, 0.24);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-nav-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 9px;
+            border: 1px solid rgba(247, 231, 180, 0.55);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .quick-nav-link.gold {
+            background: linear-gradient(145deg, #f7e7b4, var(--accent-gold));
+            color: #073821;
+            border-color: #fff3c4;
+        }
+
+        /* ================= SECTION HEADINGS ================= */
+        .section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e6ece9;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .section-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #fef9e7;
+            color: #855806;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* ================= SAVED & VIEWED BOOK ITEMS ================= */
+        .items-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .buyer-book-card {
+            display: flex;
+            gap: 11px;
+            background: #ffffff;
+            border: 1px solid #e1e8e4;
+            border-radius: 13px;
+            padding: 10px;
+            align-items: flex-start;
+        }
+
+        .book-cover-mini {
+            width: 64px;
+            height: 78px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            background: linear-gradient(145deg, #073821, #107c49);
+            color: var(--gold-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+            font-size: 9.5px;
+            font-weight: 700;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .book-cover-mini i {
+            font-size: 18px;
+            color: var(--accent-gold);
+        }
+
+        .buyer-book-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .buyer-book-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .buyer-book-meta {
+            margin-top: 4px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 10px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .buyer-book-price {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .buyer-book-actions {
+            margin-top: 8px;
+            padding-top: 6px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .action-link-btn,
+        .action-soft-btn {
+            text-decoration: none;
+            border: 1px solid rgba(10, 77, 46, 0.28);
+            background: #f0fdf4;
+            color: var(--primary-green);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-soft-btn.remove {
+            background: #fef2f2;
+            color: #b91c1c;
+            border-color: #fecaca;
+        }
+
+        .unavailable-notice {
+            margin-top: 6px;
+            font-size: 11.5px;
+            font-weight: 600;
+            color: #991b1b;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            padding: 5px 8px;
+        }
+
+        /* ================= ACTIVITY TIMELINE ================= */
+        .timeline-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .timeline-card {
+            background: #f8fbf9;
+            border: 1px solid #e1e8e4;
+            border-left: 3.5px solid var(--primary-green);
+            border-radius: 11px;
+            padding: 10px 12px;
+        }
+
+        .timeline-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline-title i {
+            color: var(--green-vibrant);
+        }
+
+        .timeline-desc {
+            font-size: 12px;
+            color: #334155;
+            margin-top: 3px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .timeline-time {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .empty-box {
+            text-align: center;
+            padding: 20px 14px;
+            background: #f8fafb;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty-box i {
+            font-size: 20px;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* ================= 5-ITEM BOTTOM NAVIGATION ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            box-shadow: 0 -6px 20px rgba(10, 77, 46, 0.11);
+            border-top: 1px solid rgba(10, 77, 46, 0.14);
+            z-index: 1000;
+        }
+
+        .nav-tab-btn {
+            flex: 1;
+            height: 100%;
+            min-height: 44px;
+            background: transparent;
+            border: none;
+            text-decoration: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            gap: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-tab-btn i {
+            font-size: 17px;
+        }
+
+        .nav-center-slot {
+            flex: 1.25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-center-floating-btn {
+            text-decoration: none;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 -2px 10px rgba(10, 77, 46, 0.2), 0 8px 18px rgba(10, 77, 46, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transform: translateY(-18px);
+            text-align: center;
+            padding: 4px;
+        }
+
+        .nav-center-floating-btn i {
+            font-size: 19px;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .nav-center-floating-btn span {
+            font-size: 8.8px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0a4d2e;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid var(--accent-gold);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 2500;
+            max-width: calc(100vw - 24px);
+            text-align: center;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-msg {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-left">
+            <button type="button" class="icon-btn" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="buyerNavDropdown">
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+            </button>
+            <a href="index.html" class="brand-logo" aria-label="KroyKori Home">
+                <i class="fa-solid fa-book-open-reader" style="color: var(--accent-gold);" aria-hidden="true"></i>
+                <span><b class="k-gold">K</b>roy<b class="k-gold">K</b>ori</span>
+            </a>
+        </div>
+
+        <a href="index.html" class="header-home-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+    </header>
+
+    <!-- ================= DROPDOWN NAVIGATION MENU ================= -->
+    <nav class="dropdown-menu" id="buyerNavDropdown" aria-label="Buyer Navigation">
+        <a href="index.html" class="dropdown-item">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home (index.html)</span>
+        </a>
+        <a href="studentcorner.html" class="dropdown-item">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Student Corner</span>
+        </a>
+        <a href="saved.html" class="dropdown-item">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved Books</span>
+        </a>
+        <a href="profile.html" class="dropdown-item">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>Profile (profile.html)</span>
+        </a>
+        <div class="dropdown-divider" role="separator"></div>
+        <a href="seller-activity.html" class="dropdown-item">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <span>Seller Activity</span>
+        </a>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="page-container">
+
+        <!-- 1. BUYER HERO & NAVIGATION -->
+        <section class="surface-card buyer-hero" aria-label="Buyer Activity Header">
+            <div class="hero-top-row">
+                <span class="hero-badge">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Buyer Activity Dashboard
+                </span>
+                <span class="mode-pill">Firebase সংযুক্ত নয় • Local Storage</span>
+            </div>
+            <h1>ক্রেতা কার্যক্রম ও <span>সংরক্ষিত বইয়ের তালিকা</span></h1>
+            <p>
+                আপনার Save করা বই, সম্প্রতি দেখা বই এবং সংরক্ষিত লোকাল কার্যক্রম দেখুন। (Firebase যুক্ত না হওয়া পর্যন্ত কোনো লাইভ সার্ভার Interest/Contact হিস্ট্রি তৈরি হয় না।)
+            </p>
+            <div class="quick-nav-strip">
+                <a href="studentcorner.html" class="quick-nav-link gold">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    <span>Student Corner</span>
+                </a>
+                <a href="saved.html" class="quick-nav-link">
+                    <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="profile.html" class="quick-nav-link">
+                    <i class="fa-solid fa-user" aria-hidden="true"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="seller-activity.html" class="quick-nav-link">
+                    <i class="fa-solid fa-store" aria-hidden="true"></i>
+                    <span>Seller Activity</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SAVED BOOKS (SHARED KEY: kroykori_saved_books_v1) -->
+        <section class="surface-card" aria-labelledby="savedBooksHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="savedBooksHeading">
+                        <i class="fa-solid fa-bookmark" aria-hidden="true"></i>
+                        <span>Saved Books</span>
+                    </h2>
+                    <span class="section-tag" id="savedCountTag">০টি বই</span>
+                </div>
+
+                <div class="items-stack" id="savedBooksContainer"></div>
+            </div>
+        </section>
+
+        <!-- 3. RECENTLY VIEWED BOOKS -->
+        <section class="surface-card" aria-labelledby="recentlyViewedHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="recentlyViewedHeading">
+                        <i class="fa-regular fa-eye" aria-hidden="true"></i>
+                        <span>Recently Viewed Books</span>
+                    </h2>
+                    <span class="section-tag">Local Record</span>
+                </div>
+
+                <div class="items-stack" id="recentlyViewedContainer"></div>
+            </div>
+        </section>
+
+        <!-- 4. INTERESTED BOOKS -->
+        <section class="surface-card" aria-labelledby="interestedBooksHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="interestedBooksHeading">
+                        <i class="fa-regular fa-heart" aria-hidden="true"></i>
+                        <span>Interested Books</span>
+                    </h2>
+                    <span class="section-tag">Firebase বাকি</span>
+                </div>
+
+                <div class="items-stack" id="interestedBooksContainer"></div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACTED SELLERS -->
+        <section class="surface-card" aria-labelledby="contactedSellersHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="contactedSellersHeading">
+                        <i class="fa-solid fa-address-book" aria-hidden="true"></i>
+                        <span>Contacted Sellers</span>
+                    </h2>
+                    <span class="section-tag">Firebase বাকি</span>
+                </div>
+
+                <div class="items-stack" id="contactedSellersContainer"></div>
+            </div>
+        </section>
+
+        <!-- 6. RECENT BUYER ACTIVITY -->
+        <section class="surface-card" aria-labelledby="recentBuyerActivityHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="recentBuyerActivityHeading">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span>Recent Buyer Activity</span>
+                    </h2>
+                    <span class="section-tag">Recorded Events Only</span>
+                </div>
+
+                <div class="timeline-stack" id="buyerActivityTimeline"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Toast Popup -->
+    <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+    <!-- ================= 5-ITEM BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+        <a href="index.html" class="nav-tab-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="seller-activity.html" class="nav-tab-btn">
+            <i class="fa-solid fa-store" aria-hidden="true"></i>
+            <span>Seller</span>
+        </a>
+
+        <div class="nav-center-slot">
+            <a href="studentcorner.html" class="nav-center-floating-btn" aria-label="Student Corner">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>Student Corner</span>
+            </a>
+        </div>
+
+        <a href="saved.html" class="nav-tab-btn">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved</span>
+        </a>
+
+        <a href="profile.html" class="nav-tab-btn">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        // ================= FIRESTORE-COMPATIBLE BUYER ACTIVITY ARCHITECTURE =================
+        // Note: Firebase is NOT connected yet.
+        // Shared saved books key: "kroykori_saved_books_v1" (kept intact across Student Corner & Saved).
+        // Optional local buyer records (only when actually stored in localStorage; no fake data invented):
+        //   - Recently Viewed: "kroykori_recently_viewed_books_v1"
+        //   - Interested Books: "kroykori_interested_books_v1"
+        //   - Contacted Sellers: "kroykori_contacted_sellers_v1"
+        //   - Buyer Activity Log: "kroykori_buyer_activity_v1"
+        // Future Firestore structure:
+        //   - `users/{uid}/savedBooks/{bookId}`
+        //   - `users/{uid}/recentlyViewed/{bookId}`
+        //   - `users/{uid}/interestedBooks/{bookId}`
+        //   - `users/{uid}/contactedSellers/{recordId}`
+        //   - `users/{uid}/buyerActivity/{activityId}`
+        const SAVED_BOOKS_STORAGE_KEY = 'kroykori_saved_books_v1';
+        const RECENTLY_VIEWED_KEY = 'kroykori_recently_viewed_books_v1';
+        const INTERESTED_BOOKS_KEY = 'kroykori_interested_books_v1';
+        const CONTACTED_SELLERS_KEY = 'kroykori_contacted_sellers_v1';
+        const BUYER_ACTIVITY_KEY = 'kroykori_buyer_activity_v1';
+
+        const KNOWN_DEMO_BOOK_IDS = new Set([
+            'demo-book-1',
+            'demo-book-2',
+            'demo-book-3',
+            'demo-book-4',
+            'demo-book-5',
+            'demo-book-6'
+        ]);
+
+        function isValidBookId(id) {
+            return typeof id === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(id.trim());
+        }
+
+        function buildStudentCornerDetailsHref(bookId) {
+            const cleanId = isValidBookId(bookId) ? bookId.trim() : '';
+            const dirPath = window.location.pathname.replace(/[^/]*$/, '');
+            const url = new URL(`${dirPath}studentcorner.html`, window.location.origin);
+            if (cleanId) {
+                url.searchParams.set('book', cleanId);
+            }
+            return url.toString();
+        }
+
+        function buildFutureSellerProfileHref(sellerId) {
+            const cleanSeller = typeof sellerId === 'string' && /^[A-Za-z0-9_-]{1,80}$/.test(sellerId.trim())
+                ? sellerId.trim()
+                : '';
+            const dirPath = window.location.pathname.replace(/[^/]*$/, '');
+            const url = new URL(`${dirPath}profile.html`, window.location.origin);
+            if (cleanSeller) {
+                url.searchParams.set('seller', cleanSeller);
+            }
+            return url.toString();
+        }
+
+        function readJsonArraySafe(storageKey) {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return [];
+                const raw = window.localStorage.getItem(storageKey);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function writeJsonArraySafe(storageKey, arr) {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return false;
+                window.localStorage.setItem(storageKey, JSON.stringify(arr));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function appendBuyerActivityEvent(eventType, titleText, detailText) {
+            try {
+                const list = readJsonArraySafe(BUYER_ACTIVITY_KEY);
+                const nowStr = new Date().toLocaleString('bn-BD', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                list.unshift({
+                    id: `bact-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    type: String(eventType || 'activity'),
+                    title: String(titleText || '').slice(0, 140),
+                    detail: String(detailText || '').slice(0, 220),
+                    timestamp: nowStr
+                });
+                writeJsonArraySafe(BUYER_ACTIVITY_KEY, list.slice(0, 30));
+            } catch (err) {
+                // Keep UI functional even if storage is unavailable
+            }
+            renderRecentBuyerActivity();
+        }
+
+        function readSavedBooks() {
+            const rawList = readJsonArraySafe(SAVED_BOOKS_STORAGE_KEY);
+            const seen = new Set();
+            const clean = [];
+            for (let i = 0; i < rawList.length; i++) {
+                const item = rawList[i];
+                if (!item || typeof item !== 'object' || !isValidBookId(item.id)) continue;
+                const cleanId = item.id.trim();
+                if (seen.has(cleanId)) continue;
+                seen.add(cleanId);
+                clean.push({
+                    id: cleanId,
+                    title: String(item.title || 'নাম উল্লেখ নেই').slice(0, 200),
+                    price: String(item.price || '').slice(0, 40),
+                    category: String(item.category || '').slice(0, 50),
+                    sellerName: String(item.sellerName || '').slice(0, 120),
+                    sellerLocation: String(item.sellerLocation || '').slice(0, 120),
+                    sellerId: typeof item.sellerId === 'string' ? item.sellerId.trim() : '',
+                    available: item.available !== false
+                });
+            }
+            return clean;
+        }
+
+        function removeSavedBookById(bookId) {
+            if (!isValidBookId(bookId)) return;
+            const cleanId = bookId.trim();
+            const current = readSavedBooks();
+            const target = current.find((b) => b.id === cleanId);
+            const remaining = current.filter((b) => b.id !== cleanId);
+            writeJsonArraySafe(SAVED_BOOKS_STORAGE_KEY, remaining);
+            appendBuyerActivityEvent(
+                'removed_saved',
+                'Removed Saved Book',
+                target ? `${target.title} (ID: ${cleanId})` : `Book ID: ${cleanId}`
+            );
+            showToast('Saved তালিকা থেকে সরানো হয়েছে');
+            renderSavedBooksSection();
+        }
+
+        window.KroyKoriBuyerActivity = {
+            getSavedBooks: readSavedBooks,
+            getRecentlyViewed: () => readJsonArraySafe(RECENTLY_VIEWED_KEY),
+            getInterestedBooks: () => readJsonArraySafe(INTERESTED_BOOKS_KEY),
+            getContactedSellers: () => readJsonArraySafe(CONTACTED_SELLERS_KEY),
+            getBuyerActivityLog: () => readJsonArraySafe(BUYER_ACTIVITY_KEY),
+            recordActivity: appendBuyerActivityEvent
+        };
+
+        // ================= TOAST & TOP DROPDOWN =================
+        const toastEl = document.getElementById('toastMsg');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = String(msg || '');
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const buyerNavDropdown = document.getElementById('buyerNavDropdown');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = buyerNavDropdown.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!buyerNavDropdown.contains(e.target) && !menuToggle.contains(e.target)) {
+                buyerNavDropdown.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ================= RENDER SAVED BOOKS =================
+        function renderSavedBooksSection() {
+            const container = document.getElementById('savedBooksContainer');
+            const countTag = document.getElementById('savedCountTag');
+            const saved = readSavedBooks();
+
+            countTag.textContent = `${saved.length}টি বই`;
+            container.replaceChildren();
+
+            if (saved.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-box';
+                empty.innerHTML = `<i class="fa-regular fa-bookmark" aria-hidden="true"></i> এখনো কোনো বই Save করা হয়নি। Student Corner থেকে পছন্দের বই Save করলে এখানে দেখা যাবে।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            saved.forEach((book) => {
+                const isAvailable = book.available !== false && (KNOWN_DEMO_BOOK_IDS.has(book.id) || book.id.startsWith('local-book-'));
+                const card = document.createElement('article');
+                card.className = 'buyer-book-card';
+
+                const cover = document.createElement('div');
+                cover.className = 'book-cover-mini';
+                cover.innerHTML = `<i class="fa-solid fa-book-open" aria-hidden="true"></i><span>${book.category || 'Book'}</span>`;
+
+                const body = document.createElement('div');
+                body.className = 'buyer-book-body';
+
+                const title = document.createElement('h3');
+                title.className = 'buyer-book-title';
+                title.textContent = book.title;
+
+                const meta = document.createElement('div');
+                meta.className = 'buyer-book-meta';
+                if (book.price) {
+                    const pr = document.createElement('span');
+                    pr.className = 'buyer-book-price';
+                    pr.textContent = book.price;
+                    meta.appendChild(pr);
+                }
+                const sellerInfo = [book.sellerName, book.sellerLocation].filter(Boolean).join(' • ');
+                if (sellerInfo) {
+                    const sl = document.createElement('span');
+                    sl.textContent = `বিক্রেতা: ${sellerInfo}`;
+                    meta.appendChild(sl);
+                }
+
+                body.appendChild(title);
+                body.appendChild(meta);
+
+                if (!isAvailable) {
+                    const unavail = document.createElement('div');
+                    unavail.className = 'unavailable-notice';
+                    unavail.textContent = 'এই বইটি বর্তমানে Student Corner-এ Available নাও থাকতে পারে।';
+                    body.appendChild(unavail);
+                }
+
+                const btns = document.createElement('div');
+                btns.className = 'buyer-book-actions';
+
+                const detailsLink = document.createElement('a');
+                detailsLink.href = buildStudentCornerDetailsHref(book.id);
+                detailsLink.className = 'action-link-btn';
+                detailsLink.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>View Details</span>`;
+                detailsLink.addEventListener('click', () => {
+                    appendBuyerActivityEvent('viewed_book', 'Viewed Book', `${book.title} (ID: ${book.id})`);
+                });
+                btns.appendChild(detailsLink);
+
+                if (book.sellerId) {
+                    const sellerProfLink = document.createElement('a');
+                    sellerProfLink.href = buildFutureSellerProfileHref(book.sellerId);
+                    sellerProfLink.className = 'action-link-btn';
+                    sellerProfLink.innerHTML = `<i class="fa-solid fa-user" aria-hidden="true"></i> <span>Seller Profile</span>`;
+                    btns.appendChild(sellerProfLink);
+                }
+
+                const rmBtn = document.createElement('button');
+                rmBtn.type = 'button';
+                rmBtn.className = 'action-soft-btn remove';
+                rmBtn.innerHTML = `<i class="fa-regular fa-trash-can" aria-hidden="true"></i> <span>Remove Saved Book</span>`;
+                rmBtn.addEventListener('click', () => removeSavedBookById(book.id));
+                btns.appendChild(rmBtn);
+
+                body.appendChild(btns);
+                card.appendChild(cover);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        // ================= RENDER RECENTLY VIEWED BOOKS =================
+        function renderRecentlyViewedSection() {
+            const container = document.getElementById('recentlyViewedContainer');
+            container.replaceChildren();
+
+            const raw = readJsonArraySafe(RECENTLY_VIEWED_KEY);
+            const items = raw
+                .filter((x) => x && typeof x === 'object' && isValidBookId(x.id))
+                .slice(0, 15);
+
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-box';
+                empty.innerHTML = `<i class="fa-regular fa-eye-slash" aria-hidden="true"></i> এখনো সম্প্রতি দেখা কোনো বইয়ের রেকর্ড নেই। Student Corner থেকে বই দেখলে এখানে রেকর্ড সংরক্ষিত হবে।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            items.forEach((book) => {
+                const cleanId = book.id.trim();
+                const isAvailable = book.available !== false && (KNOWN_DEMO_BOOK_IDS.has(cleanId) || cleanId.startsWith('local-book-'));
+                const card = document.createElement('article');
+                card.className = 'buyer-book-card';
+
+                const cover = document.createElement('div');
+                cover.className = 'book-cover-mini';
+                cover.innerHTML = `<i class="fa-solid fa-book" aria-hidden="true"></i><span>${String(book.category || 'Book').slice(0, 14)}</span>`;
+
+                const body = document.createElement('div');
+                body.className = 'buyer-book-body';
+
+                const title = document.createElement('h3');
+                title.className = 'buyer-book-title';
+                title.textContent = String(book.title || `Book ID: ${cleanId}`).slice(0, 200);
+
+                const meta = document.createElement('div');
+                meta.className = 'buyer-book-meta';
+                if (book.price) {
+                    const pr = document.createElement('span');
+                    pr.className = 'buyer-book-price';
+                    pr.textContent = String(book.price).slice(0, 40);
+                    meta.appendChild(pr);
+                }
+                if (book.viewedAt) {
+                    const tm = document.createElement('span');
+                    tm.textContent = `দেখা হয়েছে: ${String(book.viewedAt).slice(0, 60)}`;
+                    meta.appendChild(tm);
+                }
+
+                body.appendChild(title);
+                body.appendChild(meta);
+
+                if (!isAvailable) {
+                    const unavail = document.createElement('div');
+                    unavail.className = 'unavailable-notice';
+                    unavail.textContent = 'এই বইটি বর্তমানে Available নেই বা তালিকা থেকে সরানো হয়েছে।';
+                    body.appendChild(unavail);
+                }
+
+                const btns = document.createElement('div');
+                btns.className = 'buyer-book-actions';
+
+                const link = document.createElement('a');
+                link.href = buildStudentCornerDetailsHref(cleanId);
+                link.className = 'action-link-btn';
+                link.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>বইয়ের Details-এ যান</span>`;
+                btns.appendChild(link);
+
+                body.appendChild(btns);
+                card.appendChild(cover);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        // ================= RENDER INTERESTED BOOKS (ONLY IF REAL LOCAL RECORD EXISTS) =================
+        function renderInterestedBooksSection() {
+            const container = document.getElementById('interestedBooksContainer');
+            container.replaceChildren();
+
+            const items = readJsonArraySafe(INTERESTED_BOOKS_KEY)
+                .filter((x) => x && typeof x === 'object' && isValidBookId(x.id));
+
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-box';
+                empty.innerHTML = `<i class="fa-regular fa-heart" aria-hidden="true"></i> এখনো কোনো আগ্রহ প্রকাশের রেকর্ড নেই। Firebase যুক্ত হওয়ার আগে বাস্তব Interest Record না থাকলে কোনো ডেমো তথ্য দেখানো হয় না।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            items.forEach((book) => {
+                const cleanId = book.id.trim();
+                const card = document.createElement('article');
+                card.className = 'buyer-book-card';
+
+                const body = document.createElement('div');
+                body.className = 'buyer-book-body';
+
+                const title = document.createElement('h3');
+                title.className = 'buyer-book-title';
+                title.textContent = String(book.title || `Book ID: ${cleanId}`).slice(0, 200);
+
+                const meta = document.createElement('div');
+                meta.className = 'buyer-book-meta';
+                if (book.price) {
+                    const pr = document.createElement('span');
+                    pr.className = 'buyer-book-price';
+                    pr.textContent = String(book.price).slice(0, 40);
+                    meta.appendChild(pr);
+                }
+                if (book.sellerName) {
+                    const sl = document.createElement('span');
+                    sl.textContent = `বিক্রেতা: ${String(book.sellerName).slice(0, 120)}`;
+                    meta.appendChild(sl);
+                }
+
+                const btns = document.createElement('div');
+                btns.className = 'buyer-book-actions';
+                const link = document.createElement('a');
+                link.href = buildStudentCornerDetailsHref(cleanId);
+                link.className = 'action-link-btn';
+                link.innerHTML = `<i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> <span>View Details</span>`;
+                btns.appendChild(link);
+
+                body.appendChild(title);
+                body.appendChild(meta);
+                body.appendChild(btns);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        // ================= RENDER CONTACTED SELLERS (ONLY IF REAL LOCAL RECORD EXISTS) =================
+        function renderContactedSellersSection() {
+            const container = document.getElementById('contactedSellersContainer');
+            container.replaceChildren();
+
+            const items = readJsonArraySafe(CONTACTED_SELLERS_KEY)
+                .filter((x) => x && typeof x === 'object' && (x.sellerName || x.bookId));
+
+            if (items.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-box';
+                empty.innerHTML = `<i class="fa-solid fa-address-book" aria-hidden="true"></i> এখনো কোনো Seller যোগাযোগের রেকর্ড সংরক্ষিত নেই। কোনো ভুয়া Contact History দেখানো হচ্ছে না।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            items.forEach((rec) => {
+                const card = document.createElement('article');
+                card.className = 'buyer-book-card';
+
+                const body = document.createElement('div');
+                body.className = 'buyer-book-body';
+
+                const title = document.createElement('h3');
+                title.className = 'buyer-book-title';
+                title.textContent = String(rec.sellerName || 'বিক্রেতা').slice(0, 120);
+
+                const meta = document.createElement('div');
+                meta.className = 'buyer-book-meta';
+                if (rec.bookTitle) {
+                    const bt = document.createElement('span');
+                    bt.textContent = `বই: ${String(rec.bookTitle).slice(0, 160)}`;
+                    meta.appendChild(bt);
+                }
+                if (rec.channel) {
+                    const ch = document.createElement('span');
+                    ch.textContent = `মাধ্যম: ${String(rec.channel).slice(0, 60)}`;
+                    meta.appendChild(ch);
+                }
+                if (rec.contactedAt) {
+                    const at = document.createElement('span');
+                    at.textContent = `সময়: ${String(rec.contactedAt).slice(0, 60)}`;
+                    meta.appendChild(at);
+                }
+
+                body.appendChild(title);
+                body.appendChild(meta);
+
+                const btns = document.createElement('div');
+                btns.className = 'buyer-book-actions';
+                if (isValidBookId(rec.bookId)) {
+                    const bLink = document.createElement('a');
+                    bLink.href = buildStudentCornerDetailsHref(rec.bookId);
+                    bLink.className = 'action-link-btn';
+                    bLink.innerHTML = `<i class="fa-solid fa-book" aria-hidden="true"></i> <span>বইয়ের Details</span>`;
+                    btns.appendChild(bLink);
+                }
+                if (rec.sellerId) {
+                    const pLink = document.createElement('a');
+                    pLink.href = buildFutureSellerProfileHref(rec.sellerId);
+                    pLink.className = 'action-link-btn';
+                    pLink.innerHTML = `<i class="fa-solid fa-user" aria-hidden="true"></i> <span>Seller Profile</span>`;
+                    btns.appendChild(pLink);
+                }
+                if (btns.children.length > 0) {
+                    body.appendChild(btns);
+                }
+
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        // ================= RENDER RECENT BUYER ACTIVITY (RECORDED EVENTS ONLY) =================
+        function renderRecentBuyerActivity() {
+            const container = document.getElementById('buyerActivityTimeline');
+            container.replaceChildren();
+
+            const events = readJsonArraySafe(BUYER_ACTIVITY_KEY)
+                .filter((ev) => ev && typeof ev === 'object' && typeof ev.title === 'string' && ev.title.trim())
+                .slice(0, 25);
+
+            if (events.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-box';
+                empty.innerHTML = `<i class="fa-regular fa-clock" aria-hidden="true"></i> এখনো কোনো Recent Buyer Activity রেকর্ড নেই। Saved Book সরানো বা View Details-এ গেলে এখানে রেকর্ড যুক্ত হবে।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            events.forEach((ev) => {
+                const card = document.createElement('div');
+                card.className = 'timeline-card';
+
+                const title = document.createElement('div');
+                title.className = 'timeline-title';
+                const iconName = ev.type === 'removed_saved'
+                    ? 'fa-bookmark'
+                    : ev.type === 'viewed_book'
+                        ? 'fa-eye'
+                        : ev.type === 'contact_action'
+                            ? 'fa-phone'
+                            : 'fa-circle-check';
+                title.innerHTML = `<i class="fa-solid ${iconName}" aria-hidden="true"></i>`;
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = ev.title;
+                title.appendChild(titleSpan);
+                card.appendChild(title);
+
+                if (ev.detail) {
+                    const desc = document.createElement('div');
+                    desc.className = 'timeline-desc';
+                    desc.textContent = ev.detail;
+                    card.appendChild(desc);
+                }
+
+                if (ev.timestamp) {
+                    const tm = document.createElement('span');
+                    tm.className = 'timeline-time';
+                    tm.textContent = ev.timestamp;
+                    card.appendChild(tm);
+                }
+
+                container.appendChild(card);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && buyerNavDropdown.classList.contains('active')) {
+                buyerNavDropdown.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+                menuToggle.focus();
+            }
+        });
+
+        // Initial Render
+        renderSavedBooksSection();
+        renderRecentlyViewedSection();
+        renderInterestedBooksSection();
+        renderContactedSellersSection();
+        renderRecentBuyerActivity();
+    </script>
+</body>
+</html>

@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About KroyKori - ক্রয় করি</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #4a0e17;
+            --primary-green: #0a4d2e;
+            --green-vibrant: #107c49;
+            --accent-gold: #d4af37;
+            --gold-light: #f7e7b4;
+            --fb-bg: #eef2f0;
+            --card-bg: #ffffff;
+            --text-dark: #1c1e21;
+            --text-muted: #606770;
+            --fb-3d-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(10, 77, 46, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--fb-bg);
+            color: var(--text-dark);
+            padding-top: 74px;
+            padding-bottom: 40px;
+        }
+
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 55%, #126940 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            z-index: 1000;
+            box-shadow: 0 5px 16px rgba(7, 56, 33, 0.28);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+        }
+
+        .brand-logo .k-gold {
+            color: var(--accent-gold);
+        }
+
+        .back-link {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .back-link:focus-visible,
+        .btn-gold:focus-visible,
+        .home-footer-btn:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+
+        .page-container {
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 12px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .card-3d {
+            background: var(--card-bg);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: var(--fb-3d-shadow);
+            border: 1px solid rgba(10, 77, 46, 0.1);
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #073821, var(--primary-green), var(--primary-dark));
+            color: #fff;
+            border: 1.5px solid var(--accent-gold);
+        }
+
+        .hero-card h1 {
+            font-size: 22px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-card h1 span {
+            color: var(--accent-gold);
+        }
+
+        .hero-card p {
+            font-size: 13.5px;
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        .section-title {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary-green);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .text-bn {
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.68;
+            margin-bottom: 10px;
+        }
+
+        .text-en {
+            font-size: 13px;
+            color: var(--text-muted);
+            line-height: 1.6;
+            background: #f8fafc;
+            border-left: 3px solid var(--accent-gold);
+            padding: 10px 12px;
+            border-radius: 8px;
+        }
+
+        .notice-callout {
+            background: #fffbeb;
+            border: 1.5px solid #f59e0b;
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 8px;
+            font-size: 13.5px;
+            color: #78350f;
+            line-height: 1.65;
+        }
+
+        .mission-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .mission-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            font-size: 13.5px;
+            color: #1e293b;
+            line-height: 1.55;
+        }
+
+        .mission-list i {
+            color: var(--green-vibrant);
+            margin-top: 4px;
+        }
+
+        .contact-box {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .contact-line {
+            font-size: 13.5px;
+            color: #1e293b;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            word-break: break-word;
+        }
+
+        .contact-line i {
+            color: var(--primary-green);
+            width: 18px;
+        }
+
+        .btn-gold {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 13.5px;
+            padding: 10px 16px;
+            border-radius: 12px;
+            border: 1.5px solid var(--accent-gold);
+            width: fit-content;
+        }
+
+        .bottom-home-bar {
+            display: flex;
+            justify-content: center;
+            margin-top: 4px;
+        }
+
+        .home-footer-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #073821, var(--primary-green));
+            color: var(--gold-light);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 14px;
+            padding: 10px 20px;
+            border-radius: 14px;
+            border: 1.5px solid var(--accent-gold);
+            box-shadow: var(--fb-3d-shadow);
+        }
+    </style>
+</head>
+<body>
+    <header class="top-header">
+        <a href="index.html" class="brand-logo">
+            <i class="fa-solid fa-book-open-reader" style="color: var(--accent-gold);" aria-hidden="true"></i>
+            <span><b class="k-gold">K</b>roy<b class="k-gold">K</b>ori</span>
+        </a>
+        <a href="index.html" class="back-link">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+    </header>
+
+    <main class="page-container">
+        <section class="card-3d hero-card">
+            <h1>About <span>KroyKori</span> (ক্রয় করি)</h1>
+            <p>বাংলাদেশের শিক্ষার্থী ও বইপ্রেমীদের জন্য পুরোনো ও নতুন বই কেনাবেচার সহজ প্ল্যাটফর্ম।</p>
+        </section>
+
+        <section class="card-3d">
+            <h2 class="section-title"><i class="fa-solid fa-book-open" aria-hidden="true"></i> আমাদের পরিচয় / Our Story</h2>
+            <p class="text-bn">
+                KroyKori বাংলাদেশের শিক্ষার্থী ও বইপ্রেমীদের জন্য তৈরি একটি অনলাইন বই কেনাবেচার প্ল্যাটফর্ম। অনেক শিক্ষার্থীর কাছে আগের বছরের বই অব্যবহৃত অবস্থায় পড়ে থাকে, আবার অন্য শিক্ষার্থীদের একই বই সাশ্রয়ী মূল্যে প্রয়োজন হয়। এই দুই পক্ষের মধ্যে সহজ যোগাযোগ তৈরি করাই আমাদের শুরু।
+            </p>
+            <p class="text-en">
+                KroyKori is a Bangladesh-focused book marketplace designed to connect students and book lovers. Our goal is to make books more accessible and affordable by helping people buy and sell new and pre-owned books. We hope to grow with our community and may expand into a broader marketplace in the future, InshaAllah.
+            </p>
+        </section>
+
+        <section class="card-3d">
+            <h2 class="section-title"><i class="fa-solid fa-handshake-angle" aria-hidden="true"></i> প্ল্যাটফর্মের ধরন ও লেনদেনের সতর্কতা</h2>
+            <p class="text-bn">
+                KroyKori মূলত একটি মাধ্যম ও প্ল্যাটফর্ম—যেখানে ক্রেতারা বই কিনবেন এবং বিক্রেতারা বই বিক্রি করবেন। আপাতত এটি ব্যবহারকারীরাদের মধ্যে সংযোগ স্থাপনের মাধ্যম হিসেবে কাজ করছে। তাই আপনারা যখন এখানে বই বা অন্য কোনো পণ্য কেনাবেচা করবেন, তখন নিজ দায়িত্বে সবকিছু ভালোভাবে যাচাই-বাছাই করে নেবেন।
+            </p>
+            <p class="text-bn">
+                বর্তমানে ক্রেতা ও বিক্রেতা নিজেদের মধ্যে সরাসরি কথা বলে, যোগাযোগের মাধ্যমে বুঝে শুনে লেনদেন বা ডিল সম্পন্ন করবেন—বিক্রেতা ক্রেতার সাথে এবং ক্রেতা বিক্রেতার সাথে আলোচনা করে বিষয়টি ঠিক করবেন।
+            </p>
+            <div class="notice-callout">
+                <strong>গুরুত্বপূর্ণ বিষয়:</strong> লেনদেনে কেউ প্রতারণার শিকার হলে কর্তৃপক্ষ তার কোনো দায় নেবে না। তবে প্ল্যাটফর্ম থেকে ব্যবহারকারীদের যতদূর সম্ভব সুরক্ষা ও সতর্কতা দেওয়ার চেষ্টা কর্তৃপক্ষ অবশ্যই করবে। পরবর্তীতে যখন এখানে পেমেন্ট ও শিপিংয়ের ব্যবস্থা যুক্ত হবে, তখন ইনশাআল্লাহ এমন ঝুঁকি অনেক কমে আসবে এবং তখন প্ল্যাটফর্ম থেকে আরও পূর্ণাঙ্গ নিরাপত্তা ব্যবস্থা নেওয়া হবে, ইনশাআল্লাহ।
+            </div>
+        </section>
+
+        <section class="card-3d">
+            <h2 class="section-title"><i class="fa-solid fa-bullseye" aria-hidden="true"></i> আমাদের লক্ষ্য / Our Mission</h2>
+            <p class="text-bn">
+                আমাদের লক্ষ্য হলো শিক্ষার্থীদের কাছে সাশ্রয়ী মূল্যে বই পৌঁছে দেওয়া এবং ব্যবহৃত বই অন্যদের কাছে বিক্রির সুযোগ তৈরি করা।
+            </p>
+            <ul class="mission-list">
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>শিক্ষার্থীদের পুরোনো ও নতুন বই কেনাবেচা সহজ করা।</span></li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>প্রয়োজনীয় বই তুলনামূলক সাশ্রয়ী মূল্যে পাওয়ার সুযোগ তৈরি করা।</span></li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>ব্যবহৃত বই পুনরায় ব্যবহারে উৎসাহিত করা।</span></li>
+                <li><i class="fa-solid fa-circle-check" aria-hidden="true"></i><span>শিক্ষার্থীদের জন্য একটি সহায়ক অনলাইন কমিউনিটি গড়ে তোলা।</span></li>
+            </ul>
+        </section>
+
+        <section class="card-3d">
+            <h2 class="section-title"><i class="fa-solid fa-seedling" aria-hidden="true"></i> ভবিষ্যৎ পরিকল্পনা / Our Vision</h2>
+            <p class="text-bn">
+                বর্তমানে KroyKori বই কেনাবেচার ওপর গুরুত্ব দিচ্ছে। ভবিষ্যতে ব্যবহারকারীদের চাহিদা ও সাড়া অনুযায়ী KroyKori আরও বিস্তৃত Marketplace হিসেবে গড়ে তোলার পরিকল্পনা রয়েছে, ইনশাআল্লাহ।
+            </p>
+            <p class="text-en">
+                Currently focused on book buying and selling for students, KroyKori aims to grow alongside its users and may expand into a broader marketplace in the future, InshaAllah.
+            </p>
+        </section>
+
+        <section class="card-3d">
+            <h2 class="section-title"><i class="fa-solid fa-address-card" aria-hidden="true"></i> Admin Contact Information</h2>
+            <div class="contact-box">
+                <div class="contact-line">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span>Email: <strong>abdullahtanim93@gmail.com</strong></span>
+                </div>
+                <div class="contact-line">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <span>Facebook: <strong>https://www.facebook.com/share/18dCP3TBrU/</strong></span>
+                </div>
+                <a href="https://www.facebook.com/share/18dCP3TBrU/" target="_blank" rel="noopener noreferrer" class="btn-gold">
+                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                    <span>Contact Admin on Facebook</span>
+                </a>
+            </div>
+        </section>
+
+        <div class="bottom-home-bar">
+            <a href="index.html" class="home-footer-btn">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>
+                <span>হোম পেজে ফিরে যান (index.html)</span>
+            </a>
+        </div>
+    </main>
+</body>
+</html>

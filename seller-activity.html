@@ -1,0 +1,1817 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seller Activity - KroyKori | বিক্রেতা কার্যক্রম ড্যাশবোর্ড</title>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #4a0e17;
+            --primary-green: #0a4d2e;
+            --green-vibrant: #107c49;
+            --accent-gold: #d4af37;
+            --gold-light: #f7e7b4;
+            --fb-bg: #eef2f0;
+            --card-bg: #ffffff;
+            --text-dark: #1c1e21;
+            --text-muted: #5f6670;
+            --border-soft: rgba(10, 77, 46, 0.14);
+            --fb-3d-shadow: 0 2px 4px rgba(0, 0, 0, 0.06), 0 8px 20px rgba(10, 77, 46, 0.09);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Hind Siliguri', 'Poppins', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: clip;
+        }
+
+        body {
+            background-color: var(--fb-bg);
+            color: var(--text-dark);
+            padding-top: 68px;
+            padding-bottom: 92px;
+        }
+
+        /* ================= TOP HEADER ================= */
+        .top-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 58%, #107c49 100%);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 14px;
+            z-index: 1000;
+            box-shadow: 0 5px 16px rgba(7, 56, 33, 0.25);
+            border-bottom: 2px solid var(--accent-gold);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 0;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(212, 175, 55, 0.55);
+            color: var(--gold-light);
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .brand-logo {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .brand-logo .k-gold {
+            color: var(--accent-gold);
+        }
+
+        .header-home-btn {
+            color: var(--gold-light);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 11px;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        button:focus-visible,
+        a:focus-visible,
+        input:focus-visible,
+        select:focus-visible,
+        textarea:focus-visible {
+            outline: 2px solid var(--accent-gold);
+            outline-offset: 2px;
+        }
+
+        /* ================= THREE-DOT DROPDOWN MENU ================= */
+        .dropdown-menu {
+            position: fixed;
+            top: 66px;
+            left: 12px;
+            width: 245px;
+            max-width: calc(100vw - 24px);
+            max-height: calc(100vh - 80px);
+            overflow-y: auto;
+            background: #ffffff;
+            border-radius: 14px;
+            border: 1.5px solid rgba(212, 175, 55, 0.5);
+            padding: 6px;
+            display: none;
+            flex-direction: column;
+            gap: 3px;
+            z-index: 1002;
+            box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+        }
+
+        .dropdown-menu.active {
+            display: flex;
+        }
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 13.5px;
+            border-radius: 10px;
+        }
+
+        .dropdown-item i {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #e6f4ed;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .dropdown-item:hover {
+            background: #f0fdf4;
+            color: var(--primary-green);
+        }
+
+        .dropdown-divider {
+            height: 1px;
+            background: #e2e8f0;
+            margin: 3px 6px;
+        }
+
+        /* ================= MAIN CONTAINER & CARDS ================= */
+        .page-container {
+            max-width: 720px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 10px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .surface-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            border: 1px solid var(--border-soft);
+            box-shadow: var(--fb-3d-shadow);
+            overflow: hidden;
+        }
+
+        .card-pad {
+            padding: 15px 16px;
+        }
+
+        /* ================= SELLER HERO BANNER ================= */
+        .seller-hero {
+            background: linear-gradient(135deg, #073821 0%, var(--primary-green) 62%, #107c49 100%);
+            color: #ffffff;
+            border: 1.5px solid rgba(212, 175, 55, 0.72);
+            padding: 16px 18px;
+        }
+
+        .hero-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(0, 0, 0, 0.28);
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            color: var(--gold-light);
+            font-size: 11.5px;
+            font-weight: 600;
+            padding: 3px 11px;
+            border-radius: 999px;
+        }
+
+        .status-notice-pill {
+            font-size: 11px;
+            font-weight: 700;
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #f59e0b;
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        .seller-hero h1 {
+            font-size: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 5px;
+        }
+
+        .seller-hero h1 span {
+            color: var(--accent-gold);
+        }
+
+        .seller-hero p {
+            font-size: 13px;
+            color: #e2e8f0;
+            line-height: 1.55;
+        }
+
+        .quick-nav-strip {
+            margin-top: 12px;
+            padding-top: 11px;
+            border-top: 1px solid rgba(247, 231, 180, 0.24);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .quick-nav-link {
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 6px 11px;
+            border-radius: 9px;
+            border: 1px solid rgba(247, 231, 180, 0.55);
+            background: rgba(255, 255, 255, 0.12);
+            color: #ffffff;
+        }
+
+        .quick-nav-link.gold {
+            background: linear-gradient(145deg, #f7e7b4, var(--accent-gold));
+            color: #073821;
+            border-color: #fff3c4;
+        }
+
+        /* ================= SECTION HEADERS ================= */
+        .section-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e6ece9;
+        }
+
+        .section-heading {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .section-sub-tag {
+            font-size: 11px;
+            font-weight: 600;
+            background: #fef9e7;
+            color: #855806;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            padding: 2px 9px;
+            border-radius: 999px;
+        }
+
+        /* ================= 2. SUMMARY CARDS ================= */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        @media (min-width: 560px) {
+            .summary-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+            }
+        }
+
+        .stat-card {
+            background: #f8fbf9;
+            border: 1px solid rgba(10, 77, 46, 0.16);
+            border-radius: 13px;
+            padding: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            min-width: 0;
+        }
+
+        .stat-card-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .stat-card-title {
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .stat-icon-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 9px;
+            background: #e6f4ed;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            color: var(--primary-green);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            flex-shrink: 0;
+        }
+
+        .stat-value {
+            font-size: 19px;
+            font-weight: 700;
+            color: var(--primary-green);
+            line-height: 1.25;
+            margin-top: 2px;
+        }
+
+        .stat-value.na-text {
+            font-size: 13px;
+            font-weight: 700;
+            color: #855806;
+        }
+
+        .stat-desc {
+            font-size: 11px;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* ================= 3. MY BOOK LISTINGS ================= */
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 12px;
+        }
+
+        .filter-pill-btn {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-dark);
+            font-size: 12px;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+            cursor: pointer;
+        }
+
+        .filter-pill-btn.active {
+            background: var(--primary-green);
+            color: #ffffff;
+            border-color: var(--primary-green);
+        }
+
+        .listings-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .book-listing-item {
+            display: flex;
+            gap: 12px;
+            background: #ffffff;
+            border: 1px solid #e1e8e4;
+            border-radius: 13px;
+            padding: 11px;
+            align-items: flex-start;
+        }
+
+        .book-cover-box {
+            width: 68px;
+            height: 82px;
+            border-radius: 10px;
+            border: 1.5px solid rgba(212, 175, 55, 0.55);
+            background: linear-gradient(145deg, #073821, #107c49);
+            color: var(--gold-light);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            font-size: 10px;
+            font-weight: 700;
+            flex-shrink: 0;
+            text-align: center;
+            padding: 4px;
+        }
+
+        .book-cover-box i {
+            font-size: 20px;
+            color: var(--accent-gold);
+        }
+
+        .book-listing-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .book-listing-top {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .book-listing-title {
+            font-size: 14.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            line-height: 1.35;
+            word-break: break-word;
+        }
+
+        .status-chip {
+            font-size: 10.5px;
+            font-weight: 700;
+            padding: 2px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .status-chip.active {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #4ade80;
+        }
+
+        .status-chip.pending {
+            background: #fef3c7;
+            color: #92400e;
+            border: 1px solid #fbbf24;
+        }
+
+        .status-chip.sold {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+        }
+
+        .book-meta-grid {
+            margin-top: 5px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .book-price-highlight {
+            font-weight: 700;
+            color: var(--primary-green);
+        }
+
+        .book-actions-row {
+            margin-top: 9px;
+            padding-top: 7px;
+            border-top: 1px solid #f1f5f9;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .action-btn {
+            border: 1px solid #cbd5e1;
+            background: #f8fafc;
+            color: var(--text-dark);
+            font-size: 11.5px;
+            font-weight: 700;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .action-btn:hover {
+            background: #ecfdf5;
+            border-color: var(--accent-gold);
+        }
+
+        .action-btn.sold {
+            color: var(--primary-green);
+            background: #f0fdf4;
+            border-color: rgba(10, 77, 46, 0.3);
+        }
+
+        .action-btn.danger {
+            color: #b91c1c;
+            background: #fef2f2;
+            border-color: #fecaca;
+        }
+
+        /* ================= 4. RECENT SELLER ACTIVITY TIMELINE ================= */
+        .timeline-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding: 10px 12px 10px 14px;
+            background: #f8fbf9;
+            border: 1px solid #e1e8e4;
+            border-left: 3.5px solid var(--primary-green);
+            border-radius: 11px;
+        }
+
+        .timeline-item-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .timeline-item-title i {
+            color: var(--green-vibrant);
+        }
+
+        .timeline-item-detail {
+            font-size: 12px;
+            color: #334155;
+            margin-top: 3px;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .timeline-item-time {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            display: block;
+        }
+
+        .empty-state-box {
+            text-align: center;
+            padding: 22px 14px;
+            background: #f8fafb;
+            border: 1px dashed #cbd5e1;
+            border-radius: 12px;
+            color: var(--text-muted);
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty-state-box i {
+            font-size: 22px;
+            color: var(--primary-green);
+            display: block;
+            margin-bottom: 6px;
+        }
+
+        /* ================= MODALS (VIEW / EDIT / CONFIRM) ================= */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(7, 28, 18, 0.72);
+            z-index: 2100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 520px;
+            max-height: 90vh;
+            background: #ffffff;
+            border-radius: 18px;
+            border: 2px solid var(--accent-gold);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .modal-head {
+            background: linear-gradient(135deg, #073821, var(--primary-green));
+            color: #ffffff;
+            padding: 12px 15px;
+            border-bottom: 2px solid var(--accent-gold);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .modal-head h2 {
+            font-size: 15.5px;
+            font-weight: 700;
+            color: var(--gold-light);
+        }
+
+        .modal-x-btn {
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
+            border: 1px solid rgba(247, 231, 180, 0.6);
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-body {
+            padding: 15px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .input-group label {
+            font-size: 12.5px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .input-group input,
+        .input-group select,
+        .input-group textarea {
+            width: 100%;
+            padding: 8px 11px;
+            border-radius: 10px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 13px;
+            color: var(--text-dark);
+            background: #ffffff;
+        }
+
+        .two-col-inputs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+        }
+
+        @media (max-width: 460px) {
+            .two-col-inputs {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .err-banner {
+            display: none;
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+            padding: 8px 11px;
+            border-radius: 9px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .err-banner.show {
+            display: block;
+        }
+
+        .modal-foot {
+            padding: 11px 15px;
+            background: #f4fbf7;
+            border-top: 1px solid #dce8e2;
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+        .btn-cancel {
+            border: 1px solid #cbd5e1;
+            background: #ffffff;
+            color: var(--text-dark);
+            padding: 8px 13px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            border: 1.5px solid var(--accent-gold);
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-danger {
+            border: 1.5px solid #ef4444;
+            background: #b91c1c;
+            color: #ffffff;
+            padding: 8px 15px;
+            border-radius: 10px;
+            font-size: 12.5px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ================= 5-ITEM BOTTOM NAVIGATION ================= */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 64px;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 4px;
+            box-shadow: 0 -6px 20px rgba(10, 77, 46, 0.11);
+            border-top: 1px solid rgba(10, 77, 46, 0.14);
+            z-index: 1000;
+        }
+
+        .nav-tab-btn {
+            flex: 1;
+            height: 100%;
+            min-height: 44px;
+            background: transparent;
+            border: none;
+            text-decoration: none;
+            color: var(--text-muted);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-size: 10.5px;
+            font-weight: 600;
+            gap: 3px;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .nav-tab-btn i {
+            font-size: 17px;
+        }
+
+        .nav-center-slot {
+            flex: 1.25;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .nav-center-floating-btn {
+            text-decoration: none;
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, var(--green-vibrant), var(--primary-green));
+            color: #ffffff;
+            border: 3px solid var(--accent-gold);
+            box-shadow: 0 -2px 10px rgba(10, 77, 46, 0.2), 0 8px 18px rgba(10, 77, 46, 0.42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transform: translateY(-18px);
+            text-align: center;
+            padding: 4px;
+        }
+
+        .nav-center-floating-btn i {
+            font-size: 19px;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .nav-center-floating-btn span {
+            font-size: 8.8px;
+            font-weight: 700;
+            line-height: 1.1;
+            color: #ffffff;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 88px;
+            left: 50%;
+            transform: translateX(-50%) translateY(16px);
+            background: #0a4d2e;
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12.5px;
+            font-weight: 600;
+            border: 1px solid var(--accent-gold);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            z-index: 2500;
+            max-width: calc(100vw - 24px);
+            text-align: center;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .toast-msg {
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ================= TOP HEADER ================= -->
+    <header class="top-header">
+        <div class="header-left">
+            <button type="button" class="icon-btn" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="sellerNavDropdown">
+                <i class="fa-solid fa-ellipsis-vertical" aria-hidden="true"></i>
+            </button>
+            <a href="index.html" class="brand-logo" aria-label="KroyKori Home">
+                <i class="fa-solid fa-book-open-reader" style="color: var(--accent-gold);" aria-hidden="true"></i>
+                <span><b class="k-gold">K</b>roy<b class="k-gold">K</b>ori</span>
+            </a>
+        </div>
+
+        <a href="index.html" class="header-home-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+    </header>
+
+    <!-- ================= DROPDOWN NAVIGATION MENU ================= -->
+    <nav class="dropdown-menu" id="sellerNavDropdown" aria-label="Dashboard Navigation">
+        <a href="index.html" class="dropdown-item">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home (index.html)</span>
+        </a>
+        <a href="profile.html" class="dropdown-item">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>Profile (profile.html)</span>
+        </a>
+        <a href="studentcorner.html" class="dropdown-item">
+            <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+            <span>Student Corner</span>
+        </a>
+        <a href="saved.html" class="dropdown-item">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved Books</span>
+        </a>
+        <div class="dropdown-divider" role="separator"></div>
+        <a href="buyer-activity.html" class="dropdown-item">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span>Buyer Activity</span>
+        </a>
+    </nav>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="page-container">
+
+        <!-- 1. SELLER HEADER & QUICK NAVIGATION -->
+        <section class="surface-card seller-hero" aria-label="Seller Activity Header">
+            <div class="hero-top-row">
+                <span class="hero-badge">
+                    <i class="fa-solid fa-chart-line" aria-hidden="true"></i> Seller Activity Dashboard
+                </span>
+                <span class="status-notice-pill">Firebase সংযুক্ত নয় • Local Demo Data</span>
+            </div>
+            <h1>বিক্রেতা কার্যক্রম ও <span>বই লিস্টিং ব্যবস্থাপনা</span></h1>
+            <p>
+                আপনার সংরক্ষিত বইয়ের Listing-গুলোর অবস্থা দেখুন, Edit/Sold/Delete করুন এবং সাম্প্রতিক কার্যক্রম পর্যবেক্ষণ করুন। (বর্তমানে কোনো প্রকৃত বিক্রি বা লাইভ সার্ভার অ্যানালিটিক্স সক্রিয় নয়।)
+            </p>
+            <div class="quick-nav-strip">
+                <a href="profile.html" class="quick-nav-link gold">
+                    <i class="fa-solid fa-user-pen" aria-hidden="true"></i>
+                    <span>Profile</span>
+                </a>
+                <a href="studentcorner.html" class="quick-nav-link">
+                    <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                    <span>Student Corner</span>
+                </a>
+                <a href="saved.html" class="quick-nav-link">
+                    <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+                    <span>Saved</span>
+                </a>
+                <a href="buyer-activity.html" class="quick-nav-link">
+                    <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+                    <span>Buyer Activity</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. SELLER DASHBOARD SUMMARY -->
+        <section class="surface-card" aria-labelledby="summaryHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="summaryHeading">
+                        <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+                        <span>Seller Dashboard Summary</span>
+                    </h2>
+                    <span class="section-sub-tag">Local Demo State</span>
+                </div>
+
+                <div class="summary-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Total Listings</span>
+                            <span class="stat-icon-box"><i class="fa-solid fa-book" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value" id="sumTotalListings">0</div>
+                        <div class="stat-desc">আপনার মোট যুক্ত করা বই (Local Demo)</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Active Listings</span>
+                            <span class="stat-icon-box"><i class="fa-solid fa-circle-check" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value" id="sumActiveListings">0</div>
+                        <div class="stat-desc">বর্তমানে সক্রিয় প্রিভিউ লিস্টিং</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Pending Listings</span>
+                            <span class="stat-icon-box"><i class="fa-regular fa-clock" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value" id="sumPendingListings">0</div>
+                        <div class="stat-desc">অপেক্ষমাণ লিস্টিং (Local State)</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Sold Books</span>
+                            <span class="stat-icon-box"><i class="fa-solid fa-tag" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value" id="sumSoldBooks">0</div>
+                        <div class="stat-desc">Sold চিহ্নিত ডেমো বই (বাস্তব বিক্রি নয়)</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Total Book Views</span>
+                            <span class="stat-icon-box"><i class="fa-regular fa-eye" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value na-text">Not Available Yet</div>
+                        <div class="stat-desc">Firebase সংযুক্ত হলে লাইভ Views আসবে</div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-card-head">
+                            <span class="stat-card-title">Saved by Buyers</span>
+                            <span class="stat-icon-box"><i class="fa-regular fa-bookmark" aria-hidden="true"></i></span>
+                        </div>
+                        <div class="stat-value na-text">Not Available Yet</div>
+                        <div class="stat-desc">ক্রেতাদের ক্লাউড Save তথ্য এখনো যুক্ত নয়</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. MY BOOK LISTINGS -->
+        <section class="surface-card" aria-labelledby="myListingsHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="myListingsHeading">
+                        <i class="fa-solid fa-books" aria-hidden="true"></i>
+                        <span>My Book Listings</span>
+                    </h2>
+                    <span class="section-sub-tag">ownerUid যাচাইকৃত</span>
+                </div>
+
+                <div class="filter-pills" role="group" aria-label="Listing Status Filter">
+                    <button type="button" class="filter-pill-btn active" data-filter="all">সব Listing</button>
+                    <button type="button" class="filter-pill-btn" data-filter="active">Active</button>
+                    <button type="button" class="filter-pill-btn" data-filter="pending">Pending</button>
+                    <button type="button" class="filter-pill-btn" data-filter="sold">Sold</button>
+                </div>
+
+                <div class="listings-stack" id="sellerListingsContainer"></div>
+            </div>
+        </section>
+
+        <!-- 4. RECENT SELLER ACTIVITY -->
+        <section class="surface-card" aria-labelledby="activityHeading">
+            <div class="card-pad">
+                <div class="section-top">
+                    <h2 class="section-heading" id="activityHeading">
+                        <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                        <span>Recent Seller Activity</span>
+                    </h2>
+                    <span class="section-sub-tag">Local Session Log</span>
+                </div>
+
+                <div class="timeline-list" id="sellerActivityTimeline"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================= VIEW LISTING MODAL ================= -->
+    <div class="modal-backdrop" id="viewListingModal" role="dialog" aria-modal="true" aria-labelledby="viewListingHeading">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="viewListingHeading">বইয়ের লিস্টিং বিবরণ</h2>
+                <button type="button" class="modal-x-btn" id="closeViewModalBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <div class="modal-body" id="viewListingBody"></div>
+            <div class="modal-foot">
+                <button type="button" class="btn-primary" id="doneViewModalBtn">ঠিক আছে</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EDIT LISTING MODAL ================= -->
+    <div class="modal-backdrop" id="editListingModal" role="dialog" aria-modal="true" aria-labelledby="editListingHeading">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h2 id="editListingHeading">Edit Book Listing (Local Demo)</h2>
+                <button type="button" class="modal-x-btn" id="closeEditModalBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <form id="editListingForm" class="modal-body" novalidate>
+                <div class="err-banner" id="editListingErr" role="alert"></div>
+
+                <div class="input-group">
+                    <label for="editBookTitle">Book Title *</label>
+                    <input type="text" id="editBookTitle" maxlength="160" required>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="editBookCategory">Category *</label>
+                        <select id="editBookCategory">
+                            <option value="Class 6–10">Class 6–10</option>
+                            <option value="SSC">SSC</option>
+                            <option value="HSC">HSC</option>
+                            <option value="Admission">Admission</option>
+                            <option value="University">University</option>
+                            <option value="Others">Others</option>
+                        </select>
+                    </div>
+                    <div class="input-group">
+                        <label for="editBookPrice">Price *</label>
+                        <input type="text" id="editBookPrice" maxlength="30" required>
+                    </div>
+                </div>
+
+                <div class="two-col-inputs">
+                    <div class="input-group">
+                        <label for="editBookAuthor">Author</label>
+                        <input type="text" id="editBookAuthor" maxlength="120">
+                    </div>
+                    <div class="input-group">
+                        <label for="editBookPublisher">Publisher</label>
+                        <input type="text" id="editBookPublisher" maxlength="120">
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label for="editBookCondition">Condition</label>
+                    <input type="text" id="editBookCondition" maxlength="140">
+                </div>
+
+                <div class="input-group">
+                    <label for="editBookDescription">Description</label>
+                    <textarea id="editBookDescription" rows="3" maxlength="800"></textarea>
+                </div>
+            </form>
+            <div class="modal-foot">
+                <button type="button" class="btn-cancel" id="cancelEditModalBtn">বাতিল</button>
+                <button type="submit" form="editListingForm" class="btn-primary">সংরক্ষণ করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CONFIRMATION MODAL (EDIT / DELETE) ================= -->
+    <div class="modal-backdrop" id="confirmActionModal" role="dialog" aria-modal="true" aria-labelledby="confirmModalTitle">
+        <div class="modal-box" style="max-width: 420px;">
+            <div class="modal-head">
+                <h2 id="confirmModalTitle">নিশ্চিত করুন</h2>
+                <button type="button" class="modal-x-btn" id="closeConfirmModalBtn" aria-label="বন্ধ করুন">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmModalMessage" style="font-size: 13.5px; color: var(--text-dark); line-height: 1.6;"></p>
+            </div>
+            <div class="modal-foot">
+                <button type="button" class="btn-cancel" id="cancelConfirmBtn">না, থাক</button>
+                <button type="button" class="btn-danger" id="proceedConfirmBtn">নিশ্চিত করুন</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Popup -->
+    <div class="toast-msg" id="toastMsg" role="status" aria-live="polite"></div>
+
+    <!-- ================= 5-ITEM BOTTOM NAVIGATION ================= -->
+    <nav class="bottom-nav" aria-label="Bottom Navigation">
+        <a href="index.html" class="nav-tab-btn">
+            <i class="fa-solid fa-house" aria-hidden="true"></i>
+            <span>Home</span>
+        </a>
+
+        <a href="buyer-activity.html" class="nav-tab-btn">
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            <span>Buyer</span>
+        </a>
+
+        <div class="nav-center-slot">
+            <a href="studentcorner.html" class="nav-center-floating-btn" aria-label="Student Corner">
+                <i class="fa-solid fa-graduation-cap" aria-hidden="true"></i>
+                <span>Student Corner</span>
+            </a>
+        </div>
+
+        <a href="saved.html" class="nav-tab-btn">
+            <i class="fa-regular fa-bookmark" aria-hidden="true"></i>
+            <span>Saved</span>
+        </a>
+
+        <a href="profile.html" class="nav-tab-btn">
+            <i class="fa-solid fa-user" aria-hidden="true"></i>
+            <span>Profile</span>
+        </a>
+    </nav>
+
+    <script>
+        // ================= FIRESTORE-COMPATIBLE SELLER ACTIVITY ARCHITECTURE =================
+        // Note: Firebase is NOT connected yet.
+        // Reads existing profile data from `kroykori_profile_phase1_v1` without deleting existing data.
+        // Seller activity log is stored in `kroykori_seller_activity_v1` (local browser demo log).
+        // Future Firestore structure:
+        //   - Listings: `books/{bookId}` filtered by `ownerUid == currentUser.uid`
+        //   - Activity: `users/{uid}/sellerActivity/{activityId}`
+        const PROFILE_STORAGE_KEY = 'kroykori_profile_phase1_v1';
+        const SELLER_ACTIVITY_KEY = 'kroykori_seller_activity_v1';
+
+        const DEFAULT_SELLER_SEED = {
+            uid: 'local_guest_user',
+            fullName: 'KroyKori Student Member',
+            listings: [
+                {
+                    id: 'demo-book-1',
+                    ownerUid: 'local_guest_user',
+                    title: 'উচ্চমাধ্যমিক সমাজকর্ম ১ম ও ২য় পত্র (গাইডসহ)',
+                    author: 'ড. মো. আনোয়ার হোসেন',
+                    publisher: 'লেকচার পাবলিকেশন্স',
+                    category: 'HSC',
+                    classOrExam: 'HSC মানবিক বিভাগ',
+                    academicYear: '২০২৬',
+                    condition: 'ভালো অবস্থা, ছেঁড়া নেই',
+                    price: '৳ ৩২০',
+                    description: 'HSC পরীক্ষার প্রস্তুতির জন্য ব্যবহৃত বই ও গাইড।',
+                    location: 'ভোলা • বোরহানউদ্দিন',
+                    dateAdded: 'Demo Preview',
+                    status: 'active'
+                },
+                {
+                    id: 'demo-book-2',
+                    ownerUid: 'local_guest_user',
+                    title: 'SSC গণিত পূর্ণাঙ্গ টেস্ট পেপার',
+                    author: '',
+                    publisher: 'পাঞ্জেরী পাবলিকেশন্স',
+                    category: 'SSC',
+                    classOrExam: 'SSC',
+                    academicYear: '২০২৫',
+                    condition: 'প্রায় নতুনের মতো',
+                    price: '৳ ২৫০',
+                    description: 'পরিচ্ছন্ন কপি, কোনো পাতা ছেঁড়া নেই।',
+                    location: 'বরিশাল • বরিশাল সদর',
+                    dateAdded: 'Demo Preview',
+                    status: 'sold'
+                }
+            ]
+        };
+
+        function readProfileStoreSafe() {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) {
+                    return JSON.parse(JSON.stringify(DEFAULT_SELLER_SEED));
+                }
+                const raw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+                if (!raw) return JSON.parse(JSON.stringify(DEFAULT_SELLER_SEED));
+                const parsed = JSON.parse(raw);
+                if (!parsed || typeof parsed !== 'object') {
+                    return JSON.parse(JSON.stringify(DEFAULT_SELLER_SEED));
+                }
+
+                const uid = typeof parsed.uid === 'string' && parsed.uid.trim() ? parsed.uid.trim() : DEFAULT_SELLER_SEED.uid;
+                const fullName = typeof parsed.fullName === 'string' && parsed.fullName.trim() ? parsed.fullName.trim() : DEFAULT_SELLER_SEED.fullName;
+                const listings = Array.isArray(parsed.listings)
+                    ? parsed.listings.map((item, idx) => ({
+                        id: String((item && item.id) || `demo-book-${idx + 1}`),
+                        ownerUid: typeof (item && item.ownerUid) === 'string' && item.ownerUid.trim() ? item.ownerUid.trim() : uid,
+                        title: String((item && item.title) || 'বইয়ের নাম').slice(0, 160),
+                        author: String((item && item.author) || '').slice(0, 120),
+                        publisher: String((item && item.publisher) || '').slice(0, 120),
+                        category: String((item && item.category) || 'Others').slice(0, 40),
+                        classOrExam: String((item && item.classOrExam) || '').slice(0, 100),
+                        academicYear: String((item && item.academicYear) || '').slice(0, 30),
+                        condition: String((item && item.condition) || '').slice(0, 140),
+                        price: String((item && item.price) || '').slice(0, 30),
+                        description: String((item && item.description) || '').slice(0, 800),
+                        location: String((item && item.location) || '').slice(0, 120),
+                        dateAdded: String((item && item.dateAdded) || 'Local Preview').slice(0, 40),
+                        status: ['active', 'pending', 'sold'].includes(item && item.status) ? item.status : 'active'
+                    }))
+                    : [];
+
+                return { uid, fullName, listings };
+            } catch (err) {
+                return JSON.parse(JSON.stringify(DEFAULT_SELLER_SEED));
+            }
+        }
+
+        function writeProfileListingsSafe(updatedListings) {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return false;
+                const existingRaw = window.localStorage.getItem(PROFILE_STORAGE_KEY);
+                let baseObj = {};
+                if (existingRaw) {
+                    const p = JSON.parse(existingRaw);
+                    if (p && typeof p === 'object') baseObj = p;
+                }
+                if (!baseObj.uid) baseObj.uid = DEFAULT_SELLER_SEED.uid;
+                if (!baseObj.fullName) baseObj.fullName = DEFAULT_SELLER_SEED.fullName;
+                baseObj.listings = updatedListings;
+                window.localStorage.setItem(PROFILE_STORAGE_KEY, JSON.stringify(baseObj));
+                return true;
+            } catch (err) {
+                return false;
+            }
+        }
+
+        function readSellerActivityLog() {
+            try {
+                if (typeof window === 'undefined' || !window.localStorage) return [];
+                const raw = window.localStorage.getItem(SELLER_ACTIVITY_KEY);
+                if (!raw) return [];
+                const parsed = JSON.parse(raw);
+                if (!Array.isArray(parsed)) return [];
+                return parsed
+                    .filter((act) => act && typeof act === 'object' && typeof act.actionText === 'string')
+                    .slice(0, 30);
+            } catch (err) {
+                return [];
+            }
+        }
+
+        function appendSellerActivity(type, actionText, detailText) {
+            try {
+                const list = readSellerActivityLog();
+                const nowLabel = new Date().toLocaleString('bn-BD', {
+                    year: 'numeric',
+                    month: 'short',
+                    day: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                list.unshift({
+                    id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    type: String(type || 'update'),
+                    actionText: String(actionText || '').slice(0, 140),
+                    detailText: String(detailText || '').slice(0, 220),
+                    timestamp: nowLabel
+                });
+                if (window.localStorage) {
+                    window.localStorage.setItem(SELLER_ACTIVITY_KEY, JSON.stringify(list.slice(0, 30)));
+                }
+            } catch (err) {
+                // Keep UI working even if storage is unavailable
+            }
+            renderActivityTimeline();
+        }
+
+        let sellerStore = readProfileStoreSafe();
+        let activeFilterStatus = 'all';
+        let editingBookId = null;
+        let pendingConfirmCallback = null;
+        let lastFocusedTrigger = null;
+
+        function isOwnedByCurrentSeller(item) {
+            return Boolean(item && sellerStore.uid && item.ownerUid === sellerStore.uid);
+        }
+
+        window.KroyKoriSellerActivity = {
+            getOwnedListings: () => sellerStore.listings.filter(isOwnedByCurrentSeller),
+            getActivityLog: readSellerActivityLog
+        };
+
+        // ================= TOAST & DROPDOWN MENU =================
+        const toastEl = document.getElementById('toastMsg');
+        let toastTimer = null;
+        function showToast(msg) {
+            toastEl.textContent = String(msg || '');
+            toastEl.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2300);
+        }
+
+        const menuToggle = document.getElementById('menuToggle');
+        const sellerNavDropdown = document.getElementById('sellerNavDropdown');
+        menuToggle.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isOpen = sellerNavDropdown.classList.toggle('active');
+            menuToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+        document.addEventListener('click', (e) => {
+            if (!sellerNavDropdown.contains(e.target) && !menuToggle.contains(e.target)) {
+                sellerNavDropdown.classList.remove('active');
+                menuToggle.setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ================= RENDER SUMMARY CARDS =================
+        function renderSummaryCards() {
+            const owned = sellerStore.listings.filter(isOwnedByCurrentSeller);
+            const activeCount = owned.filter((b) => b.status === 'active').length;
+            const pendingCount = owned.filter((b) => b.status === 'pending').length;
+            const soldCount = owned.filter((b) => b.status === 'sold').length;
+
+            document.getElementById('sumTotalListings').textContent = String(owned.length);
+            document.getElementById('sumActiveListings').textContent = String(activeCount);
+            document.getElementById('sumPendingListings').textContent = String(pendingCount);
+            document.getElementById('sumSoldBooks').textContent = String(soldCount);
+        }
+
+        // ================= CONFIRMATION MODAL =================
+        const confirmModal = document.getElementById('confirmActionModal');
+        const confirmMessageEl = document.getElementById('confirmModalMessage');
+        const proceedConfirmBtn = document.getElementById('proceedConfirmBtn');
+
+        function openConfirmModal(message, onConfirm) {
+            lastFocusedTrigger = document.activeElement;
+            confirmMessageEl.textContent = message;
+            pendingConfirmCallback = typeof onConfirm === 'function' ? onConfirm : null;
+            confirmModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            proceedConfirmBtn.focus();
+        }
+
+        function closeConfirmModal() {
+            confirmModal.classList.remove('open');
+            document.body.style.overflow = '';
+            pendingConfirmCallback = null;
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+        }
+
+        document.getElementById('closeConfirmModalBtn').addEventListener('click', closeConfirmModal);
+        document.getElementById('cancelConfirmBtn').addEventListener('click', closeConfirmModal);
+        confirmModal.addEventListener('click', (e) => {
+            if (e.target === confirmModal) closeConfirmModal();
+        });
+        proceedConfirmBtn.addEventListener('click', () => {
+            const fn = pendingConfirmCallback;
+            closeConfirmModal();
+            if (fn) fn();
+        });
+
+        // ================= VIEW LISTING MODAL =================
+        const viewModal = document.getElementById('viewListingModal');
+        const viewModalBody = document.getElementById('viewListingBody');
+
+        function openViewListingModal(book) {
+            if (!book) return;
+            lastFocusedTrigger = document.activeElement;
+            viewModalBody.replaceChildren();
+
+            const lines = [
+                { label: 'বইয়ের নাম', val: book.title },
+                { label: 'মূল্য', val: book.price || 'উল্লেখ নেই' },
+                { label: 'Category', val: book.category || 'উল্লেখ নেই' },
+                { label: 'লেখক', val: book.author || '' },
+                { label: 'প্রকাশনী', val: book.publisher || '' },
+                { label: 'শ্রেণি / পরীক্ষা', val: book.classOrExam || '' },
+                { label: 'শিক্ষাবর্ষ', val: book.academicYear || '' },
+                { label: 'অবস্থা', val: book.condition || '' },
+                { label: 'অবস্থান', val: book.location || '' },
+                { label: 'Status', val: book.status === 'sold' ? 'Sold' : book.status === 'pending' ? 'Pending' : 'Active' },
+                { label: 'যুক্ত করার সময়', val: book.dateAdded || 'Local Preview' },
+                { label: 'বিস্তারিত বিবরণ', val: book.description || '' }
+            ];
+
+            lines.forEach((row) => {
+                if (!row.val) return;
+                const box = document.createElement('div');
+                box.style.cssText = 'background:#f8fafb; border:1px solid #e2e8f0; border-radius:10px; padding:8px 11px;';
+                const k = document.createElement('div');
+                k.style.cssText = 'font-size:11px; font-weight:700; color:var(--text-muted);';
+                k.textContent = row.label;
+                const v = document.createElement('div');
+                v.style.cssText = 'font-size:13.5px; font-weight:600; color:var(--text-dark); margin-top:2px; word-break:break-word;';
+                v.textContent = row.val;
+                box.appendChild(k);
+                box.appendChild(v);
+                viewModalBody.appendChild(box);
+            });
+
+            viewModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('doneViewModalBtn').focus();
+        }
+
+        function closeViewListingModal() {
+            viewModal.classList.remove('open');
+            document.body.style.overflow = '';
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+        }
+
+        document.getElementById('closeViewModalBtn').addEventListener('click', closeViewListingModal);
+        document.getElementById('doneViewModalBtn').addEventListener('click', closeViewListingModal);
+        viewModal.addEventListener('click', (e) => {
+            if (e.target === viewModal) closeViewListingModal();
+        });
+
+        // ================= EDIT LISTING MODAL =================
+        const editModal = document.getElementById('editListingModal');
+        const editForm = document.getElementById('editListingForm');
+        const editErrEl = document.getElementById('editListingErr');
+
+        function openEditListingModal(book) {
+            if (!book || !isOwnedByCurrentSeller(book)) {
+                showToast('শুধুমাত্র নিজের Listing সম্পাদনা করা যাবে');
+                return;
+            }
+            lastFocusedTrigger = document.activeElement;
+            editingBookId = book.id;
+            editErrEl.classList.remove('show');
+            editErrEl.textContent = '';
+
+            document.getElementById('editBookTitle').value = book.title || '';
+            document.getElementById('editBookCategory').value = book.category || 'Others';
+            document.getElementById('editBookPrice').value = book.price || '';
+            document.getElementById('editBookAuthor').value = book.author || '';
+            document.getElementById('editBookPublisher').value = book.publisher || '';
+            document.getElementById('editBookCondition').value = book.condition || '';
+            document.getElementById('editBookDescription').value = book.description || '';
+
+            editModal.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            document.getElementById('editBookTitle').focus();
+        }
+
+        function closeEditListingModal() {
+            editModal.classList.remove('open');
+            document.body.style.overflow = '';
+            editingBookId = null;
+            if (lastFocusedTrigger && typeof lastFocusedTrigger.focus === 'function') {
+                lastFocusedTrigger.focus();
+            }
+        }
+
+        document.getElementById('closeEditModalBtn').addEventListener('click', closeEditListingModal);
+        document.getElementById('cancelEditModalBtn').addEventListener('click', closeEditListingModal);
+        editModal.addEventListener('click', (e) => {
+            if (e.target === editModal) closeEditListingModal();
+        });
+
+        editForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (!editingBookId) return;
+            const idx = sellerStore.listings.findIndex((x) => x.id === editingBookId);
+            if (idx < 0 || !isOwnedByCurrentSeller(sellerStore.listings[idx])) {
+                showToast('অনুমোদিত নয় এমন Listing পরিবর্তন করা যাবে না');
+                closeEditListingModal();
+                return;
+            }
+
+            const titleVal = document.getElementById('editBookTitle').value.trim();
+            const catVal = document.getElementById('editBookCategory').value.trim();
+            const rawPrice = document.getElementById('editBookPrice').value.trim();
+            const authorVal = document.getElementById('editBookAuthor').value.trim();
+            const pubVal = document.getElementById('editBookPublisher').value.trim();
+            const condVal = document.getElementById('editBookCondition').value.trim();
+            const descVal = document.getElementById('editBookDescription').value.trim();
+
+            if (!titleVal) {
+                editErrEl.textContent = 'বইয়ের নাম আবশ্যক।';
+                editErrEl.classList.add('show');
+                return;
+            }
+
+            const formattedPrice = rawPrice
+                ? (rawPrice.startsWith('৳') ? rawPrice : `৳ ${rawPrice}`)
+                : sellerStore.listings[idx].price;
+
+            sellerStore.listings[idx] = {
+                ...sellerStore.listings[idx],
+                title: titleVal,
+                category: catVal || 'Others',
+                price: formattedPrice,
+                author: authorVal,
+                publisher: pubVal,
+                condition: condVal,
+                description: descVal
+            };
+
+            writeProfileListingsSafe(sellerStore.listings);
+            renderSummaryCards();
+            renderSellerListings();
+            appendSellerActivity('edit', 'বইয়ের তথ্য Edit করা হয়েছে।', `${titleVal} (${formattedPrice || 'মূল্য অপরিবর্তিত'})`);
+            closeEditListingModal();
+            showToast('Listing তথ্য আপডেট হয়েছে (Local Demo)');
+        });
+
+        // ================= RENDER MY BOOK LISTINGS =================
+        function renderSellerListings() {
+            const container = document.getElementById('sellerListingsContainer');
+            container.replaceChildren();
+
+            const owned = sellerStore.listings.filter(isOwnedByCurrentSeller);
+            const filtered = activeFilterStatus === 'all'
+                ? owned
+                : owned.filter((b) => b.status === activeFilterStatus);
+
+            if (filtered.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state-box';
+                empty.innerHTML = `<i class="fa-regular fa-folder-open" aria-hidden="true"></i> এই বিভাগে কোনো বইয়ের Listing নেই। প্রোফাইল থেকে নতুন বই যুক্ত করলে এখানে দেখা যাবে।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            filtered.forEach((book) => {
+                const card = document.createElement('article');
+                card.className = 'book-listing-item';
+
+                const cover = document.createElement('div');
+                cover.className = 'book-cover-box';
+                cover.innerHTML = `<i class="fa-solid fa-book-open" aria-hidden="true"></i><span>${book.category || 'Book'}</span>`;
+
+                const body = document.createElement('div');
+                body.className = 'book-listing-body';
+
+                const top = document.createElement('div');
+                top.className = 'book-listing-top';
+
+                const title = document.createElement('h3');
+                title.className = 'book-listing-title';
+                title.textContent = book.title;
+
+                const statusClass = book.status === 'sold' ? 'sold' : book.status === 'pending' ? 'pending' : 'active';
+                const statusLabel = book.status === 'sold' ? 'Sold' : book.status === 'pending' ? 'Pending' : 'Active';
+
+                const chip = document.createElement('span');
+                chip.className = `status-chip ${statusClass}`;
+                chip.textContent = statusLabel;
+
+                top.appendChild(title);
+                top.appendChild(chip);
+
+                const meta = document.createElement('div');
+                meta.className = 'book-meta-grid';
+
+                if (book.price) {
+                    const pr = document.createElement('span');
+                    pr.className = 'book-price-highlight';
+                    pr.textContent = book.price;
+                    meta.appendChild(pr);
+                }
+                if (book.category) {
+                    const ct = document.createElement('span');
+                    ct.textContent = `Category: ${book.category}`;
+                    meta.appendChild(ct);
+                }
+                const pubAuth = [book.author ? `লেখক: ${book.author}` : '', book.publisher ? `প্রকাশনী: ${book.publisher}` : ''].filter(Boolean).join(' • ');
+                if (pubAuth) {
+                    const pa = document.createElement('span');
+                    pa.textContent = pubAuth;
+                    meta.appendChild(pa);
+                }
+                if (book.dateAdded) {
+                    const dt = document.createElement('span');
+                    dt.textContent = `যুক্ত: ${book.dateAdded}`;
+                    meta.appendChild(dt);
+                }
+
+                body.appendChild(top);
+                body.appendChild(meta);
+
+                const actions = document.createElement('div');
+                actions.className = 'book-actions-row';
+
+                const viewBtn = document.createElement('button');
+                viewBtn.type = 'button';
+                viewBtn.className = 'action-btn';
+                viewBtn.innerHTML = `<i class="fa-regular fa-eye" aria-hidden="true"></i> <span>View</span>`;
+                viewBtn.addEventListener('click', () => openViewListingModal(book));
+                actions.appendChild(viewBtn);
+
+                if (isOwnedByCurrentSeller(book)) {
+                    const editBtn = document.createElement('button');
+                    editBtn.type = 'button';
+                    editBtn.className = 'action-btn';
+                    editBtn.innerHTML = `<i class="fa-solid fa-pen" aria-hidden="true"></i> <span>Edit</span>`;
+                    editBtn.addEventListener('click', () => {
+                        openConfirmModal(`"${book.title}" Listing-টি Edit করতে চান?`, () => {
+                            openEditListingModal(book);
+                        });
+                    });
+
+                    const soldBtn = document.createElement('button');
+                    soldBtn.type = 'button';
+                    soldBtn.className = 'action-btn sold';
+                    soldBtn.innerHTML = `<i class="fa-solid fa-check" aria-hidden="true"></i> <span>${book.status === 'sold' ? 'Active করুন' : 'Mark as Sold'}</span>`;
+                    soldBtn.addEventListener('click', () => {
+                        const nextStatus = book.status === 'sold' ? 'active' : 'sold';
+                        book.status = nextStatus;
+                        writeProfileListingsSafe(sellerStore.listings);
+                        renderSummaryCards();
+                        renderSellerListings();
+                        if (nextStatus === 'sold') {
+                            appendSellerActivity('sold', 'বই Sold হিসেবে চিহ্নিত হয়েছে।', `${book.title} (Local Demo)`);
+                            showToast('বই Sold হিসেবে চিহ্নিত হয়েছে (Local Demo)');
+                        } else {
+                            appendSellerActivity('active', 'বই পুনরায় Active করা হয়েছে।', `${book.title} (Local Demo)`);
+                            showToast('বই Active করা হয়েছে (Local Demo)');
+                        }
+                    });
+
+                    const delBtn = document.createElement('button');
+                    delBtn.type = 'button';
+                    delBtn.className = 'action-btn danger';
+                    delBtn.innerHTML = `<i class="fa-solid fa-trash" aria-hidden="true"></i> <span>Delete</span>`;
+                    delBtn.addEventListener('click', () => {
+                        openConfirmModal(`আপনি কি নিশ্চিতভাবে "${book.title}" Listing-টি Delete করতে চান?`, () => {
+                            sellerStore.listings = sellerStore.listings.filter((x) => x.id !== book.id);
+                            writeProfileListingsSafe(sellerStore.listings);
+                            renderSummaryCards();
+                            renderSellerListings();
+                            appendSellerActivity('delete', 'Listing Remove করা হয়েছে।', book.title);
+                            showToast('Listing মুছে ফেলা হয়েছে (Local Demo)');
+                        });
+                    });
+
+                    actions.appendChild(editBtn);
+                    actions.appendChild(soldBtn);
+                    actions.appendChild(delBtn);
+                }
+
+                body.appendChild(actions);
+                card.appendChild(cover);
+                card.appendChild(body);
+                container.appendChild(card);
+            });
+        }
+
+        document.querySelectorAll('.filter-pill-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-pill-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilterStatus = btn.getAttribute('data-filter') || 'all';
+                renderSellerListings();
+            });
+        });
+
+        // ================= RENDER RECENT SELLER ACTIVITY =================
+        function renderActivityTimeline() {
+            const container = document.getElementById('sellerActivityTimeline');
+            container.replaceChildren();
+
+            const log = readSellerActivityLog();
+            if (log.length === 0) {
+                const empty = document.createElement('div');
+                empty.className = 'empty-state-box';
+                empty.innerHTML = `<i class="fa-regular fa-calendar-xmark" aria-hidden="true"></i> এখনো কোনো Recent Seller Activity সংরক্ষিত নেই। Listing Edit, Sold Mark বা Delete করলে এখানে রেকর্ড দেখা যাবে।`;
+                container.appendChild(empty);
+                return;
+            }
+
+            log.forEach((entry) => {
+                const item = document.createElement('div');
+                item.className = 'timeline-item';
+
+                const title = document.createElement('div');
+                title.className = 'timeline-item-title';
+                const iconClass = entry.type === 'delete'
+                    ? 'fa-trash-can'
+                    : entry.type === 'sold'
+                        ? 'fa-tag'
+                        : entry.type === 'create'
+                            ? 'fa-plus-circle'
+                            : 'fa-pen-to-square';
+                title.innerHTML = `<i class="fa-solid ${iconClass}" aria-hidden="true"></i>`;
+                const titleSpan = document.createElement('span');
+                titleSpan.textContent = entry.actionText;
+                title.appendChild(titleSpan);
+
+                item.appendChild(title);
+
+                if (entry.detailText) {
+                    const det = document.createElement('div');
+                    det.className = 'timeline-item-detail';
+                    det.textContent = entry.detailText;
+                    item.appendChild(det);
+                }
+
+                if (entry.timestamp) {
+                    const tm = document.createElement('span');
+                    tm.className = 'timeline-item-time';
+                    tm.textContent = entry.timestamp;
+                    item.appendChild(tm);
+                }
+
+                container.appendChild(item);
+            });
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (confirmModal.classList.contains('open')) closeConfirmModal();
+                else if (editModal.classList.contains('open')) closeEditListingModal();
+                else if (viewModal.classList.contains('open')) closeViewListingModal();
+                else if (sellerNavDropdown.classList.contains('active')) {
+                    sellerNavDropdown.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                }
+            }
+        });
+
+        // Initial Render
+        renderSummaryCards();
+        renderSellerListings();
+        renderActivityTimeline();
+    </script>
+</body>
+</html>
